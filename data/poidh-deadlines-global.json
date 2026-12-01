@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T14:17:15.753462+00:00",
+  "generated_at": "2026-12-01T06:02:05.567833+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -117,16 +117,6 @@
       "url": "https://poidh.xyz/base/bounty/1570"
     },
     {
-      "bounty_id": 1565,
-      "title": "take a pic of what you're thankful for",
-      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
-      "amount_eth": 0.0127,
-      "deadline_iso": "2026-11-28",
-      "deadline_raw_text": "November 28th",
-      "deadline_status": "past",
-      "url": "https://poidh.xyz/base/bounty/1565"
-    },
-    {
       "bounty_id": 1568,
       "title": "Design the Zoostr logo. Best one wins.",
       "issuer": "0x7234c36a71ec237c2ae7698e8916e0735001e9af",
@@ -153,7 +143,7 @@
       "amount_eth": 0.007,
       "deadline_iso": "2026-11-30",
       "deadline_raw_text": "November 30, 2026",
-      "deadline_status": "upcoming",
+      "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/1527"
     },
     {
@@ -163,7 +153,7 @@
       "amount_eth": 0.016,
       "deadline_iso": "2026-11-30",
       "deadline_raw_text": "November 30th",
-      "deadline_status": "upcoming",
+      "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/1520"
     },
     {
@@ -175,6 +165,16 @@
       "deadline_raw_text": "2 December 2026",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/45"
+    },
+    {
+      "bounty_id": 1573,
+      "title": "Build a snake battle typing game for kids",
+      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
+      "amount_eth": 0.0033,
+      "deadline_iso": "2026-12-04",
+      "deadline_raw_text": "December 4th",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1573"
     },
     {
       "bounty_id": 1571,
