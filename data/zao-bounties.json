@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T06:02:45.738524+00:00",
+ "generated_at": "2026-12-02T03:24:02.565076+00:00",
  "chain_id": 8453,
  "scanned": 1083,
  "ours": [
@@ -9,7 +9,7 @@
    "issuer": "0x7234c36a71ec237c2ae7698e8916e0735001e9af",
    "amount_eth": 0.0127,
    "created_at": "2026-11-26T01:22:39+00:00",
-   "status": "open",
+   "status": "voting",
    "has_claims": true,
    "multiplayer": true,
    "url": "https://poidh.xyz/base/bounty/1568"
