@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02T03:23:29.306523+00:00",
+  "generated_at": "2026-12-03T02:59:19.929819+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -137,16 +137,6 @@
       "url": "https://poidh.xyz/base/bounty/1527"
     },
     {
-      "bounty_id": 1520,
-      "title": "Audit a Month of Offline AI Research",
-      "issuer": "0x39a7b6fa1597bb6657fe84e64e3b836c37d6f75d",
-      "amount_eth": 0.016,
-      "deadline_iso": "2026-11-30",
-      "deadline_raw_text": "November 30th",
-      "deadline_status": "past",
-      "url": "https://poidh.xyz/base/bounty/1520"
-    },
-    {
       "bounty_id": 1573,
       "title": "Build a snake battle typing game for kids",
       "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
@@ -175,6 +165,36 @@
       "deadline_raw_text": "December 5th",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1572"
+    },
+    {
+      "bounty_id": 1578,
+      "title": "Build the Definitive One-Page Tacit Explainer",
+      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
+      "amount_eth": 0.0033,
+      "deadline_iso": "2026-12-06",
+      "deadline_raw_text": "December 6th",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1578"
+    },
+    {
+      "bounty_id": 1577,
+      "title": "Build an American Political Corruption Tracker",
+      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
+      "amount_eth": 0.0033,
+      "deadline_iso": "2026-12-06",
+      "deadline_raw_text": "December 6th",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1577"
+    },
+    {
+      "bounty_id": 1576,
+      "title": "Share Your Best Memory With Us On Collective Memory ",
+      "issuer": "0xf6455398289eb4d8b11f18aac4f8f8ab59eacf4e",
+      "amount_eth": 0.0063,
+      "deadline_iso": "2026-12-06",
+      "deadline_raw_text": "December 6th",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1576"
     },
     {
       "bounty_id": 335,
