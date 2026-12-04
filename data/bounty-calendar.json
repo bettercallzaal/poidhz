@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T15:15:49.001751+00:00",
+  "generated_at": "2026-12-04T22:41:41.883623+00:00",
   "note": "Proof-of-concept for zpoidh issue #6 - deadlines are parsed from each bounty's free-text description via POID's tRPC, not read from a structured on-chain field (POID intentionally has none). Built against BCZ's own R1-R4 bounties first; generalizing to arbitrary POID bounties is a follow-up, not done here.",
   "bounties": [
     {
