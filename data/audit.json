@@ -148,7 +148,7 @@
       "album": "wethemmedia",
       "amount_eth": 0.0115,
       "in_progress": true,
-      "is_voting": false,
+      "is_voting": true,
       "is_canceled": false,
       "claims_count": 3
     },
