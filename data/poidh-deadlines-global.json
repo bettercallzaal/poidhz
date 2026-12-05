@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T08:18:51.112617+00:00",
+  "generated_at": "2026-12-05T18:20:54.378776+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -25,16 +25,6 @@
       "deadline_raw_text": "30 September 2026",
       "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/1372"
-    },
-    {
-      "bounty_id": 1453,
-      "title": "ZAOstock Round 7 - Run A Bounty For ZAOstock",
-      "issuer": "0x7234c36a71ec237c2ae7698e8916e0735001e9af",
-      "amount_eth": 0.0115,
-      "deadline_iso": "2026-10-04",
-      "deadline_raw_text": "October 4",
-      "deadline_status": "past",
-      "url": "https://poidh.xyz/base/bounty/1453"
     },
     {
       "bounty_id": 1489,
@@ -180,7 +170,7 @@
       "bounty_id": 1582,
       "title": "Snowmoon: Lord Ephelion (Part A)",
       "issuer": "0x5be8bdc96c423f265fc589ff8611e4c72ee94dca",
-      "amount_eth": 0.034,
+      "amount_eth": 0.035,
       "deadline_iso": "2026-12-11",
       "deadline_raw_text": "11 December",
       "deadline_status": "upcoming",
