@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T07:02:09.815212+00:00",
+  "generated_at": "2026-12-06T20:17:11.251238+00:00",
   "note": "Funded, open bounties on poidh's pre-v3 contracts, which poidh's own app does not read. Upstream: poidh-app issue #1459. Per-wallet detail is for lookup by the wallet's owner, not for public listing.",
   "totals": {
     "stranded_bounties": 225,

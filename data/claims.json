@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T07:01:47Z",
+  "generated_at": "2026-12-06T20:16:49Z",
   "empire": {
     "token_address": "0xbB48f19B0494Ff7C1fE5Dc2032aeEE14312f0b07",
     "leaderboard_uuid": "06d91c2d-ca46-4ffa-99b1-14cab5159d93",
@@ -15,7 +15,7 @@
     "claims": 95,
     "unique_submitters": 52,
     "total_eth_escrow": 0.1298,
-    "total_zabal_distributed": 88.6648
+    "total_zabal_distributed": 89.9431
   },
   "bounties": [
     {
@@ -198,7 +198,7 @@
       "twitter_url": "https://x.com/joey_of_deus",
       "fid": 1049417,
       "boost": 1,
-      "totalRewards": 7.019024442947031,
+      "totalRewards": 7.066366655664943,
       "follower": 46,
       "offchain_credit": null,
       "offchain_note": null
@@ -230,7 +230,7 @@
       "twitter_url": null,
       "fid": 3351620,
       "boost": 1,
-      "totalRewards": 1.5017454293765211,
+      "totalRewards": 1.5490876420944333,
       "follower": null,
       "offchain_credit": null,
       "offchain_note": null
@@ -246,7 +246,7 @@
       "twitter_url": "https://x.com/0xcryt29",
       "fid": 880910,
       "boost": 1,
-      "totalRewards": 1.7517254924683483,
+      "totalRewards": 1.7990677051862605,
       "follower": 39,
       "offchain_credit": null,
       "offchain_note": null
@@ -294,7 +294,7 @@
       "twitter_url": "https://x.com/cryptfi_mariano",
       "fid": 872568,
       "boost": 1,
-      "totalRewards": 3.919359255171001,
+      "totalRewards": 3.966701467888913,
       "follower": 2135,
       "offchain_credit": null,
       "offchain_note": null
@@ -310,7 +310,7 @@
       "twitter_url": "https://x.com/0xnoni",
       "fid": 1076895,
       "boost": 1,
-      "totalRewards": 3.1914815649384023,
+      "totalRewards": 3.2388237776563145,
       "follower": 101,
       "offchain_credit": null,
       "offchain_note": null
@@ -342,7 +342,7 @@
       "twitter_url": "https://x.com/remixitphotos",
       "fid": 443652,
       "boost": 1,
-      "totalRewards": 2.3253194824337253,
+      "totalRewards": 2.3726616951516375,
       "follower": 577,
       "offchain_credit": null,
       "offchain_note": null
@@ -358,7 +358,7 @@
       "twitter_url": "https://x.com/leoxcrane",
       "fid": 266418,
       "boost": 1,
-      "totalRewards": 0.7972462505453999,
+      "totalRewards": 0.844588463263312,
       "follower": 1381,
       "offchain_credit": null,
       "offchain_note": null
@@ -374,7 +374,7 @@
       "twitter_url": "https://x.com/uniquebeing404",
       "fid": 849116,
       "boost": 1,
-      "totalRewards": 1.1248263818700523,
+      "totalRewards": 1.1721685945879645,
       "follower": 4059,
       "offchain_credit": 1,
       "offchain_note": "R4 (ZABAL Gamez open pot, bounty 1249) was accidentally canceled instead of withdrawn - see rounds/r4/CLOSEOUT.md. These 15 wallets are the real July open-build-month builders, credited a flat +1 leaderboard score directly (not derived from an on-chain POIDH claim, since the cancel closed that path off)."
@@ -454,7 +454,7 @@
       "twitter_url": "https://x.com/chxkaodi",
       "fid": 1103525,
       "boost": 1,
-      "totalRewards": 2.461724451630411,
+      "totalRewards": 2.5090666643483233,
       "follower": 2679,
       "offchain_credit": null,
       "offchain_note": null
@@ -518,7 +518,7 @@
       "twitter_url": "https://x.com/aaaaapiip",
       "fid": 886891,
       "boost": 1,
-      "totalRewards": 1.4576348035405893,
+      "totalRewards": 1.5049770162585014,
       "follower": 237,
       "offchain_credit": null,
       "offchain_note": null
@@ -550,7 +550,7 @@
       "twitter_url": "https://x.com/kayhwizard",
       "fid": 1390184,
       "boost": 1,
-      "totalRewards": 1.8093208835825423,
+      "totalRewards": 1.8566630963004545,
       "follower": 234,
       "offchain_credit": null,
       "offchain_note": null
@@ -566,7 +566,7 @@
       "twitter_url": "https://x.com/i_d0_care",
       "fid": 875987,
       "boost": 1,
-      "totalRewards": 1.6341825527015512,
+      "totalRewards": 1.6815247654194634,
       "follower": 2115,
       "offchain_credit": null,
       "offchain_note": null
@@ -582,7 +582,7 @@
       "twitter_url": "https://x.com/femmie",
       "fid": 267104,
       "boost": 1,
-      "totalRewards": 0.5710254261745011,
+      "totalRewards": 0.6183676388924133,
       "follower": 14837,
       "offchain_credit": null,
       "offchain_note": null
@@ -598,7 +598,7 @@
       "twitter_url": "https://x.com/forkmster",
       "fid": 1036860,
       "boost": 1,
-      "totalRewards": 0.5624131909350262,
+      "totalRewards": 0.6097554036529383,
       "follower": 475,
       "offchain_credit": null,
       "offchain_note": null
@@ -614,7 +614,7 @@
       "twitter_url": "https://x.com/vipulpapriwal",
       "fid": 1025388,
       "boost": 1,
-      "totalRewards": 0.5624131909350262,
+      "totalRewards": 0.6097554036529383,
       "follower": 1449,
       "offchain_credit": null,
       "offchain_note": null
@@ -662,7 +662,7 @@
       "twitter_url": null,
       "fid": 3346381,
       "boost": 1,
-      "totalRewards": 0.5624131909350262,
+      "totalRewards": 0.6097554036529383,
       "follower": 23,
       "offchain_credit": null,
       "offchain_note": null
@@ -694,7 +694,7 @@
       "twitter_url": null,
       "fid": 795817,
       "boost": 1,
-      "totalRewards": 0.5624131909350262,
+      "totalRewards": 0.6097554036529383,
       "follower": 1,
       "offchain_credit": null,
       "offchain_note": null
@@ -726,7 +726,7 @@
       "twitter_url": null,
       "fid": 196509,
       "boost": 1,
-      "totalRewards": 0.39206605098792235,
+      "totalRewards": 0.4394082637058346,
       "follower": 12,
       "offchain_credit": null,
       "offchain_note": null
@@ -838,7 +838,7 @@
       "twitter_url": null,
       "fid": 1357539,
       "boost": 1,
-      "totalRewards": 0.5624131909350262,
+      "totalRewards": 0.6097554036529383,
       "follower": 182,
       "offchain_credit": 1,
       "offchain_note": "R4 (ZABAL Gamez open pot, bounty 1249) was accidentally canceled instead of withdrawn - see rounds/r4/CLOSEOUT.md. These 15 wallets are the real July open-build-month builders, credited a flat +1 leaderboard score directly (not derived from an on-chain POIDH claim, since the cancel closed that path off)."
@@ -870,7 +870,7 @@
       "twitter_url": "https://x.com/ladyrynnemesis",
       "fid": 3342832,
       "boost": 1,
-      "totalRewards": 0.5624131909350262,
+      "totalRewards": 0.6097554036529383,
       "follower": 17,
       "offchain_credit": 1,
       "offchain_note": "R4 (ZABAL Gamez open pot, bounty 1249) was accidentally canceled instead of withdrawn - see rounds/r4/CLOSEOUT.md. These 15 wallets are the real July open-build-month builders, credited a flat +1 leaderboard score directly (not derived from an on-chain POIDH claim, since the cancel closed that path off)."
@@ -886,7 +886,7 @@
       "twitter_url": null,
       "fid": 550655,
       "boost": 1,
-      "totalRewards": 0.5624131909350262,
+      "totalRewards": 0.6097554036529383,
       "follower": 73,
       "offchain_credit": 1,
       "offchain_note": "R4 (ZABAL Gamez open pot, bounty 1249) was accidentally canceled instead of withdrawn - see rounds/r4/CLOSEOUT.md. These 15 wallets are the real July open-build-month builders, credited a flat +1 leaderboard score directly (not derived from an on-chain POIDH claim, since the cancel closed that path off)."
@@ -902,7 +902,7 @@
       "twitter_url": "https://x.com/taydexfun",
       "fid": 3342367,
       "boost": 1,
-      "totalRewards": 0.5624131909350262,
+      "totalRewards": 0.6097554036529383,
       "follower": 5,
       "offchain_credit": 1,
       "offchain_note": "R4 (ZABAL Gamez open pot, bounty 1249) was accidentally canceled instead of withdrawn - see rounds/r4/CLOSEOUT.md. These 15 wallets are the real July open-build-month builders, credited a flat +1 leaderboard score directly (not derived from an on-chain POIDH claim, since the cancel closed that path off)."
@@ -918,7 +918,7 @@
       "twitter_url": "https://x.com/ghostminto71217",
       "fid": 1477142,
       "boost": 1,
-      "totalRewards": 0.5624131909350262,
+      "totalRewards": 0.6097554036529383,
       "follower": 1502,
       "offchain_credit": 1,
       "offchain_note": "R4 (ZABAL Gamez open pot, bounty 1249) was accidentally canceled instead of withdrawn - see rounds/r4/CLOSEOUT.md. These 15 wallets are the real July open-build-month builders, credited a flat +1 leaderboard score directly (not derived from an on-chain POIDH claim, since the cancel closed that path off)."
@@ -950,7 +950,7 @@
       "twitter_url": "https://x.com/mauromarknaz",
       "fid": 2272296,
       "boost": 1,
-      "totalRewards": 0.5624131909350262,
+      "totalRewards": 0.6097554036529383,
       "follower": 227,
       "offchain_credit": 1,
       "offchain_note": "R4 (ZABAL Gamez open pot, bounty 1249) was accidentally canceled instead of withdrawn - see rounds/r4/CLOSEOUT.md. These 15 wallets are the real July open-build-month builders, credited a flat +1 leaderboard score directly (not derived from an on-chain POIDH claim, since the cancel closed that path off)."
@@ -966,7 +966,7 @@
       "twitter_url": "https://x.com/gesd01",
       "fid": 1355878,
       "boost": 1,
-      "totalRewards": 7.738605247287503,
+      "totalRewards": 7.785947460005415,
       "follower": 61,
       "offchain_credit": 1,
       "offchain_note": "R4 (ZABAL Gamez open pot, bounty 1249) was accidentally canceled instead of withdrawn - see rounds/r4/CLOSEOUT.md. These 15 wallets are the real July open-build-month builders, credited a flat +1 leaderboard score directly (not derived from an on-chain POIDH claim, since the cancel closed that path off)."
@@ -982,7 +982,7 @@
       "twitter_url": "https://x.com/imanafrikah",
       "fid": 1057869,
       "boost": 1,
-      "totalRewards": 9.068605247287504,
+      "totalRewards": 9.115947460005417,
       "follower": 327,
       "offchain_credit": 1,
       "offchain_note": "R4 (ZABAL Gamez open pot, bounty 1249) was accidentally canceled instead of withdrawn - see rounds/r4/CLOSEOUT.md. These 15 wallets are the real July open-build-month builders, credited a flat +1 leaderboard score directly (not derived from an on-chain POIDH claim, since the cancel closed that path off)."
@@ -998,7 +998,7 @@
       "twitter_url": "https://x.com/pyrozerox",
       "fid": 1479995,
       "boost": 1,
-      "totalRewards": 0.5624131909350262,
+      "totalRewards": 0.6097554036529383,
       "follower": 674,
       "offchain_credit": 1,
       "offchain_note": "R4 (ZABAL Gamez open pot, bounty 1249) was accidentally canceled instead of withdrawn - see rounds/r4/CLOSEOUT.md. These 15 wallets are the real July open-build-month builders, credited a flat +1 leaderboard score directly (not derived from an on-chain POIDH claim, since the cancel closed that path off)."
