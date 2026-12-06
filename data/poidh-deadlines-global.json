@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T18:20:54.378776+00:00",
+  "generated_at": "2026-12-06T00:29:02.671394+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -123,7 +123,7 @@
       "amount_eth": 0.0033,
       "deadline_iso": "2026-12-05",
       "deadline_raw_text": "December 5th",
-      "deadline_status": "upcoming",
+      "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/1572"
     },
     {
@@ -180,7 +180,7 @@
       "bounty_id": 1581,
       "title": "Curate the list everyone should add \ud83d\uddc2\ufe0f\ud83d\udc08",
       "issuer": "0x503a04d04e00d9b0c0898e2d7a16b857be6cdaf0",
-      "amount_eth": 0.01873,
+      "amount_eth": 0.02143,
       "deadline_iso": "2026-12-11",
       "deadline_raw_text": "Dec 11, 2026",
       "deadline_status": "upcoming",
