@@ -6,6 +6,8 @@ export const STRIPE_LINK = '';
 // No Stripe link for now (misc item 167). A backer who needs one asks by email.
 export const STRIPE_REQUEST_URL = 'mailto:zaal@thezao.com?subject=Stripe%20link%20for%20the%20Singapore%20trip';
 export const PAYPAL_LINK = 'https://www.paypal.com/biz/profile/zaalpanthaki';
+// Zaal's own Venmo, in his words on 2026-12-05 (Agent orders ORD-1750 item 1).
+export const VENMO_LINK = 'https://venmo.com/u/zaalp';
 export const POIDH_BOUNTY_URL = 'https://poidh.xyz/base/bounty/1536';
 // The bounty's numeric id on Base, from POIDH_BOUNTY_URL (misc item 256). While null, the page
 // shows the hand-entered POIDH row from tracker.ts. Set both in the same held PR after the cast.

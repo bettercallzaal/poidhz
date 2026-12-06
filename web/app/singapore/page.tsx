@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { PAYPAL_LINK, POIDH_BOUNTY_ID, POIDH_BOUNTY_URL, POIDH_LAST_KNOWN, POIDH_SEED_ETH, QUESTION_URL, STRIPE_LINK, STRIPE_REQUEST_URL } from './links';
+import { PAYPAL_LINK, POIDH_BOUNTY_ID, POIDH_BOUNTY_URL, POIDH_LAST_KNOWN, POIDH_SEED_ETH, QUESTION_URL, STRIPE_LINK, STRIPE_REQUEST_URL, VENMO_LINK } from './links';
 import { communityShare, loadPot } from '@/lib/poidh-pot';
 import { CURIOUS, FUN_FACTS, FUN_FACTS_INTRO, INTERVIEW_INTRO, INTERVIEW_PARTS, PITCH, SOURCES, SOURCES_NOTE, STORY_BLOCKS, WHAT_YOU_GET } from './intro';
 import { STORY, STORY_HEADING } from './story';
@@ -41,6 +41,7 @@ export default async function Singapore() {
   const pay = [
     { href: STRIPE_LINK, label: 'Back with card (Stripe)' },
     { href: PAYPAL_LINK, label: 'Back with PayPal' },
+    { href: VENMO_LINK, label: 'Back with Venmo' },
     { href: POIDH_BOUNTY_URL, label: 'Back the POIDH bounty' },
   ].filter((b) => b.href);
   return (
