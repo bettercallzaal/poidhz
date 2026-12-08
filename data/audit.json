@@ -147,7 +147,7 @@
       "issuer": "0x7234c36a71ec237c2ae7698e8916e0735001e9af",
       "album": "wethemmedia",
       "amount_eth": 0.0115,
-      "in_progress": true,
+      "in_progress": false,
       "is_voting": true,
       "is_canceled": false,
       "claims_count": 3
@@ -789,6 +789,16 @@
     },
     {
       "bounty_id": 1453,
+      "claim_id": 8397,
+      "issuer": "0x2805e9dbce2839c5feae858723f9499f15fd88cf",
+      "title": "My zao bounty",
+      "description": "Just created a small bounty since I can\u2019t afford to go to the event anyone who can capture the best moments on the event in person or on stream will get the bounty all of it \nhttps://farcaster.xyz/presdency.eth/0x5e5ca23b\n",
+      "image_url": "https://beige-impossible-dragon-883.mypinata.cloud/ipfs/QmY2sRFwpgaX11sTyHQcWCBQooGHWSE2d9zGFwL3Mx1AsN",
+      "accepted": true,
+      "on_chain_id": 3081
+    },
+    {
+      "bounty_id": 1453,
       "claim_id": 9099,
       "issuer": "0x02c1f87f514493f359afc0b3ff6b587434770361",
       "title": "ZAOstock Round 7 - Run A Bounty For ZAOstock",
@@ -806,16 +816,6 @@
       "image_url": "https://files.catbox.moe/t8bjrx.png",
       "accepted": false,
       "on_chain_id": 3102
-    },
-    {
-      "bounty_id": 1453,
-      "claim_id": 8397,
-      "issuer": "0x2805e9dbce2839c5feae858723f9499f15fd88cf",
-      "title": "My zao bounty",
-      "description": "Just created a small bounty since I can\u2019t afford to go to the event anyone who can capture the best moments on the event in person or on stream will get the bounty all of it \nhttps://farcaster.xyz/presdency.eth/0x5e5ca23b\n",
-      "image_url": "https://beige-impossible-dragon-883.mypinata.cloud/ipfs/QmY2sRFwpgaX11sTyHQcWCBQooGHWSE2d9zGFwL3Mx1AsN",
-      "accepted": false,
-      "on_chain_id": 3081
     },
     {
       "bounty_id": 1460,
