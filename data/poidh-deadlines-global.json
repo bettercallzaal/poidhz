@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T18:57:50.695409+00:00",
+  "generated_at": "2026-12-09T06:02:36.979984+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -157,6 +157,26 @@
       "url": "https://poidh.xyz/base/bounty/1584"
     },
     {
+      "bounty_id": 1586,
+      "title": "Build the best AI scam detection game",
+      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
+      "amount_eth": 0.004,
+      "deadline_iso": "2026-12-13",
+      "deadline_raw_text": "December 13th",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1586"
+    },
+    {
+      "bounty_id": 1585,
+      "title": "Build an internet nostalgia machine",
+      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
+      "amount_eth": 0.004,
+      "deadline_iso": "2026-12-13",
+      "deadline_raw_text": "December 13th",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1585"
+    },
+    {
       "bounty_id": 1541,
       "title": "Binary Pixels Bounty \u2014 Letters & Numbers Challenge! \ud83d\udd20\ud83d\udd22",
       "issuer": "0xfc5708cb64604dcf6f62de5d63a051ed577e10c1",
@@ -165,6 +185,16 @@
       "deadline_raw_text": "December 15, 2026",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1541"
+    },
+    {
+      "bounty_id": 1587,
+      "title": "Best Poidh Meme December \ud83d\udcf7",
+      "issuer": "0x41f2600443691cba7775f0488d87ada2f279a64d",
+      "amount_eth": 0.001,
+      "deadline_iso": "2026-12-30",
+      "deadline_raw_text": "December 30, 2026",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1587"
     },
     {
       "bounty_id": 1536,
