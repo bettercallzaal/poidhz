@@ -3,6 +3,7 @@ import { PAYPAL_LINK, POIDH_BOUNTY_ID, POIDH_BOUNTY_URL, POIDH_LAST_KNOWN, POIDH
 import { communityShare, loadPot } from '@/lib/poidh-pot';
 import { CURIOUS, FUN_FACTS, FUN_FACTS_INTRO, INTERVIEW_INTRO, INTERVIEW_PARTS, PITCH, SOURCES, SOURCES_NOTE, STORY_BLOCKS, WHAT_YOU_GET } from './intro';
 import { STORY, STORY_HEADING } from './story';
+import { SUPPORTERS, SUPPORTERS_HEADING } from './supporters';
 import { CHANNELS, GOAL_USD, totals } from './tracker';
 
 export const metadata: Metadata = {
@@ -85,6 +86,20 @@ export default async function Singapore() {
       {!POIDH_BOUNTY_URL && <p className="mt-3 max-w-2xl">The POIDH bounty link goes here when it is live.</p>}
       <p className="mt-3 max-w-2xl">You can also send crypto directly to <span className="font-mono">zaal.eth</span>.</p>
       <p className="mt-3 max-w-2xl">If you need a Stripe link, I can provide one. <a className="underline" href={STRIPE_REQUEST_URL}>Email me</a> and I&apos;ll send it.</p>
+
+      {SUPPORTERS.length > 0 && (
+        <>
+          <h2 className="mt-8 text-xl font-semibold">{SUPPORTERS_HEADING}</h2>
+          <ul className="mt-3 max-w-2xl">
+            {SUPPORTERS.map((s) => (
+              <li key={s.name} className="mt-2 border-t border-[var(--line)] pt-2">
+                <span className="font-semibold">{s.name}</span>
+                {s.words && <span className="block text-[var(--muted)]">&ldquo;{s.words}&rdquo;</span>}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
 
       <h2 className="mt-8 text-xl font-semibold">Where the trip stands</h2>
       <div className="mt-3 overflow-x-auto">

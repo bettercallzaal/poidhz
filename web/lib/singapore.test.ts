@@ -213,3 +213,33 @@ describe('singapore v19b, the cast text (items 279 to 297)', () => {
     for (const n of cited) expect(m.SOURCES.some((s) => s.text.startsWith(`[${n}]`)), `[${n}] has a source`).toBe(true);
   });
 });
+
+describe('singapore supporters (ORD-2029)', () => {
+  const src = readFileSync(join(__dirname, '..', 'app', 'singapore', 'supporters.ts'), 'utf8');
+  const page = readFileSync(join(__dirname, '..', 'app', 'singapore', 'page.tsx'), 'utf8');
+  it('lists each supporter once, by name, with their own words or none', async () => {
+    const { SUPPORTERS } = await import('@/app/singapore/supporters');
+    expect(SUPPORTERS).toHaveLength(9);
+    expect(new Set(SUPPORTERS.map((s) => s.name)).size).toBe(SUPPORTERS.length);
+    for (const s of SUPPORTERS) {
+      expect(s.name.trim()).toBe(s.name);
+      expect(s.name.length).toBeGreaterThan(0);
+      if (s.words !== undefined) expect(s.words.trim().length).toBeGreaterThan(0);
+    }
+    expect(SUPPORTERS.find((s) => s.name === 'Jamshed Dubash')?.words).toBeUndefined();
+  });
+  it('carries no amount: no dollar sign, currency word or digit in any name or note', async () => {
+    const { SUPPORTERS } = await import('@/app/singapore/supporters');
+    for (const s of SUPPORTERS) {
+      const text = `${s.name} ${s.words ?? ''}`;
+      expect(text, s.name).not.toMatch(/[$0-9]|usd|dollar|eth\b/i);
+    }
+    expect(src).not.toMatch(/\$\s?\d|net_usd|amount:/);
+  });
+  it('sits after How to back and before Where the trip stands, and only when there is someone to thank', () => {
+    const back = page.indexOf('>How to back<'), thanks = page.indexOf('{SUPPORTERS_HEADING}'), trip = page.indexOf('>Where the trip stands<');
+    expect(back).toBeLessThan(thanks);
+    expect(thanks).toBeLessThan(trip);
+    expect(page).toContain('{SUPPORTERS.length > 0 && (');
+  });
+});
