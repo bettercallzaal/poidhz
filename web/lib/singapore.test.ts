@@ -4,12 +4,17 @@ import { join } from 'node:path';
 import { RECEIPTS, TRACKER_OPENED, totals, type Receipt } from '@/app/singapore/tracker';
 
 describe('singapore tracker', () => {
-  it('the live receipts: the first $100 PayPal row (Zaal, 2026-11-11)', () => {
+  it('the live receipts: 9 settled gifts totaling $829 ($427 Venmo, $402 PayPal, $12.02 PayPal fees)', () => {
     const live = totals(RECEIPTS);
-    expect(live.total).toBe(100);
-    expect(live.byChannel.paypal).toBe(100);
-    expect(live.remaining).toBe(900);
-    expect(live.updated).toBe('2026-11-11');
+    expect(RECEIPTS).toHaveLength(9);
+    expect(live.total).toBe(829);
+    expect(live.byChannel.venmo).toBe(427);
+    expect(live.byChannel.paypal).toBe(402);
+    expect(live.feeByChannel.venmo).toBe(0);
+    expect(live.feeByChannel.paypal).toBe(12.02);
+    expect(live.fees).toBe(12.02);
+    expect(live.remaining).toBe(171);
+    expect(live.updated).toBe('2026-12-09');
   });
 
   it('an empty list reads $0, dated the day it opened', () => {
@@ -110,8 +115,8 @@ describe('singapore story blocks (bounty v19b order and words)', () => {
     expect(local.map((i) => i.src).sort()).toEqual(['/assets/singapore/housewarming-1.jpg', '/assets/singapore/housewarming-2.jpg', '/assets/singapore/housewarming-3.jpg', '/assets/singapore/zyab-subsidy-letter.jpg']);
     for (const i of local) expect(readFileSync(join(__dirname, '../..', i.src)).length).toBeGreaterThan(100000);
   });
-  it('How to back sits under Raised so far, before Where the trip stands, with the POIDH placeholder', () => {
-    const raised = page.indexOf('>Raised so far<'), back = page.indexOf('>How to back<'), trip = page.indexOf('>Where the trip stands<');
+  it('How to back sits under Given so far, before Where the trip stands, with the POIDH placeholder', () => {
+    const raised = page.indexOf('>Given so far<'), back = page.indexOf('>How to back<'), trip = page.indexOf('>Where the trip stands<');
     expect(raised).toBeGreaterThan(page.indexOf('{STORY_BLOCKS.map'));
     expect(raised).toBeLessThan(back);
     expect(back).toBeLessThan(trip);
@@ -211,5 +216,60 @@ describe('singapore v19b, the cast text (items 279 to 297)', () => {
     expect(m.SOURCES.find((s) => s.text.startsWith('[11]'))!.text).toContain('Antia, Kersey H.');
     const cited = new Set([...all.matchAll(/\[(\d+)\]/g)].map((x) => x[1]));
     for (const n of cited) expect(m.SOURCES.some((s) => s.text.startsWith(`[${n}]`)), `[${n}] has a source`).toBe(true);
+  });
+});
+
+describe('singapore supporters (ORD-2029)', () => {
+  const src = readFileSync(join(__dirname, '..', 'app', 'singapore', 'supporters.ts'), 'utf8');
+  const page = readFileSync(join(__dirname, '..', 'app', 'singapore', 'page.tsx'), 'utf8');
+  it('lists each supporter once, by name, with their own words or none', async () => {
+    const { SUPPORTERS } = await import('@/app/singapore/supporters');
+    expect(SUPPORTERS).toHaveLength(9);
+    expect(new Set(SUPPORTERS.map((s) => s.name)).size).toBe(SUPPORTERS.length);
+    for (const s of SUPPORTERS) {
+      expect(s.name.trim()).toBe(s.name);
+      expect(s.name.length).toBeGreaterThan(0);
+      expect(['Venmo', 'PayPal', 'POIDH']).toContain(s.via);
+      if (s.words !== undefined) expect(s.words.trim().length).toBeGreaterThan(0);
+    }
+    expect(SUPPORTERS.find((s) => s.name === 'Jamshed')?.words).toBeUndefined();
+  });
+  it('carries no amount: no dollar sign, currency word or digit in any name or note', async () => {
+    const { SUPPORTERS } = await import('@/app/singapore/supporters');
+    for (const s of SUPPORTERS) {
+      const text = `${s.name} ${s.words ?? ''}`;
+      expect(text, s.name).not.toMatch(/[$0-9]|usd|dollar|eth\b/i);
+    }
+    expect(src).not.toMatch(/\$\s?\d|net_usd|amount:/);
+  });
+  it('sits after How to back and before Where the trip stands, and only when there is someone to thank', () => {
+    const back = page.indexOf('>How to back<'), thanks = page.indexOf('{SUPPORTERS_HEADING}'), trip = page.indexOf('>Where the trip stands<');
+    expect(back).toBeLessThan(thanks);
+    expect(thanks).toBeLessThan(trip);
+    expect(page).toContain('{SUPPORTERS.length > 0 && (');
+  });
+});
+
+describe('singapore transparency (ORD-2058)', () => {
+  it('counts Venmo as its own channel and sums each channel fee apart from what was given', () => {
+    const t = totals([
+      { date: '2026-12-09', channel: 'venmo', net_usd: 50, fee_usd: 0, note: '' },
+      { date: '2026-12-09', channel: 'paypal', net_usd: 40, fee_usd: 1.89, note: '' },
+      { date: '2026-12-10', channel: 'paypal', net_usd: 10, fee_usd: 0.84, note: '' },
+    ]);
+    expect(t.byChannel.venmo).toBe(50);
+    expect(t.byChannel.paypal).toBe(50);
+    expect(t.total).toBe(100);
+    expect(t.feeByChannel.paypal).toBe(2.73);
+    expect(t.fees).toBe(2.73);
+    expect(t.updated).toBe('2026-12-10');
+  });
+  it('uses support wording: no raise language and no percentages on the page', async () => {
+    const dir = join(__dirname, '..', 'app', 'singapore');
+    for (const f of ['page.tsx', 'intro.ts', 'supporters.ts']) {
+      const text = readFileSync(join(dir, f), 'utf8');
+      expect(text, f).not.toMatch(/\brais(e|ed|ing)\b/i);
+      expect(text, f).not.toMatch(/\d\s?%|percent/i);
+    }
   });
 });
