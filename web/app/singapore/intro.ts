@@ -17,7 +17,7 @@ export const STORY_BLOCKS: StoryBlock[] = [
     text: "I've been a Zoroastrian priest since I was 12. Zoroastrianism is one of the first monotheistic religions [1], and there are fewer than 200,000 of us left [7].",
   },
   {
-    text: "From 28 to 30 December 2026 I'm going to the 13th World Zoroastrian Congress in Singapore as a youth delegate. I got a full subsidy for my hotel, registration and meals, and I'm raising $1,000 from my community to help cover my travel.",
+    text: "From 28 to 30 December 2026 I'm going to the 13th World Zoroastrian Congress in Singapore as a youth delegate. I got a full subsidy for my hotel, registration and meals, and I'm asking my community for $1,000 to help cover my travel.",
   },
   {
     text: "Back this bounty and send me your questions about Zoroastrianism. I'll bring them to Singapore and answer as many as I can.",
@@ -98,7 +98,7 @@ export const STORY_BLOCKS: StoryBlock[] = [
     text: "The hotel dates should read 27 to 31 December 2026, five nights. ZYAB corrected this after sending.",
   },
   {
-    text: "The flights are around $2k and are already bought, and this fundraiser helps pay them back. My family and friends are covering over half of the trip, and the extra $200 is for the extra hotel night the day before and public transport. So I'm raising $1k from my community.",
+    text: "The flights are around $2k and are already bought, and this fundraiser helps pay them back. My family and friends are covering over half of the trip, and the extra $200 is for the extra hotel night the day before and public transport. So I'm asking my community for $1k.",
   },
   {
     text: "On this trip I want to learn more about the rift between Parsi and Iranian Zoroastrians and about both sets of customs, and bring that back to my community. (Parsis like my family are the Zoroastrians who left Iran for India over a thousand years ago to keep their faith. Iranian Zoroastrians are the ones who stayed [7].)",
@@ -116,7 +116,7 @@ export const STORY_BLOCKS: StoryBlock[] = [
     text: "The goal is $1,000 from the community across every platform. On top of that, I'm putting in the first $100 on POIDH myself. The tracker below shows the current amount on all platforms.",
   },
   {
-    text: "If you can support me, I'd love that. If not, I'll keep rocking out until I find a way to raise the $1,000, even if I have to keep crowdfunding after the trip.",
+    text: "If you can support me, I'd love that. If not, I'll keep rocking out until I reach the $1,000, even if I have to keep crowdfunding after the trip.",
   },
 ];
 export const FUN_FACTS_INTRO = 'A few fun facts, the way my dad explains them, to get your questions going:';
