@@ -4,12 +4,17 @@ import { join } from 'node:path';
 import { RECEIPTS, TRACKER_OPENED, totals, type Receipt } from '@/app/singapore/tracker';
 
 describe('singapore tracker', () => {
-  it('the live receipts: the first $100 PayPal row (Zaal, 2026-11-11)', () => {
+  it('the live receipts: 9 settled gifts totaling $829 ($427 Venmo, $402 PayPal, $12.02 PayPal fees)', () => {
     const live = totals(RECEIPTS);
-    expect(live.total).toBe(100);
-    expect(live.byChannel.paypal).toBe(100);
-    expect(live.remaining).toBe(900);
-    expect(live.updated).toBe('2026-11-11');
+    expect(RECEIPTS).toHaveLength(9);
+    expect(live.total).toBe(829);
+    expect(live.byChannel.venmo).toBe(427);
+    expect(live.byChannel.paypal).toBe(402);
+    expect(live.feeByChannel.venmo).toBe(0);
+    expect(live.feeByChannel.paypal).toBe(12.02);
+    expect(live.fees).toBe(12.02);
+    expect(live.remaining).toBe(171);
+    expect(live.updated).toBe('2026-12-09');
   });
 
   it('an empty list reads $0, dated the day it opened', () => {
@@ -224,6 +229,7 @@ describe('singapore supporters (ORD-2029)', () => {
     for (const s of SUPPORTERS) {
       expect(s.name.trim()).toBe(s.name);
       expect(s.name.length).toBeGreaterThan(0);
+      expect(['Venmo', 'PayPal', 'POIDH']).toContain(s.via);
       if (s.words !== undefined) expect(s.words.trim().length).toBeGreaterThan(0);
     }
     expect(SUPPORTERS.find((s) => s.name === 'Jamshed')?.words).toBeUndefined();

@@ -23,8 +23,17 @@ export const GOAL_USD = 1000;
 export const TRACKER_OPENED = '2026-11-02';
 
 export const RECEIPTS: Receipt[] = [
-  // Zaal's word 2026-11-11: $100 on PayPal from one family. Settle date and fee not given; logged on the day he reported it.
-  { date: '2026-11-11', channel: 'paypal', net_usd: 100, note: 'family backer' },
+  // All 9 settled gifts confirmed by Zaal (2026-12-10, ORD-2058). Aggregates only: never names or IDs.
+  // Nov 8 PayPal ($101 sent, $97.98 net, $3.02 fee) replaces the earlier Nov 11 $100 rounded placeholder (same gift).
+  { date: '2026-11-08', channel: 'paypal', net_usd: 101, fee_usd: 3.02, note: 'community backer' },
+  { date: '2026-11-19', channel: 'venmo', net_usd: 150, fee_usd: 0, note: 'community backer' },
+  { date: '2026-12-06', channel: 'venmo', net_usd: 101, fee_usd: 0, note: 'community backer' },
+  { date: '2026-12-08', channel: 'paypal', net_usd: 100, fee_usd: 2.99, note: 'community backer' },
+  { date: '2026-12-08', channel: 'paypal', net_usd: 101, fee_usd: 3.02, note: 'community backer' },
+  { date: '2026-12-08', channel: 'venmo', net_usd: 101, fee_usd: 0, note: 'community backer' },
+  { date: '2026-12-08', channel: 'venmo', net_usd: 25, fee_usd: 0, note: 'community backer' },
+  { date: '2026-12-09', channel: 'paypal', net_usd: 100, fee_usd: 2.99, note: 'community backer' },
+  { date: '2026-12-09', channel: 'venmo', net_usd: 50, fee_usd: 0, note: 'community backer' },
 ];
 
 export const CHANNELS: { id: Channel; label: string }[] = [

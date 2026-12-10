@@ -15,13 +15,13 @@ export const SUPPORTERS_HEADING = 'Thank you to everyone who has supported me';
 // Newest first.
 
 export const SUPPORTERS: Supporter[] = [
-  { name: 'Yasmin', words: 'Z Conf.' },
-  { name: 'Kirina', words: 'GL' },
-  { name: 'Jimmy', words: 'Congress Trip' },
-  { name: 'Perhaad', words: 'Travel' },
-  { name: 'Jamshed' },
-  { name: 'Aspi and Anaheet', words: 'Thank you for representing our community, Zaal!' },
-  { name: 'Pria and Firoz', words: 'Zaal, enjoyed reading about your experiences and plans. Enjoy the congress in Singapore.' },
-  { name: 'Amol', words: 'Good Luck Zaal! I am sure you will enlighten us all with wonderful news from the Congress.' },
-  { name: 'Teresa and Jangoo', words: 'Best wishes for the Congress experience! Much love.' },
+  { name: 'Perhaad', via: 'Venmo', words: 'Travel' },
+  { name: 'Aspi and Anaheet', via: 'PayPal', words: 'Thank you for representing our community, Zaal!' },
+  { name: 'Kirina', via: 'Venmo', words: 'GL' },
+  { name: 'Jimmy', via: 'Venmo', words: 'Congress Trip' },
+  { name: 'Pria and Firoz', via: 'PayPal', words: 'Zaal, enjoyed reading about your experiences and plans. Enjoy the congress in Singapore.' },
+  { name: 'Amol', via: 'PayPal', words: 'Good Luck Zaal! I am sure you will enlighten us all with wonderful news from the Congress.' },
+  { name: 'Jamshed', via: 'Venmo' },
+  { name: 'Yasmin', via: 'Venmo', words: 'Z Conf.' },
+  { name: 'Teresa and Jangoo', via: 'PayPal', words: 'Best wishes for the Congress experience! Much love.' },
 ];
