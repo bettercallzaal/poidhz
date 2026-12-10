@@ -110,8 +110,8 @@ describe('singapore story blocks (bounty v19b order and words)', () => {
     expect(local.map((i) => i.src).sort()).toEqual(['/assets/singapore/housewarming-1.jpg', '/assets/singapore/housewarming-2.jpg', '/assets/singapore/housewarming-3.jpg', '/assets/singapore/zyab-subsidy-letter.jpg']);
     for (const i of local) expect(readFileSync(join(__dirname, '../..', i.src)).length).toBeGreaterThan(100000);
   });
-  it('How to back sits under Raised so far, before Where the trip stands, with the POIDH placeholder', () => {
-    const raised = page.indexOf('>Raised so far<'), back = page.indexOf('>How to back<'), trip = page.indexOf('>Where the trip stands<');
+  it('How to back sits under Given so far, before Where the trip stands, with the POIDH placeholder', () => {
+    const raised = page.indexOf('>Given so far<'), back = page.indexOf('>How to back<'), trip = page.indexOf('>Where the trip stands<');
     expect(raised).toBeGreaterThan(page.indexOf('{STORY_BLOCKS.map'));
     expect(raised).toBeLessThan(back);
     expect(back).toBeLessThan(trip);
@@ -226,7 +226,7 @@ describe('singapore supporters (ORD-2029)', () => {
       expect(s.name.length).toBeGreaterThan(0);
       if (s.words !== undefined) expect(s.words.trim().length).toBeGreaterThan(0);
     }
-    expect(SUPPORTERS.find((s) => s.name === 'Jamshed Dubash')?.words).toBeUndefined();
+    expect(SUPPORTERS.find((s) => s.name === 'Jamshed')?.words).toBeUndefined();
   });
   it('carries no amount: no dollar sign, currency word or digit in any name or note', async () => {
     const { SUPPORTERS } = await import('@/app/singapore/supporters');
@@ -241,5 +241,29 @@ describe('singapore supporters (ORD-2029)', () => {
     expect(back).toBeLessThan(thanks);
     expect(thanks).toBeLessThan(trip);
     expect(page).toContain('{SUPPORTERS.length > 0 && (');
+  });
+});
+
+describe('singapore transparency (ORD-2058)', () => {
+  it('counts Venmo as its own channel and sums each channel fee apart from what was given', () => {
+    const t = totals([
+      { date: '2026-12-09', channel: 'venmo', net_usd: 50, fee_usd: 0, note: '' },
+      { date: '2026-12-09', channel: 'paypal', net_usd: 40, fee_usd: 1.89, note: '' },
+      { date: '2026-12-10', channel: 'paypal', net_usd: 10, fee_usd: 0.84, note: '' },
+    ]);
+    expect(t.byChannel.venmo).toBe(50);
+    expect(t.byChannel.paypal).toBe(50);
+    expect(t.total).toBe(100);
+    expect(t.feeByChannel.paypal).toBe(2.73);
+    expect(t.fees).toBe(2.73);
+    expect(t.updated).toBe('2026-12-10');
+  });
+  it('uses support wording: no raise language and no percentages on the page', async () => {
+    const dir = join(__dirname, '..', 'app', 'singapore');
+    for (const f of ['page.tsx', 'intro.ts', 'supporters.ts']) {
+      const text = readFileSync(join(dir, f), 'utf8');
+      expect(text, f).not.toMatch(/\brais(e|ed|ing)\b/i);
+      expect(text, f).not.toMatch(/\d\s?%|percent/i);
+    }
   });
 });
