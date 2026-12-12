@@ -5,8 +5,8 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:POID Bounty Deadlines
 BEGIN:VEVENT
-UID:poidh-1192-28406541@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1192-32938956@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20260628
 SUMMARY:Help Fund A Theoretical Neuroscience Paper - deadline
 DESCRIPTION:Stated: June 28 - 0.0195 ETH - https://poidh.xyz/base/bounty/11
@@ -14,8 +14,8 @@ DESCRIPTION:Stated: June 28 - 0.0195 ETH - https://poidh.xyz/base/bounty/11
 URL:https://poidh.xyz/base/bounty/1192
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1372-58621101@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1372-57749173@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20260930
 SUMMARY:Give old "mining" hardware a new life with PiLoader - deadline
 DESCRIPTION:Stated: 30 September 2026 - 0.0097 ETH - https://poidh.xyz/base
@@ -23,8 +23,8 @@ DESCRIPTION:Stated: 30 September 2026 - 0.0097 ETH - https://poidh.xyz/base
 URL:https://poidh.xyz/base/bounty/1372
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1489-1487021@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1489-20917631@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20261014
 SUMMARY:Post and fund a real task on Verdikta Bounties (≥0.0041 ETH)\, get 
  it judged\, publish a 300-word write-up — slot 3/4 - deadline
@@ -33,8 +33,8 @@ DESCRIPTION:Stated: 14 October 2026 - 0.0125 ETH - https://poidh.xyz/base/b
 URL:https://poidh.xyz/base/bounty/1489
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1488-50017227@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1488-19227264@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20261014
 SUMMARY:Post and fund a real task on Verdikta Bounties (≥0.0041 ETH)\, get 
  it judged\, publish a 300-word write-up — slot 2/4 - deadline
@@ -43,8 +43,8 @@ DESCRIPTION:Stated: 14 October 2026 - 0.0125 ETH - https://poidh.xyz/base/b
 URL:https://poidh.xyz/base/bounty/1488
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1487-2431571@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1487-44459475@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20261014
 SUMMARY:Post and fund a real task on Verdikta Bounties (≥0.0041 ETH)\, get 
  it judged\, publish a 300-word write-up — slot 1/4 - deadline
@@ -53,8 +53,8 @@ DESCRIPTION:Stated: 14 October 2026 - 0.0125 ETH - https://poidh.xyz/base/b
 URL:https://poidh.xyz/base/bounty/1487
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1492-14059509@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1492-93205031@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20261030
 SUMMARY:The Most Unnecessary Proof 🏆 - deadline
 DESCRIPTION:Stated: October 30\, 2026 - 0.001 ETH - https://poidh.xyz/base/
@@ -62,8 +62,8 @@ DESCRIPTION:Stated: October 30\, 2026 - 0.001 ETH - https://poidh.xyz/base/
 URL:https://poidh.xyz/base/bounty/1492
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1531-94041714@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1531-21578553@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20261112
 SUMMARY:FAO Operating Plan Contest - deadline
 DESCRIPTION:Stated: 12th November - 0.5 ETH - https://poidh.xyz/base/bounty
@@ -71,8 +71,8 @@ DESCRIPTION:Stated: 12th November - 0.5 ETH - https://poidh.xyz/base/bounty
 URL:https://poidh.xyz/base/bounty/1531
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1570-99051630@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1570-44961279@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20261128
 SUMMARY:Build a national 311 rat complaint map - deadline
 DESCRIPTION:Stated: November 28th - 0.0077 ETH - https://poidh.xyz/base/bou
@@ -80,8 +80,8 @@ DESCRIPTION:Stated: November 28th - 0.0077 ETH - https://poidh.xyz/base/bou
 URL:https://poidh.xyz/base/bounty/1570
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1527-20547656@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1527-26229902@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20261130
 SUMMARY:Best poidh Meme 📸 - deadline
 DESCRIPTION:Stated: November 30\, 2026 - 0.0045 ETH - https://poidh.xyz/bas
@@ -89,8 +89,8 @@ DESCRIPTION:Stated: November 30\, 2026 - 0.0045 ETH - https://poidh.xyz/bas
 URL:https://poidh.xyz/base/bounty/1527
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-335-53149048@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-335-56928231@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20261210
 SUMMARY:Teach Someone Bitcoin and Inflation: The One Question Bounty - dead
  line
@@ -99,8 +99,8 @@ DESCRIPTION:Stated: December 10th - 0.0111 ETH - https://poidh.xyz/base/bou
 URL:https://poidh.xyz/base/bounty/335
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1583-57516930@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1583-50705531@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20261211
 SUMMARY:Turn High Agency into a poster for kids - deadline
 DESCRIPTION:Stated: December 11th - 0.004 ETH - https://poidh.xyz/base/boun
@@ -108,8 +108,8 @@ DESCRIPTION:Stated: December 11th - 0.004 ETH - https://poidh.xyz/base/boun
 URL:https://poidh.xyz/base/bounty/1583
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1582-62254103@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1582-8057726@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20261211
 SUMMARY:Snowmoon: Lord Ephelion (Part A) - deadline
 DESCRIPTION:Stated: 11 December - 0.035 ETH - https://poidh.xyz/base/bounty
@@ -117,8 +117,8 @@ DESCRIPTION:Stated: 11 December - 0.035 ETH - https://poidh.xyz/base/bounty
 URL:https://poidh.xyz/base/bounty/1582
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1581-13530697@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1581-40187849@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20261211
 SUMMARY:Curate the list everyone should add 🗂️🐈 - deadline
 DESCRIPTION:Stated: Dec 11\, 2026 - 0.02143 ETH - https://poidh.xyz/base/bo
@@ -126,8 +126,8 @@ DESCRIPTION:Stated: Dec 11\, 2026 - 0.02143 ETH - https://poidh.xyz/base/bo
 URL:https://poidh.xyz/base/bounty/1581
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1584-72327595@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1584-3897337@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20261212
 SUMMARY:Make the best poidh mobile game 🕹️ - deadline
 DESCRIPTION:Stated: December 12th - 0.004 ETH - https://poidh.xyz/base/boun
@@ -135,8 +135,8 @@ DESCRIPTION:Stated: December 12th - 0.004 ETH - https://poidh.xyz/base/boun
 URL:https://poidh.xyz/base/bounty/1584
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1586-55338771@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1586-99627360@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20261213
 SUMMARY:Build the best AI scam detection game - deadline
 DESCRIPTION:Stated: December 13th - 0.004 ETH - https://poidh.xyz/base/boun
@@ -144,8 +144,8 @@ DESCRIPTION:Stated: December 13th - 0.004 ETH - https://poidh.xyz/base/boun
 URL:https://poidh.xyz/base/bounty/1586
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1585-1312057@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1585-681354@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20261213
 SUMMARY:Build an internet nostalgia machine - deadline
 DESCRIPTION:Stated: December 13th - 0.004 ETH - https://poidh.xyz/base/boun
@@ -153,8 +153,8 @@ DESCRIPTION:Stated: December 13th - 0.004 ETH - https://poidh.xyz/base/boun
 URL:https://poidh.xyz/base/bounty/1585
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1541-15579007@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1541-28511694@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20261215
 SUMMARY:Binary Pixels Bounty — Letters & Numbers Challenge! 🔠🔢 - deadline
 DESCRIPTION:Stated: December 15\, 2026 - 0.007 ETH - https://poidh.xyz/base
@@ -162,8 +162,8 @@ DESCRIPTION:Stated: December 15\, 2026 - 0.007 ETH - https://poidh.xyz/base
 URL:https://poidh.xyz/base/bounty/1541
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1587-97053681@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1587-42139530@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20261230
 SUMMARY:Best Poidh Meme December 📷 - deadline
 DESCRIPTION:Stated: December 30\, 2026 - 0.001 ETH - https://poidh.xyz/base
@@ -171,8 +171,8 @@ DESCRIPTION:Stated: December 30\, 2026 - 0.001 ETH - https://poidh.xyz/base
 URL:https://poidh.xyz/base/bounty/1587
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1536-26097530@zpoidh
-DTSTAMP:20261211T074601Z
+UID:poidh-1536-9068683@zpoidh
+DTSTAMP:20261212T024646Z
 DTSTART;VALUE=DATE:20261230
 SUMMARY:Help get Zaal to the World Zoroastrian Congress in Singapore - dead
  line
