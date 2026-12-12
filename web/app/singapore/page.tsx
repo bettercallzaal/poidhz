@@ -28,6 +28,37 @@ function Button({ href, children }: { href: string; children: React.ReactNode })
   return <a href={href} target="_blank" rel="noopener" className="inline-block rounded-lg bg-[var(--accent)] px-4 py-2 font-semibold text-[var(--on-accent)] no-underline">{children}</a>;
 }
 
+function SupportProgress({ total, goal, approx, showJump }: { total: number; goal: number; approx: boolean; showJump?: boolean }) {
+  const ratio = goal > 0 ? Math.min(1, Math.max(0, total / goal)) : 0;
+  return (
+    <div className="mt-4 max-w-2xl rounded-lg border border-[var(--line)] p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <p className="text-base font-bold sm:text-lg">
+          {approx ? 'About ' : ''}{usd(total)} of {usd(goal)}
+        </p>
+        {showJump && (
+          <a href="#how-to-back" className="text-sm font-semibold underline">
+            Back the trip
+          </a>
+        )}
+      </div>
+      <div
+        role="progressbar"
+        aria-label="Travel support progress"
+        aria-valuenow={Math.round(total)}
+        aria-valuemin={0}
+        aria-valuemax={goal}
+        className="mt-2 h-3 w-full overflow-hidden rounded-full bg-[var(--line)]"
+      >
+        <div
+          className="h-full w-full origin-left rounded-full bg-[var(--accent)]"
+          style={{ transform: `scaleX(${ratio})` }}
+        />
+      </div>
+    </div>
+  );
+}
+
 export default async function Singapore() {
   const t = totals();
   const pot = await loadPot(POIDH_BOUNTY_ID, POIDH_LAST_KNOWN);
@@ -50,6 +81,7 @@ export default async function Singapore() {
     <>
       <h1 className="mt-6 text-3xl font-bold tracking-tight">Help bring the World Zoroastrian Congress back to our community</h1>
       <p className="mt-3 max-w-2xl text-lg font-semibold">{PITCH}</p>
+      <SupportProgress total={total} goal={GOAL_USD} approx={poidhUsd != null} showJump />
       {STORY_BLOCKS.map((m) => (
         <div key={m.text.slice(0, 40)} className="mt-4 max-w-2xl">
           <p>{m.text}{m.link && <> <a className="underline" href={m.link.href} target="_blank" rel="noopener">{m.link.label}</a></>}</p>
@@ -81,8 +113,9 @@ export default async function Singapore() {
         </p>
       )}
 
-      <h2 className="mt-8 text-xl font-semibold">How to back</h2>
-      <p className="mt-2 max-w-2xl">Give $25, $50, $100, or another amount. These are examples, not reward tiers.</p>
+      <h2 id="how-to-back" className="mt-8 text-xl font-semibold">How to back</h2>
+      <SupportProgress total={total} goal={GOAL_USD} approx={poidhUsd != null} />
+      <p className="mt-3 max-w-2xl">Give $25, $50, $100, or another amount. These are examples, not reward tiers.</p>
       {pay.length > 0 && <div className="mt-3 flex flex-wrap gap-3">{pay.map((b) => <Button key={b.label} href={b.href}>{b.label}</Button>)}</div>}
       {!POIDH_BOUNTY_URL && <p className="mt-3 max-w-2xl">The POIDH bounty link goes here when it is live.</p>}
       <p className="mt-3 max-w-2xl">You can also send crypto directly to <span className="font-mono">zaal.eth</span>.</p>

@@ -4,17 +4,17 @@ import { join } from 'node:path';
 import { RECEIPTS, TRACKER_OPENED, totals, type Receipt } from '@/app/singapore/tracker';
 
 describe('singapore tracker', () => {
-  it('the live receipts: 9 settled gifts totaling $829 ($427 Venmo, $402 PayPal, $12.02 PayPal fees)', () => {
+  it('the live receipts: 10 settled gifts totaling $859 ($457 Venmo, $402 PayPal, $12.02 PayPal fees)', () => {
     const live = totals(RECEIPTS);
-    expect(RECEIPTS).toHaveLength(9);
-    expect(live.total).toBe(829);
-    expect(live.byChannel.venmo).toBe(427);
+    expect(RECEIPTS).toHaveLength(10);
+    expect(live.total).toBe(859);
+    expect(live.byChannel.venmo).toBe(457);
     expect(live.byChannel.paypal).toBe(402);
     expect(live.feeByChannel.venmo).toBe(0);
     expect(live.feeByChannel.paypal).toBe(12.02);
     expect(live.fees).toBe(12.02);
-    expect(live.remaining).toBe(171);
-    expect(live.updated).toBe('2026-12-09');
+    expect(live.remaining).toBe(141);
+    expect(live.updated).toBe('2026-12-10');
   });
 
   it('an empty list reads $0, dated the day it opened', () => {
@@ -224,7 +224,7 @@ describe('singapore supporters (ORD-2029)', () => {
   const page = readFileSync(join(__dirname, '..', 'app', 'singapore', 'page.tsx'), 'utf8');
   it('lists each supporter once, by name, with their own words or none', async () => {
     const { SUPPORTERS } = await import('@/app/singapore/supporters');
-    expect(SUPPORTERS).toHaveLength(9);
+    expect(SUPPORTERS).toHaveLength(10);
     expect(new Set(SUPPORTERS.map((s) => s.name)).size).toBe(SUPPORTERS.length);
     for (const s of SUPPORTERS) {
       expect(s.name.trim()).toBe(s.name);
@@ -232,6 +232,7 @@ describe('singapore supporters (ORD-2029)', () => {
       expect(['Venmo', 'PayPal', 'POIDH']).toContain(s.via);
       if (s.words !== undefined) expect(s.words.trim().length).toBeGreaterThan(0);
     }
+    expect(SUPPORTERS[0]).toEqual({ name: 'Persis', via: 'Venmo', words: 'Go spread Zoroastrianism!' });
     expect(SUPPORTERS.find((s) => s.name === 'Jamshed')?.words).toBeUndefined();
   });
   it('carries no amount: no dollar sign, currency word or digit in any name or note', async () => {
@@ -271,5 +272,19 @@ describe('singapore transparency (ORD-2058)', () => {
       expect(text, f).not.toMatch(/\brais(e|ed|ing)\b/i);
       expect(text, f).not.toMatch(/\d\s?%|percent/i);
     }
+  });
+  it('renders two synced progress bars: one at the top and one inside How to back', () => {
+    const page = readFileSync(join(__dirname, '..', 'app', 'singapore', 'page.tsx'), 'utf8');
+    const first = page.indexOf('<SupportProgress ');
+    const second = page.indexOf('<SupportProgress ', first + 1);
+    const storyStart = page.indexOf('{STORY_BLOCKS.map');
+    const backHeading = page.indexOf('>How to back<');
+    const thanksHeading = page.indexOf('{SUPPORTERS_HEADING}');
+    expect(first).toBeGreaterThan(-1);
+    expect(second).toBeGreaterThan(first);
+    expect(first).toBeLessThan(storyStart);
+    expect(second).toBeGreaterThan(backHeading);
+    expect(second).toBeLessThan(thanksHeading);
+    expect(page).toContain('role="progressbar"');
   });
 });

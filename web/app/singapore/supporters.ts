@@ -15,6 +15,7 @@ export const SUPPORTERS_HEADING = 'Thank you to everyone who has supported me';
 // Newest first.
 
 export const SUPPORTERS: Supporter[] = [
+  { name: 'Persis', via: 'Venmo', words: 'Go spread Zoroastrianism!' },
   { name: 'Perhaad', via: 'Venmo', words: 'Travel' },
   { name: 'Aspi and Anaheet', via: 'PayPal', words: 'Thank you for representing our community, Zaal!' },
   { name: 'Kirina', via: 'Venmo', words: 'GL' },
