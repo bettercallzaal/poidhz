@@ -1,20 +1,29 @@
 import { describe, it, expect } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { RECEIPTS, TRACKER_OPENED, totals, type Receipt } from '@/app/singapore/tracker';
+import { RECEIPTS, TRACKER_OPENED, UPDATED, totals, type Receipt } from '@/app/singapore/tracker';
 
 describe('singapore tracker', () => {
-  it('the live receipts: 9 settled gifts totaling $829 ($427 Venmo, $402 PayPal, $12.02 PayPal fees)', () => {
+  it('the live totals: $909 given ($507 Venmo, $402 PayPal), $12.02 PayPal fees, updated 13 Dec', () => {
     const live = totals(RECEIPTS);
-    expect(RECEIPTS).toHaveLength(9);
-    expect(live.total).toBe(829);
-    expect(live.byChannel.venmo).toBe(427);
+    expect(live.total).toBe(909);
+    expect(live.byChannel.venmo).toBe(507);
     expect(live.byChannel.paypal).toBe(402);
     expect(live.feeByChannel.venmo).toBe(0);
     expect(live.feeByChannel.paypal).toBe(12.02);
     expect(live.fees).toBe(12.02);
-    expect(live.remaining).toBe(171);
-    expect(live.updated).toBe('2026-12-09');
+    expect(live.remaining).toBe(91);
+    expect(live.updated).toBe('2026-12-13');
+  });
+
+  it('the public data holds only per-channel totals: one row per payment type, no single gift, no per-gift date', () => {
+    const channels = RECEIPTS.map((r) => r.channel);
+    expect(new Set(channels).size).toBe(channels.length);
+    expect(RECEIPTS.length).toBeLessThanOrEqual(5);
+    expect(RECEIPTS.every((r) => r.date === UPDATED)).toBe(true);
+    const src = readFileSync(join(__dirname, '..', 'app', 'singapore', 'tracker.ts'), 'utf8');
+    expect(src).not.toMatch(/community backer/);
+    expect(src).not.toMatch(/date:\s*'2026-1[0-2]-\d\d'/);
   });
 
   it('an empty list reads $0, dated the day it opened', () => {
@@ -253,16 +262,16 @@ describe('singapore supporters (ORD-2029)', () => {
 describe('singapore transparency (ORD-2058)', () => {
   it('counts Venmo as its own channel and sums each channel fee apart from what was given', () => {
     const t = totals([
-      { date: '2026-12-09', channel: 'venmo', net_usd: 50, fee_usd: 0, note: '' },
-      { date: '2026-12-09', channel: 'paypal', net_usd: 40, fee_usd: 1.89, note: '' },
-      { date: '2026-12-10', channel: 'paypal', net_usd: 10, fee_usd: 0.84, note: '' },
+      { date: '2026-11-03', channel: 'venmo', net_usd: 50, fee_usd: 0, note: 'fixture' },
+      { date: '2026-11-03', channel: 'paypal', net_usd: 40, fee_usd: 1.89, note: 'fixture' },
+      { date: '2026-11-04', channel: 'paypal', net_usd: 10, fee_usd: 0.84, note: 'fixture' },
     ]);
     expect(t.byChannel.venmo).toBe(50);
     expect(t.byChannel.paypal).toBe(50);
     expect(t.total).toBe(100);
     expect(t.feeByChannel.paypal).toBe(2.73);
     expect(t.fees).toBe(2.73);
-    expect(t.updated).toBe('2026-12-10');
+    expect(t.updated).toBe('2026-11-04');
   });
   it('uses support wording: no raise language and no percentages on the page', async () => {
     const dir = join(__dirname, '..', 'app', 'singapore');

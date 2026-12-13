@@ -1,7 +1,7 @@
 // Money tracker for the Singapore Congress crowdfund, across every platform.
-// One row per SETTLED receipt, at what the backer gave: Zaal covers the fees (his ruling 2026-11-11),
+// Totals per payment type of SETTLED receipts, at what the backers gave: Zaal covers the fees (his ruling 2026-11-11),
 // refunds come off. net_usd keeps its name. Aggregates only: never a name, email,
-// payment id, transaction hash or wallet. Add rows by PR; the page totals them.
+// payment id, transaction hash or wallet. Update a channel total by PR; the page adds them up.
 
 export type Channel = 'poidh' | 'stripe' | 'paypal' | 'venmo' | 'other';
 
@@ -22,19 +22,27 @@ export const GOAL_USD = 1000;
 // The day the tracker opened; shown as the "updated" date until the first receipt lands.
 export const TRACKER_OPENED = '2026-11-02';
 
-export const RECEIPTS: Receipt[] = [
-  // All 9 settled gifts confirmed by Zaal (2026-12-10, ORD-2058). Aggregates only: never names or IDs.
-  // Nov 8 PayPal ($101 sent, $97.98 net, $3.02 fee) replaces the earlier Nov 11 $100 rounded placeholder (same gift).
-  { date: '2026-11-08', channel: 'paypal', net_usd: 101, fee_usd: 3.02, note: 'community backer' },
-  { date: '2026-11-19', channel: 'venmo', net_usd: 150, fee_usd: 0, note: 'community backer' },
-  { date: '2026-12-06', channel: 'venmo', net_usd: 101, fee_usd: 0, note: 'community backer' },
-  { date: '2026-12-08', channel: 'paypal', net_usd: 100, fee_usd: 2.99, note: 'community backer' },
-  { date: '2026-12-08', channel: 'paypal', net_usd: 101, fee_usd: 3.02, note: 'community backer' },
-  { date: '2026-12-08', channel: 'venmo', net_usd: 101, fee_usd: 0, note: 'community backer' },
-  { date: '2026-12-08', channel: 'venmo', net_usd: 25, fee_usd: 0, note: 'community backer' },
-  { date: '2026-12-09', channel: 'paypal', net_usd: 100, fee_usd: 2.99, note: 'community backer' },
-  { date: '2026-12-09', channel: 'venmo', net_usd: 50, fee_usd: 0, note: 'community backer' },
+// ORD-2344 (Zaal, 2026-12-13): the public data holds ONLY the total and the fees for each payment type.
+// No single gift, no per-gift date, no per-person amount. A new gift is added into its channel's total
+// by PR (and UPDATED moves to that day); the gift itself stays in the private finance record.
+export type ChannelTotal = { channel: Channel; net_usd: number; fee_usd: number };
+
+export const CHANNEL_TOTALS: ChannelTotal[] = [
+  { channel: 'venmo', net_usd: 507, fee_usd: 0 },
+  { channel: 'paypal', net_usd: 402, fee_usd: 12.02 },
 ];
+
+// The day these totals were last brought up to date.
+export const UPDATED = '2026-12-13';
+
+// One row per payment type, dated by the page update, never by a gift.
+export const RECEIPTS: Receipt[] = CHANNEL_TOTALS.map((c) => ({
+  date: UPDATED,
+  channel: c.channel,
+  net_usd: c.net_usd,
+  fee_usd: c.fee_usd,
+  note: 'channel total',
+}));
 
 export const CHANNELS: { id: Channel; label: string }[] = [
   { id: 'poidh', label: 'POIDH' },
