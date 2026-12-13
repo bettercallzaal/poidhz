@@ -4,17 +4,17 @@ import { join } from 'node:path';
 import { RECEIPTS, TRACKER_OPENED, totals, type Receipt } from '@/app/singapore/tracker';
 
 describe('singapore tracker', () => {
-  it('the live receipts: 9 settled gifts totaling $829 ($427 Venmo, $402 PayPal, $12.02 PayPal fees)', () => {
+  it('the live receipts: 11 settled gifts totaling $909 ($507 Venmo, $402 PayPal, $12.02 PayPal fees)', () => {
     const live = totals(RECEIPTS);
-    expect(RECEIPTS).toHaveLength(9);
-    expect(live.total).toBe(829);
-    expect(live.byChannel.venmo).toBe(427);
+    expect(RECEIPTS).toHaveLength(11);
+    expect(live.total).toBe(909);
+    expect(live.byChannel.venmo).toBe(507);
     expect(live.byChannel.paypal).toBe(402);
     expect(live.feeByChannel.venmo).toBe(0);
     expect(live.feeByChannel.paypal).toBe(12.02);
     expect(live.fees).toBe(12.02);
-    expect(live.remaining).toBe(171);
-    expect(live.updated).toBe('2026-12-09');
+    expect(live.remaining).toBe(91);
+    expect(live.updated).toBe('2026-12-12');
   });
 
   it('an empty list reads $0, dated the day it opened', () => {
