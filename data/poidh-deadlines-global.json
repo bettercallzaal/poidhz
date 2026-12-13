@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T18:49:55.364671+00:00",
+  "generated_at": "2026-12-13T09:15:39.216801+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -20,7 +20,7 @@
       "bounty_id": 1372,
       "title": "Give old \"mining\" hardware a new life with PiLoader",
       "issuer": "0xd9a4c304e68b6b1779df9cc59b79de8cc3fd3117",
-      "amount_eth": 0.0097,
+      "amount_eth": 0.002,
       "deadline_iso": "2026-09-30",
       "deadline_raw_text": "30 September 2026",
       "deadline_status": "past",
@@ -133,7 +133,7 @@
       "amount_eth": 0.004,
       "deadline_iso": "2026-12-12",
       "deadline_raw_text": "December 12th",
-      "deadline_status": "upcoming",
+      "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/1584"
     },
     {
@@ -157,16 +157,6 @@
       "url": "https://poidh.xyz/base/bounty/1585"
     },
     {
-      "bounty_id": 1591,
-      "title": "Record a 100-second voice-over in clear native English (your real voice)",
-      "issuer": "0x2481e29895b43e87e547a50fb0bb5aa1e70585eb",
-      "amount_eth": 0.0025,
-      "deadline_iso": "2026-12-14",
-      "deadline_raw_text": "14 Dec 2026",
-      "deadline_status": "upcoming",
-      "url": "https://poidh.xyz/base/bounty/1591"
-    },
-    {
       "bounty_id": 1541,
       "title": "Binary Pixels Bounty \u2014 Letters & Numbers Challenge! \ud83d\udd20\ud83d\udd22",
       "issuer": "0xfc5708cb64604dcf6f62de5d63a051ed577e10c1",
@@ -175,6 +165,16 @@
       "deadline_raw_text": "December 15, 2026",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1541"
+    },
+    {
+      "bounty_id": 1593,
+      "title": "So signed: the most elaborate signature on the Clanker Vault petition",
+      "issuer": "0xb3a54d49f039b1f5ee50ed644d84551194cfec82",
+      "amount_eth": 0.0103,
+      "deadline_iso": "2026-12-16",
+      "deadline_raw_text": "16 December",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1593"
     },
     {
       "bounty_id": 1587,
