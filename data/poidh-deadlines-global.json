@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T19:56:32.704365+00:00",
+  "generated_at": "2026-12-15T15:37:35.110930+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -25,16 +25,6 @@
       "deadline_raw_text": "30 September 2026",
       "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/1372"
-    },
-    {
-      "bounty_id": 1489,
-      "title": "Post and fund a real task on Verdikta Bounties (\u22650.0041 ETH), get it judged, publish a 300-word write-up \u2014 slot 3/4",
-      "issuer": "0x5676a53433cb8622093e500d787ab3113a2e7948",
-      "amount_eth": 0.0125,
-      "deadline_iso": "2026-10-14",
-      "deadline_raw_text": "14 October 2026",
-      "deadline_status": "past",
-      "url": "https://poidh.xyz/base/bounty/1489"
     },
     {
       "bounty_id": 1488,
@@ -97,16 +87,6 @@
       "url": "https://poidh.xyz/base/bounty/1527"
     },
     {
-      "bounty_id": 335,
-      "title": "Teach Someone Bitcoin and Inflation: The One Question Bounty",
-      "issuer": "0x7cccff608dda05bde58a28b6910ebc78aea1d4a3",
-      "amount_eth": 0.0111,
-      "deadline_iso": "2026-12-10",
-      "deadline_raw_text": "December 10th",
-      "deadline_status": "past",
-      "url": "https://poidh.xyz/base/bounty/335"
-    },
-    {
       "bounty_id": 1582,
       "title": "Snowmoon: Lord Ephelion (Part A)",
       "issuer": "0x5be8bdc96c423f265fc589ff8611e4c72ee94dca",
@@ -130,7 +110,7 @@
       "bounty_id": 1585,
       "title": "Build an internet nostalgia machine",
       "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
-      "amount_eth": 0.004,
+      "amount_eth": 0.005,
       "deadline_iso": "2026-12-13",
       "deadline_raw_text": "December 13th",
       "deadline_status": "past",
@@ -155,6 +135,16 @@
       "deadline_raw_text": "16 December",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1593"
+    },
+    {
+      "bounty_id": 1601,
+      "title": "Build the coolest thing using ChatEVM x poidh",
+      "issuer": "0x07bd76c8f0a6d3c5b54780f30ebd5a612527b278",
+      "amount_eth": 0.00771,
+      "deadline_iso": "2026-12-20",
+      "deadline_raw_text": "December 20th",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1601"
     },
     {
       "bounty_id": 349,
