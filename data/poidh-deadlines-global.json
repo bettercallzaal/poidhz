@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T08:46:46.753602+00:00",
+  "generated_at": "2026-12-16T19:35:56.737970+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -97,20 +97,10 @@
       "url": "https://poidh.xyz/base/bounty/1541"
     },
     {
-      "bounty_id": 1593,
-      "title": "So signed: the most elaborate signature on the Clanker Vault petition",
-      "issuer": "0xb3a54d49f039b1f5ee50ed644d84551194cfec82",
-      "amount_eth": 0.0103,
-      "deadline_iso": "2026-12-16",
-      "deadline_raw_text": "16 December",
-      "deadline_status": "upcoming",
-      "url": "https://poidh.xyz/base/bounty/1593"
-    },
-    {
       "bounty_id": 1605,
       "title": "Share Present Weather in Your City",
       "issuer": "0xf6455398289eb4d8b11f18aac4f8f8ab59eacf4e",
-      "amount_eth": 0.001,
+      "amount_eth": 0.00405,
       "deadline_iso": "2026-12-19",
       "deadline_raw_text": "December 19th",
       "deadline_status": "upcoming",
@@ -130,11 +120,31 @@
       "bounty_id": 1604,
       "title": "Are thermal paper receipts slowly killing us?",
       "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
-      "amount_eth": 0.001,
+      "amount_eth": 0.002,
       "deadline_iso": "2026-12-21",
       "deadline_raw_text": "December 21st",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1604"
+    },
+    {
+      "bounty_id": 1607,
+      "title": "New Explore & Feed Pages: Share Your Feedback",
+      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
+      "amount_eth": 0.0045,
+      "deadline_iso": "2026-12-22",
+      "deadline_raw_text": "December 22nd",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1607"
+    },
+    {
+      "bounty_id": 1606,
+      "title": "Snowmoon: Lord Ephelion (Part B)",
+      "issuer": "0x5be8bdc96c423f265fc589ff8611e4c72ee94dca",
+      "amount_eth": 0.03,
+      "deadline_iso": "2026-12-23",
+      "deadline_raw_text": "23 December",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1606"
     },
     {
       "bounty_id": 349,
