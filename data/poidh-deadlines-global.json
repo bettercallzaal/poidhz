@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T19:35:56.737970+00:00",
+  "generated_at": "2026-12-17T01:53:32.201146+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -140,7 +140,7 @@
       "bounty_id": 1606,
       "title": "Snowmoon: Lord Ephelion (Part B)",
       "issuer": "0x5be8bdc96c423f265fc589ff8611e4c72ee94dca",
-      "amount_eth": 0.03,
+      "amount_eth": 0.034,
       "deadline_iso": "2026-12-23",
       "deadline_raw_text": "23 December",
       "deadline_status": "upcoming",
