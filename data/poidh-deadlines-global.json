@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T13:14:40.688437+00:00",
+  "generated_at": "2026-12-18T19:58:53.514191+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -215,6 +215,26 @@
       "deadline_raw_text": "30 December 2026",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1536"
+    },
+    {
+      "bounty_id": 1618,
+      "title": "Give Your Agent a Computational Research Laboratory",
+      "issuer": "0xa58b4a80de82b889ff40e487c58208a429c77f88",
+      "amount_eth": 0.0175,
+      "deadline_iso": "2027-01-01",
+      "deadline_raw_text": "January 1, 2027",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1618"
+    },
+    {
+      "bounty_id": 1617,
+      "title": "Can Your Agent Break DartLab Genome?",
+      "issuer": "0xa58b4a80de82b889ff40e487c58208a429c77f88",
+      "amount_eth": 0.0175,
+      "deadline_iso": "2027-01-01",
+      "deadline_raw_text": "January 1, 2027",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1617"
     },
     {
       "bounty_id": 1603,
