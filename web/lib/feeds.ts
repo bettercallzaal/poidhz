@@ -1,5 +1,5 @@
 import type { Phase, Round } from './types';
-import { publicRounds, roundPhase } from './rounds';
+import { canEnter, publicRounds, roundPhase } from './rounds';
 import { countText, roundName } from './format';
 
 export type FeedRound = { bounty_id: number; name: string; title: string; phase: Phase; closes_at: string | null; pot_usd: number | null; claims: number | null; url: string; board_url: string; claim_format: string; winner_claim_id: number | null };
@@ -15,8 +15,8 @@ export function roundsFeed(rounds: Round[], now: Date, site: string, channel: st
   }));
   return {
     generated_at: now.toISOString(), channel,
-    open: rows.filter((r) => r.phase === 'open'),
-    recent: rows.filter((r) => r.phase !== 'open').sort((a, b) => b.bounty_id - a.bounty_id),
+    open: rows.filter((r) => canEnter(r.phase)),
+    recent: rows.filter((r) => !canEnter(r.phase)).sort((a, b) => b.bounty_id - a.bounty_id),
   };
 }
 

@@ -13,6 +13,8 @@
   --card: rgba(13, 43, 80, 0.28);
   --accent: #f15e5f;
   --on-accent: #ffffff;
+  /* White on #f15e5f is about 3.2:1. Entry buttons and the Open pill use this darker fill, which clears 4.5:1. */
+  --accent-fill: #b42318;
   --warn: #ffe9a8;
 }
 @media (prefers-color-scheme: dark) {
@@ -25,6 +27,7 @@
 body { background: var(--bg-gradient); background-attachment: fixed; }
 /* In the base layer so a utility such as no-underline on a button can still win. */
 @layer base { a { text-decoration: underline; text-underline-offset: 3px; } }
+:focus-visible { outline: 3px solid #ffffff; outline-offset: 2px; box-shadow: 0 0 0 6px #0b3a6e; }
 /* Every boxed block on the site carries this border class, so one rule gives
    them poidh's tinted card instead of touching each page. */
 [class*="border-[var(--line)]"] { background-color: var(--card); }

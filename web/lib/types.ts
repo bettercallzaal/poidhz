@@ -5,7 +5,7 @@ export type Round = {
   amount_usd?: number | null; claims?: number | null; winner?: Winner | null;
   created_at?: string | null; amount_eth?: number | null; cast_by?: string | null;
 };
-export type Phase = 'open' | 'awaiting-pick' | 'won' | 'canceled' | 'closed';
+export type Phase = 'open' | 'voting' | 'awaiting-pick' | 'won' | 'canceled' | 'closed';
 export type Claim = {
   claim_id: number; bounty_id: number; wallet: string; title: string; description: string;
   image_url: string | null; accepted: boolean; handle: string | null;
