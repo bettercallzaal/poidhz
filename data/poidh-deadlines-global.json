@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T19:58:53.514191+00:00",
+  "generated_at": "2026-12-19T00:51:09.433009+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -95,16 +95,6 @@
       "deadline_raw_text": "December 15, 2026",
       "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/1541"
-    },
-    {
-      "bounty_id": 1605,
-      "title": "Share Present Weather in Your City",
-      "issuer": "0xf6455398289eb4d8b11f18aac4f8f8ab59eacf4e",
-      "amount_eth": 0.00405,
-      "deadline_iso": "2026-12-19",
-      "deadline_raw_text": "December 19th",
-      "deadline_status": "upcoming",
-      "url": "https://poidh.xyz/base/bounty/1605"
     },
     {
       "bounty_id": 1601,
