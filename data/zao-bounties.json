@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T00:51:30.395283+00:00",
+ "generated_at": "2026-12-18T19:45:36.045686+00:00",
  "chain_id": 8453,
  "scanned": 1122,
  "ours": [
@@ -12,7 +12,9 @@
    "status": "open",
    "has_claims": true,
    "multiplayer": true,
-   "url": "https://poidh.xyz/base/bounty/1588"
+   "url": "https://poidh.xyz/base/bounty/1588",
+   "claims": 39,
+   "winner_set": false
   },
   {
    "id": 1568,
@@ -23,7 +25,9 @@
    "status": "closed",
    "has_claims": true,
    "multiplayer": true,
-   "url": "https://poidh.xyz/base/bounty/1568"
+   "url": "https://poidh.xyz/base/bounty/1568",
+   "claims": 62,
+   "winner_set": true
   },
   {
    "id": 1536,
@@ -34,7 +38,9 @@
    "status": "open",
    "has_claims": true,
    "multiplayer": true,
-   "url": "https://poidh.xyz/base/bounty/1536"
+   "url": "https://poidh.xyz/base/bounty/1536",
+   "claims": 16,
+   "winner_set": false
   },
   {
    "id": 1460,
@@ -45,7 +51,9 @@
    "status": "closed",
    "has_claims": true,
    "multiplayer": true,
-   "url": "https://poidh.xyz/base/bounty/1460"
+   "url": "https://poidh.xyz/base/bounty/1460",
+   "claims": 12,
+   "winner_set": true
   },
   {
    "id": 1453,
@@ -56,7 +64,9 @@
    "status": "closed",
    "has_claims": true,
    "multiplayer": true,
-   "url": "https://poidh.xyz/base/bounty/1453"
+   "url": "https://poidh.xyz/base/bounty/1453",
+   "claims": 3,
+   "winner_set": true
   },
   {
    "id": 1446,
@@ -67,7 +77,9 @@
    "status": "closed",
    "has_claims": true,
    "multiplayer": true,
-   "url": "https://poidh.xyz/base/bounty/1446"
+   "url": "https://poidh.xyz/base/bounty/1446",
+   "claims": 3,
+   "winner_set": true
   },
   {
    "id": 1421,
@@ -78,7 +90,9 @@
    "status": "closed",
    "has_claims": true,
    "multiplayer": true,
-   "url": "https://poidh.xyz/base/bounty/1421"
+   "url": "https://poidh.xyz/base/bounty/1421",
+   "claims": 19,
+   "winner_set": true
   },
   {
    "id": 1418,
@@ -89,7 +103,9 @@
    "status": "closed",
    "has_claims": true,
    "multiplayer": true,
-   "url": "https://poidh.xyz/base/bounty/1418"
+   "url": "https://poidh.xyz/base/bounty/1418",
+   "claims": 6,
+   "winner_set": true
   },
   {
    "id": 1412,
@@ -100,7 +116,9 @@
    "status": "closed",
    "has_claims": true,
    "multiplayer": true,
-   "url": "https://poidh.xyz/base/bounty/1412"
+   "url": "https://poidh.xyz/base/bounty/1412",
+   "claims": 5,
+   "winner_set": true
   },
   {
    "id": 1410,
@@ -111,7 +129,9 @@
    "status": "closed",
    "has_claims": true,
    "multiplayer": true,
-   "url": "https://poidh.xyz/base/bounty/1410"
+   "url": "https://poidh.xyz/base/bounty/1410",
+   "claims": 8,
+   "winner_set": true
   },
   {
    "id": 1409,
@@ -122,7 +142,9 @@
    "status": "closed",
    "has_claims": true,
    "multiplayer": true,
-   "url": "https://poidh.xyz/base/bounty/1409"
+   "url": "https://poidh.xyz/base/bounty/1409",
+   "claims": 6,
+   "winner_set": true
   },
   {
    "id": 1330,
@@ -133,7 +155,9 @@
    "status": "closed",
    "has_claims": true,
    "multiplayer": true,
-   "url": "https://poidh.xyz/base/bounty/1330"
+   "url": "https://poidh.xyz/base/bounty/1330",
+   "claims": 9,
+   "winner_set": true
   },
   {
    "id": 1180,
@@ -144,7 +168,9 @@
    "status": "closed",
    "has_claims": true,
    "multiplayer": true,
-   "url": "https://poidh.xyz/base/bounty/1180"
+   "url": "https://poidh.xyz/base/bounty/1180",
+   "claims": 8,
+   "winner_set": true
   },
   {
    "id": 1166,
@@ -155,7 +181,9 @@
    "status": "closed",
    "has_claims": true,
    "multiplayer": true,
-   "url": "https://poidh.xyz/base/bounty/1166"
+   "url": "https://poidh.xyz/base/bounty/1166",
+   "claims": 8,
+   "winner_set": true
   },
   {
    "id": 1151,
@@ -166,7 +194,9 @@
    "status": "closed",
    "has_claims": true,
    "multiplayer": true,
-   "url": "https://poidh.xyz/base/bounty/1151"
+   "url": "https://poidh.xyz/base/bounty/1151",
+   "claims": 11,
+   "winner_set": true
   }
  ],
  "community": [

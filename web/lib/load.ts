@@ -9,6 +9,7 @@ import { claimsFor } from './claims';
 import { buildPeople } from './people';
 import { personBountyIds, publicRounds } from './rounds';
 import { mergeBounties, type ZaoList } from './zao';
+import { fetchMissingClaimCounts } from './entry-counts';
 
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://poidhz.com';
 export { sources };
@@ -23,7 +24,10 @@ export async function loadAll() {
   const tracked = (live.rounds as Round[]).filter((r) => r.bounty_id === undefined || !issuerOf.has(r.bounty_id) || issuers.has(issuerOf.get(r.bounty_id)!));
   // The full scan is optional: without it the board still shows every tracked round.
   const list = (await json('zao-bounties.json').catch(() => null)) as ZaoList;
-  const rounds = mergeBounties(tracked, list, (sources as { issuer_names?: Record<string, string> }).issuer_names ?? {});
+  const merged = mergeBounties(tracked, list, (sources as { issuer_names?: Record<string, string> }).issuer_names ?? {});
+  // The list file stores a count when the refresh could read one. Anything
+  // still null is asked of claims.fetchBountyClaims here. A miss stays null.
+  const rounds = await fetchMissingClaimCounts(merged, sources.chain_id);
   const files = (await readdir(join(DATA, 'feedback'))).filter((f) => f.endsWith('.json'));
   const notes = notesFrom(await Promise.all(files.map((f) => json(join('feedback', f)))));
   const leaderboard = (await json('leaderboard.json')) as LeaderRow[];
