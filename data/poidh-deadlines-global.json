@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T17:14:50.224700+00:00",
+  "generated_at": "2026-12-19T21:37:34.768149+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -200,7 +200,7 @@
       "bounty_id": 1621,
       "title": "Design best Xmas gift box for Gifted Stock",
       "issuer": "0x70d9b2084d24823789073d3732a327b2c18a7e6f",
-      "amount_eth": 0.0181,
+      "amount_eth": 0.0196,
       "deadline_iso": "2026-12-31",
       "deadline_raw_text": "December 31st, 2026",
       "deadline_status": "upcoming",
