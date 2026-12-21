@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T11:05:48.461699+00:00",
+  "generated_at": "2026-12-21T21:15:22.401876+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -127,6 +127,16 @@
       "url": "https://poidh.xyz/base/bounty/1606"
     },
     {
+      "bounty_id": 1626,
+      "title": "Put Vercel's agentic onboarding to the test",
+      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
+      "amount_eth": 0.0069,
+      "deadline_iso": "2026-12-25",
+      "deadline_raw_text": "December 25th, 2026",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1626"
+    },
+    {
       "bounty_id": 349,
       "title": "find the ugliest Christmas decoration \ud83c\udf81",
       "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
@@ -157,6 +167,16 @@
       "url": "https://poidh.xyz/base/bounty/347"
     },
     {
+      "bounty_id": 1627,
+      "title": "Build a social feed that only shows good things happening in the world",
+      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
+      "amount_eth": 0.0035,
+      "deadline_iso": "2026-12-27",
+      "deadline_raw_text": "December 27th, 2026",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1627"
+    },
+    {
       "bounty_id": 56,
       "title": "\ud83c\udf4a Help Juicebox get through Glamsterdam!",
       "issuer": "0x823b92d6a4b2aed4b15675c7917c9f922ea8adad",
@@ -165,6 +185,16 @@
       "deadline_raw_text": "December 27th",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/56"
+    },
+    {
+      "bounty_id": 351,
+      "title": "Put poidh's agentic onboarding to the test \ud83d\udd79\ufe0f",
+      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
+      "amount_eth": 0.002,
+      "deadline_iso": "2026-12-28",
+      "deadline_raw_text": "December 28th, 2026",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/351"
     },
     {
       "bounty_id": 1609,
@@ -195,6 +225,16 @@
       "deadline_raw_text": "30 December 2026",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1536"
+    },
+    {
+      "bounty_id": 1625,
+      "title": "The window you looked out of most in 2026 \ud83e\ude9f",
+      "issuer": "0xd34f10e24ecce7b943aaa859460d7cd5c6e50f60",
+      "amount_eth": 0.0015,
+      "deadline_iso": "2026-12-31",
+      "deadline_raw_text": "31 December 2026",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1625"
     },
     {
       "bounty_id": 1621,
