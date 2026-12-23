@@ -3,6 +3,12 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { RECEIPTS, TRACKER_OPENED, UPDATED, totals, type Receipt } from '@/app/singapore/tracker';
 
+const DIR = join(__dirname, '..', 'app', 'singapore');
+const read = (file: string) => readFileSync(join(DIR, file), 'utf8');
+// Every source file under /singapore, sub pages included.
+const sourceFiles = () => (readdirSync(DIR, { recursive: true }) as string[]).filter((f) => /\.tsx?$/.test(f)).map((f) => f.replace(/\\/g, '/'));
+const PAGE_FILES = ['page.tsx', 'story/page.tsx', 'learn/page.tsx', 'supporters/page.tsx', 'trip/page.tsx', 'sources/page.tsx'];
+
 describe('singapore tracker', () => {
   it('the live totals: $909 given ($507 Venmo, $402 PayPal), $12.02 PayPal fees, updated 13 Dec', () => {
     const live = totals(RECEIPTS);
@@ -59,7 +65,7 @@ describe('owner seed sits on top of the goal (misc item 260)', () => {
     expect(t.updated).toBe('2026-11-06');
   });
   it('the START table adds up to the trip: 900 + 200 + 100 + 1,000 = 2,200, with no $900 community row', () => {
-    const page = readFileSync(join(__dirname, '../app/singapore/page.tsx'), 'utf8');
+    const page = read('trip/page.tsx');
     const rows = [...page.matchAll(/\['([^']+)', '\$([\d,]+)', '[^']*'\]/g)].map((m) => [m[1], Number(m[2].replace(',', ''))] as const);
     const trip = rows.find(([k]) => k === 'Estimated travel cost')![1];
     const parts = rows.filter(([k]) => k !== 'Estimated travel cost').reduce((a, [, v]) => a + v, 0);
@@ -70,13 +76,13 @@ describe('owner seed sits on top of the goal (misc item 260)', () => {
 });
 
 describe('singapore page', () => {
-  const src = readFileSync(join(__dirname, '..', 'app', 'singapore', 'page.tsx'), 'utf8');
+  const src = read('page.tsx');
   it('renders a button only for a non-empty link and carries no placeholder text', () => {
     expect(src).toContain('.filter((b) => b.href)');
-    expect(src).toContain('QUESTION_URL &&');
+    expect(read('learn/page.tsx')).toContain('QUESTION_URL &&');
     expect(src).toContain('zaal.eth');
     expect(src).toContain('href={STRIPE_REQUEST_URL}');
-    expect(src).not.toMatch(/coming soon|TODO|TBD|\[[A-Z ]+\]/i);
+    for (const f of [...PAGE_FILES, 'parts.tsx']) expect(read(f), f).not.toMatch(/coming soon|TODO|TBD|\[[A-Z ]+\]/i);
   });
 });
 
@@ -90,7 +96,7 @@ describe('singapore story', () => {
 });
 
 describe('singapore story blocks (bounty v19b order and words)', () => {
-  const page = readFileSync(join(__dirname, '../app/singapore/page.tsx'), 'utf8');
+  const page = read('page.tsx');
   it('is plain voice and names no family member', async () => {
     const { PITCH, STORY_BLOCKS, FUN_FACTS, FUN_FACTS_INTRO } = await import('@/app/singapore/intro');
     const all = [PITCH, ...STORY_BLOCKS.map((b) => b.text), FUN_FACTS_INTRO, ...FUN_FACTS].join('\n');
@@ -114,7 +120,7 @@ describe('singapore story blocks (bounty v19b order and words)', () => {
     const all = STORY_BLOCKS.map((b) => b.text).join(' ');
     for (const k of ['28 to 30 December 2026', 'covers my hotel, registration and meals, but not the flight', 'already bought, and this fundraiser helps pay them back', 'the extra hotel night the day before', 'death penalty', 'my version of art', 'The ZAO', 'first $100 on POIDH myself']) expect(all).toContain(k);
     expect(all).not.toContain('shuffl');
-    expect(page).toContain("'Flights already bought; this pays them back'");
+    expect(read('trip/page.tsx')).toContain("'Flights already bought; this pays them back'");
   });
   it('photos: two archive images, three house warming photos and the subsidy letter, all present', async () => {
     const { STORY_BLOCKS } = await import('@/app/singapore/intro');
@@ -125,10 +131,13 @@ describe('singapore story blocks (bounty v19b order and words)', () => {
     for (const i of local) expect(readFileSync(join(__dirname, '../..', i.src)).length).toBeGreaterThan(100000);
   });
   it('How to back sits under Given so far, before Where the trip stands, with the POIDH placeholder', () => {
-    const raised = page.indexOf('>Given so far<'), back = page.indexOf('>How to back<'), trip = page.indexOf('>Where the trip stands<');
-    expect(raised).toBeGreaterThan(page.indexOf('{STORY_BLOCKS.map'));
+    const raised = page.indexOf('>Given so far<'), back = page.indexOf('>How to back<'), links = page.indexOf('{PAGES.map');
+    expect(raised).toBeGreaterThan(page.indexOf('<Blocks'));
     expect(raised).toBeLessThan(back);
-    expect(back).toBeLessThan(trip);
+    // Where the trip stands is its own page now, reached from the links below How to back.
+    expect(back).toBeLessThan(links);
+    expect(page).not.toContain('>Where the trip stands<');
+    expect(read('trip/page.tsx')).toContain('>Where the trip stands<');
     expect(page).toContain('{!POIDH_BOUNTY_URL && <p className="mt-3 max-w-2xl">The POIDH bounty link goes here when it is live.</p>}');
   });
   it('the story section keeps only what the main story does not tell', async () => {
@@ -147,9 +156,8 @@ if (privateNames.length === 0) console.warn(`SKIPPED family-names guard: ${NAMES
 
 describe.skipIf(privateNames.length === 0)('singapore names no family member (private list)', () => {
   it('no name from the private list appears in any /singapore source file', () => {
-    const dir = join(__dirname, '..', 'app', 'singapore');
-    for (const f of readdirSync(dir)) {
-      const text = readFileSync(join(dir, f), 'utf8');
+    for (const f of sourceFiles()) {
+      const text = read(f);
       for (const n of privateNames) expect(text.includes(n), `${f} contains a private name`).toBe(false);
     }
   });
@@ -160,8 +168,7 @@ describe.skipIf(privateNames.length === 0)('singapore names no family member (pr
 
 describe('singapore v15c (items 263 to 265)', () => {
   it('makes no fixed content promise anywhere on the page', () => {
-    const dir = join(__dirname, '..', 'app', 'singapore');
-    for (const f of readdirSync(dir)) expect(readFileSync(join(dir, f), 'utf8'), f).not.toMatch(/dispatch|livestream|one recap/i);
+    for (const f of sourceFiles()) expect(read(f), f).not.toMatch(/dispatch|livestream|one recap/i);
   });
   it('carries his essay paragraphs, the explained terms, the corrections, and the interview links', async () => {
     const m = await import('@/app/singapore/intro');
@@ -230,7 +237,7 @@ describe('singapore v19b, the cast text (items 279 to 297)', () => {
 
 describe('singapore supporters (ORD-2029)', () => {
   const src = readFileSync(join(__dirname, '..', 'app', 'singapore', 'supporters.ts'), 'utf8');
-  const page = readFileSync(join(__dirname, '..', 'app', 'singapore', 'page.tsx'), 'utf8');
+  const page = read('supporters/page.tsx');
   it('lists each supporter once, by name, with their own words or none', async () => {
     const { SUPPORTERS } = await import('@/app/singapore/supporters');
     expect(SUPPORTERS).toHaveLength(9);
@@ -251,10 +258,14 @@ describe('singapore supporters (ORD-2029)', () => {
     }
     expect(src).not.toMatch(/\$\s?\d|net_usd|amount:/);
   });
-  it('sits after How to back and before Where the trip stands, and only when there is someone to thank', () => {
-    const back = page.indexOf('>How to back<'), thanks = page.indexOf('{SUPPORTERS_HEADING}'), trip = page.indexOf('>Where the trip stands<');
-    expect(back).toBeLessThan(thanks);
-    expect(thanks).toBeLessThan(trip);
+  it('sits after How to back and before Where the trip stands, and only when there is someone to thank', async () => {
+    const { PAGES } = await import('@/app/singapore/parts');
+    const front = read('page.tsx');
+    expect(front.indexOf('>How to back<')).toBeLessThan(front.indexOf('{PAGES.map'));
+    const at = (href: string) => PAGES.findIndex((p) => p.href === href);
+    expect(at('/singapore/supporters')).toBeGreaterThan(-1);
+    expect(at('/singapore/supporters')).toBeLessThan(at('/singapore/trip'));
+    expect(page).toContain('{SUPPORTERS_HEADING}');
     expect(page).toContain('{SUPPORTERS.length > 0 && (');
   });
 });
@@ -274,11 +285,31 @@ describe('singapore transparency (ORD-2058)', () => {
     expect(t.updated).toBe('2026-11-04');
   });
   it('uses support wording: no raise language and no percentages on the page', async () => {
-    const dir = join(__dirname, '..', 'app', 'singapore');
-    for (const f of ['page.tsx', 'intro.ts', 'supporters.ts']) {
-      const text = readFileSync(join(dir, f), 'utf8');
+    for (const f of [...PAGE_FILES, 'parts.tsx', 'intro.ts', 'supporters.ts']) {
+      const text = read(f);
       expect(text, f).not.toMatch(/\brais(e|ed|ing)\b/i);
       expect(text, f).not.toMatch(/\d\s?%|percent/i);
     }
+  });
+});
+
+describe('singapore split into pages (ORD-2532)', () => {
+  it('has a page for every link, and each sub page carries the nav back and on', async () => {
+    const { PAGES } = await import('@/app/singapore/parts');
+    expect(PAGES.map((p) => `${p.href.replace('/singapore/', '')}/page.tsx`)).toEqual(PAGE_FILES.slice(1));
+    for (const p of PAGES) expect(read(`${p.href.replace('/singapore/', '')}/page.tsx`)).toContain(`<PageNav current="${p.href}" />`);
+    expect(read('parts.tsx')).toContain('href="/singapore">');
+    expect(read('parts.tsx')).toContain('href={next.href}');
+  });
+  it('the front page and the story page split the story blocks with none lost or repeated', async () => {
+    const { FRONT_BLOCKS } = await import('@/app/singapore/parts');
+    const { STORY_BLOCKS } = await import('@/app/singapore/intro');
+    expect(FRONT_BLOCKS).toBe(3);
+    expect(read('page.tsx')).toContain('STORY_BLOCKS.slice(0, FRONT_BLOCKS)');
+    expect(read('story/page.tsx')).toContain('STORY_BLOCKS.slice(FRONT_BLOCKS)');
+    expect(STORY_BLOCKS[FRONT_BLOCKS].text).toContain("here's how I got here");
+  });
+  it('the not tax-deductible line sits directly under the pay buttons', () => {
+    expect(read('page.tsx')).toMatch(/\{b\.label\}<\/Button>\)\}<\/div>\}\n\s*<p[^>]*>This is personal travel support\. Contributions are not tax-deductible\.<\/p>/);
   });
 });
