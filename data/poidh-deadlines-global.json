@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T10:44:50.295698+00:00",
+  "generated_at": "2026-12-23T19:14:53.571638+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -137,6 +137,16 @@
       "url": "https://poidh.xyz/base/bounty/347"
     },
     {
+      "bounty_id": 1630,
+      "title": "Live from your Lens: Collective Memory Dispatch",
+      "issuer": "0xf6455398289eb4d8b11f18aac4f8f8ab59eacf4e",
+      "amount_eth": 0.00313,
+      "deadline_iso": "2026-12-26",
+      "deadline_raw_text": "December 26th",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1630"
+    },
+    {
       "bounty_id": 1627,
       "title": "Build a social feed that only shows good things happening in the world",
       "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
@@ -165,6 +175,16 @@
       "deadline_raw_text": "December 28th, 2026",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/351"
+    },
+    {
+      "bounty_id": 1629,
+      "title": "Tell an AI what it smells like \ud83d\udc43",
+      "issuer": "0x74998539998a37a4d99bb4aaa73215a977cde68e",
+      "amount_eth": 0.0025,
+      "deadline_iso": "2026-12-30",
+      "deadline_raw_text": "December 30, 2026",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1629"
     },
     {
       "bounty_id": 1609,
