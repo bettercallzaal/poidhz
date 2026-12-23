@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T01:39:06.801620+00:00",
+  "generated_at": "2026-12-23T10:44:50.295698+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -210,7 +210,7 @@
       "bounty_id": 1621,
       "title": "Design best Xmas gift box for Gifted Stock",
       "issuer": "0x70d9b2084d24823789073d3732a327b2c18a7e6f",
-      "amount_eth": 0.0226,
+      "amount_eth": 0.0236,
       "deadline_iso": "2026-12-31",
       "deadline_raw_text": "December 31st, 2026",
       "deadline_status": "upcoming",
@@ -245,6 +245,16 @@
       "deadline_raw_text": "1 January 2027",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1603"
+    },
+    {
+      "bounty_id": 1628,
+      "title": "Straitwatch playtest bounty: highest Home Waters score",
+      "issuer": "0xf0462fdb41eb037ca184391d674b9c1f11bd14a2",
+      "amount_eth": 0.0089,
+      "deadline_iso": "2027-01-04",
+      "deadline_raw_text": "Jan 4, 2027",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1628"
     }
   ]
 }
