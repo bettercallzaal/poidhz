@@ -10,14 +10,14 @@ const sourceFiles = () => (readdirSync(DIR, { recursive: true }) as string[]).fi
 const PAGE_FILES = ['page.tsx', 'updates/page.tsx', 'story/page.tsx', 'learn/page.tsx', 'supporters/page.tsx', 'trip/page.tsx', 'sources/page.tsx'];
 
 describe('singapore tracker', () => {
-  it('the live totals: $1,084 given ($682 Venmo, $402 PayPal), $12.02 PayPal fees, updated 24 Dec, goal reached', () => {
+  it('the live totals: $1,209 given ($757 Venmo, $452 PayPal), $13.52 PayPal fees, updated 24 Dec, goal reached', () => {
     const live = totals(RECEIPTS);
-    expect(live.total).toBe(1084);
-    expect(live.byChannel.venmo).toBe(682);
-    expect(live.byChannel.paypal).toBe(402);
+    expect(live.total).toBe(1209);
+    expect(live.byChannel.venmo).toBe(757);
+    expect(live.byChannel.paypal).toBe(452);
     expect(live.feeByChannel.venmo).toBe(0);
-    expect(live.feeByChannel.paypal).toBe(12.02);
-    expect(live.fees).toBe(12.02);
+    expect(live.feeByChannel.paypal).toBe(13.52);
+    expect(live.fees).toBe(13.52);
     expect(live.remaining).toBe(0);
     expect(live.updated).toBe('2026-12-24');
   });
