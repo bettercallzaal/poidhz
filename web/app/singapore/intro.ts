@@ -117,7 +117,7 @@ export const STORY_BLOCKS: StoryBlock[] = [
     text: "The goal is $1,000 from the community across every platform. On top of that, I put in the first $100 on POIDH myself. The front page shows the current amount on all platforms.",
   },
   {
-    text: "If you can support me, I'd love that. If not, I'll keep rocking out until I reach the $1,000, even if I have to keep crowdfunding after the trip.",
+    text: "If you can support me, I'd love that.",
   },
 ];
 export const FUN_FACTS_INTRO = 'A few fun facts, the way my dad explains them, to get your questions going:';

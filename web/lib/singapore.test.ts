@@ -112,7 +112,7 @@ describe('singapore story blocks (bounty v19b order and words)', () => {
     expect(STORY_BLOCKS[2].text.startsWith('Back this bounty and send me your questions')).toBe(true);
     expect(STORY_BLOCKS[3].text).toBe("And as always, POIDH (pics or it didn't happen), so here's how I got here.");
     expect(STORY_BLOCKS[4].text.startsWith("I'm Zaal.")).toBe(true);
-    expect(STORY_BLOCKS.at(-1)!.text).toContain("I'll keep rocking out");
+    expect(STORY_BLOCKS.at(-1)!.text).toContain("I'd love that.");
     const order = ['Before I became a priest, I had my Navjote', "Pluralism Project's page", 'Becoming a priest started years before India', "Here's my Navar", 'Zoroastrian kid at Catholic school', 'That 2016 college essay opened with', 'Congress in New York', 'congress in London', 'house warming jashan in my own home', 'Which brings me to Singapore', 'full subsidy from ZYAB', 'flights are around $2k'];
     const idx = order.map((k) => STORY_BLOCKS.findIndex((b) => b.text.includes(k)));
     for (let i = 1; i < idx.length; i++) expect(idx[i]).toBeGreaterThan(idx[i - 1]);
@@ -244,7 +244,7 @@ describe('singapore supporters (ORD-2029)', () => {
   const page = read('supporters/page.tsx');
   it('lists each supporter once, by name, with their own words or none', async () => {
     const { SUPPORTERS } = await import('@/app/singapore/supporters');
-    expect(SUPPORTERS).toHaveLength(13);
+    expect(SUPPORTERS).toHaveLength(15);
     expect(new Set(SUPPORTERS.map((s) => s.name)).size).toBe(SUPPORTERS.length);
     for (const s of SUPPORTERS) {
       expect(s.name.trim()).toBe(s.name);

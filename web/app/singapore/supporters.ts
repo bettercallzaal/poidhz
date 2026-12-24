@@ -17,7 +17,9 @@ export const SUPPORTERS_HEADING = 'Thank you to everyone who has supported me';
 export const SUPPORTERS: Supporter[] = [
   { name: 'Farokh', via: 'Venmo' },
   { name: 'Vishal', via: 'Venmo', words: 'Zoroastrian Congress - Singapore' },
+  { name: 'Shiavax', via: 'Venmo', words: 'Best wishes Zaal, safe travels.' },
   { name: 'Kayanush', via: 'Venmo', words: 'WZC Travel to Singapore' },
+  { name: 'Rashna', via: 'PayPal', words: 'Have a successful trip Zaal.' },
   { name: 'Persis', via: 'Venmo', words: 'Go spread Zoroastrianism!' },
   { name: 'Perhaad', via: 'Venmo', words: 'Travel' },
   { name: 'Aspi and Anaheet', via: 'PayPal', words: 'Thank you for representing our community, Zaal!' },
