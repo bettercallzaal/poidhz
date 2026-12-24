@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T00:51:09.433009+00:00",
+  "generated_at": "2026-12-23T19:14:53.571638+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -15,16 +15,6 @@
       "deadline_raw_text": "June 28",
       "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/1192"
-    },
-    {
-      "bounty_id": 1372,
-      "title": "Give old \"mining\" hardware a new life with PiLoader",
-      "issuer": "0xd9a4c304e68b6b1779df9cc59b79de8cc3fd3117",
-      "amount_eth": 0.002,
-      "deadline_iso": "2026-09-30",
-      "deadline_raw_text": "30 September 2026",
-      "deadline_status": "past",
-      "url": "https://poidh.xyz/base/bounty/1372"
     },
     {
       "bounty_id": 1488,
@@ -87,43 +77,13 @@
       "url": "https://poidh.xyz/base/bounty/1527"
     },
     {
-      "bounty_id": 1541,
-      "title": "Binary Pixels Bounty \u2014 Letters & Numbers Challenge! \ud83d\udd20\ud83d\udd22",
-      "issuer": "0xfc5708cb64604dcf6f62de5d63a051ed577e10c1",
-      "amount_eth": 0.007,
-      "deadline_iso": "2026-12-15",
-      "deadline_raw_text": "December 15, 2026",
-      "deadline_status": "past",
-      "url": "https://poidh.xyz/base/bounty/1541"
-    },
-    {
-      "bounty_id": 1601,
-      "title": "Build the coolest thing using ChatEVM x poidh",
-      "issuer": "0x07bd76c8f0a6d3c5b54780f30ebd5a612527b278",
-      "amount_eth": 0.00771,
-      "deadline_iso": "2026-12-20",
-      "deadline_raw_text": "December 20th",
-      "deadline_status": "upcoming",
-      "url": "https://poidh.xyz/base/bounty/1601"
-    },
-    {
-      "bounty_id": 1604,
-      "title": "Are thermal paper receipts slowly killing us?",
-      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
-      "amount_eth": 0.002,
-      "deadline_iso": "2026-12-21",
-      "deadline_raw_text": "December 21st",
-      "deadline_status": "upcoming",
-      "url": "https://poidh.xyz/base/bounty/1604"
-    },
-    {
       "bounty_id": 1607,
       "title": "New Explore & Feed Pages: Share Your Feedback",
       "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
       "amount_eth": 0.0045,
       "deadline_iso": "2026-12-22",
       "deadline_raw_text": "December 22nd",
-      "deadline_status": "upcoming",
+      "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/1607"
     },
     {
@@ -135,6 +95,16 @@
       "deadline_raw_text": "23 December",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1606"
+    },
+    {
+      "bounty_id": 1626,
+      "title": "Put Vercel's agentic onboarding to the test",
+      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
+      "amount_eth": 0.0069,
+      "deadline_iso": "2026-12-25",
+      "deadline_raw_text": "December 25th, 2026",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1626"
     },
     {
       "bounty_id": 349,
@@ -167,6 +137,26 @@
       "url": "https://poidh.xyz/base/bounty/347"
     },
     {
+      "bounty_id": 1630,
+      "title": "Live from your Lens: Collective Memory Dispatch",
+      "issuer": "0xf6455398289eb4d8b11f18aac4f8f8ab59eacf4e",
+      "amount_eth": 0.00313,
+      "deadline_iso": "2026-12-26",
+      "deadline_raw_text": "December 26th",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1630"
+    },
+    {
+      "bounty_id": 1627,
+      "title": "Build a social feed that only shows good things happening in the world",
+      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
+      "amount_eth": 0.0035,
+      "deadline_iso": "2026-12-27",
+      "deadline_raw_text": "December 27th, 2026",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1627"
+    },
+    {
       "bounty_id": 56,
       "title": "\ud83c\udf4a Help Juicebox get through Glamsterdam!",
       "issuer": "0x823b92d6a4b2aed4b15675c7917c9f922ea8adad",
@@ -175,6 +165,26 @@
       "deadline_raw_text": "December 27th",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/56"
+    },
+    {
+      "bounty_id": 351,
+      "title": "Put poidh's agentic onboarding to the test \ud83d\udd79\ufe0f",
+      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
+      "amount_eth": 0.002,
+      "deadline_iso": "2026-12-28",
+      "deadline_raw_text": "December 28th, 2026",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/351"
+    },
+    {
+      "bounty_id": 1629,
+      "title": "Tell an AI what it smells like \ud83d\udc43",
+      "issuer": "0x74998539998a37a4d99bb4aaa73215a977cde68e",
+      "amount_eth": 0.0025,
+      "deadline_iso": "2026-12-30",
+      "deadline_raw_text": "December 30, 2026",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1629"
     },
     {
       "bounty_id": 1609,
@@ -207,6 +217,26 @@
       "url": "https://poidh.xyz/base/bounty/1536"
     },
     {
+      "bounty_id": 1625,
+      "title": "The window you looked out of most in 2026 \ud83e\ude9f",
+      "issuer": "0xd34f10e24ecce7b943aaa859460d7cd5c6e50f60",
+      "amount_eth": 0.0015,
+      "deadline_iso": "2026-12-31",
+      "deadline_raw_text": "31 December 2026",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1625"
+    },
+    {
+      "bounty_id": 1621,
+      "title": "Design best Xmas gift box for Gifted Stock",
+      "issuer": "0x70d9b2084d24823789073d3732a327b2c18a7e6f",
+      "amount_eth": 0.0236,
+      "deadline_iso": "2026-12-31",
+      "deadline_raw_text": "December 31st, 2026",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1621"
+    },
+    {
       "bounty_id": 1618,
       "title": "Give Your Agent a Computational Research Laboratory",
       "issuer": "0xa58b4a80de82b889ff40e487c58208a429c77f88",
@@ -235,6 +265,16 @@
       "deadline_raw_text": "1 January 2027",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1603"
+    },
+    {
+      "bounty_id": 1628,
+      "title": "Straitwatch playtest bounty: highest Home Waters score",
+      "issuer": "0xf0462fdb41eb037ca184391d674b9c1f11bd14a2",
+      "amount_eth": 0.0089,
+      "deadline_iso": "2027-01-04",
+      "deadline_raw_text": "Jan 4, 2027",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1628"
     }
   ]
 }
