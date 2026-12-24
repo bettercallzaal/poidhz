@@ -28,8 +28,8 @@ export const TRACKER_OPENED = '2026-11-02';
 export type ChannelTotal = { channel: Channel; net_usd: number; fee_usd: number };
 
 export const CHANNEL_TOTALS: ChannelTotal[] = [
-  { channel: 'venmo', net_usd: 682, fee_usd: 0 },
-  { channel: 'paypal', net_usd: 402, fee_usd: 12.02 },
+  { channel: 'venmo', net_usd: 757, fee_usd: 0 },
+  { channel: 'paypal', net_usd: 452, fee_usd: 13.52 },
 ];
 
 // The day these totals were last brought up to date.
