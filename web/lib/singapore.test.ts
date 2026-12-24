@@ -244,7 +244,7 @@ describe('singapore supporters (ORD-2029)', () => {
   const page = read('supporters/page.tsx');
   it('lists each supporter once, by name, with their own words or none', async () => {
     const { SUPPORTERS } = await import('@/app/singapore/supporters');
-    expect(SUPPORTERS).toHaveLength(13);
+    expect(SUPPORTERS).toHaveLength(15);
     expect(new Set(SUPPORTERS.map((s) => s.name)).size).toBe(SUPPORTERS.length);
     for (const s of SUPPORTERS) {
       expect(s.name.trim()).toBe(s.name);
