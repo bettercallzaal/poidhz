@@ -29,6 +29,7 @@ export default async function Singapore() {
   const communityEth = share?.eth ?? 0;
   const poidhUsd = share?.usd ?? null;
   const total = poidhUsd != null ? Math.round((t.total - t.byChannel.poidh + poidhUsd) * 100) / 100 : t.total;
+  const reached = total >= GOAL_USD;
   const tile = (id: string) =>
     id === 'poidh' && pot ? `${communityEth.toFixed(4)} ETH${poidhUsd != null ? ` (about ${usd(poidhUsd)})` : ''}` : usd(t.byChannel[id as keyof typeof t.byChannel]);
   const fee = (id: string) => t.feeByChannel[id as keyof typeof t.feeByChannel];
@@ -43,6 +44,7 @@ export default async function Singapore() {
       <h1 className="mt-6 text-3xl font-bold tracking-tight">Help bring the World Zoroastrian Congress back to our community</h1>
       {latest && <p className="mt-2 text-sm text-[var(--muted)]">Last updated <time dateTime={latest.date}>{day(latest.date)}</time></p>}
       <p className="mt-3 max-w-2xl text-xl font-bold">{whereNow()}</p>
+      {reached && <p className="mt-2 max-w-2xl text-lg font-bold">We reached the {usd(GOAL_USD)} goal. Thank you. Support is still open.</p>}
       <p className="mt-3 max-w-2xl text-lg font-semibold">{PITCH}</p>
       {latest && (
         <section aria-labelledby="latest" className="mt-6 max-w-2xl rounded-lg border border-[var(--line)] p-4">
@@ -73,6 +75,7 @@ export default async function Singapore() {
       )}
 
       <h2 className="mt-8 text-xl font-semibold">How to back</h2>
+      {reached && <p className="mt-2 max-w-2xl font-semibold">We reached the {usd(GOAL_USD)} goal. Thank you. The trip costs more than the goal, so anything extra goes toward the rest of my travel, food and getting around. Support is still open.</p>}
       <p className="mt-2 max-w-2xl">Give $25, $50, $100, or another amount. These are examples, not reward tiers.</p>
       <PayThanks>
         {pay.length > 0 && <div className="mt-3 flex flex-wrap gap-3">{pay.map((b) => <Button key={b.label} href={b.href}>{b.label}</Button>)}</div>}
