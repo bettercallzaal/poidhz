@@ -3,21 +3,22 @@ import Link from 'next/link';
 import { PAYPAL_LINK, POIDH_BOUNTY_ID, POIDH_BOUNTY_URL, POIDH_LAST_KNOWN, POIDH_SEED_ETH, STRIPE_LINK, STRIPE_REQUEST_URL, VENMO_LINK } from './links';
 import { communityShare, loadPot } from '@/lib/poidh-pot';
 import { PITCH, STORY_BLOCKS } from './intro';
-import { Blocks, Button, FRONT_BLOCKS, PAGES } from './parts';
+import { Blocks, Button, FRONT_BLOCKS, PAGES, UpdateBody, day } from './parts';
+import { loadUpdates } from '@/lib/singapore-updates';
 import { CHANNELS, GOAL_USD, totals } from './tracker';
 
 export const metadata: Metadata = {
   title: 'Singapore Congress crowdfund - poidhz',
-  description: 'Help Zaal travel to the 13th World Zoroastrian Congress in Singapore as a youth delegate. $1,000 goal, tracked across every platform.',
+  description: 'Support Zaal\'s trip to the 13th World Zoroastrian Congress in Singapore as a youth delegate. $1,000 goal, tracked across every platform.',
 };
 
 export const revalidate = 300;
 
 const usd = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
-const day = (ymd: string) => new Date(`${ymd}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', dateStyle: 'medium' });
 
 export default async function Singapore() {
   const t = totals();
+  const latest = (await loadUpdates()).at(0);
   const pot = await loadPot(POIDH_BOUNTY_ID, POIDH_LAST_KNOWN);
   // The live pot includes Zaal's own seed, which sits on top of the goal (misc item 260): subtract it.
   const seedEth = POIDH_SEED_ETH ?? 0;
@@ -38,6 +39,14 @@ export default async function Singapore() {
     <>
       <h1 className="mt-6 text-3xl font-bold tracking-tight">Help bring the World Zoroastrian Congress back to our community</h1>
       <p className="mt-3 max-w-2xl text-lg font-semibold">{PITCH}</p>
+      {latest && (
+        <section aria-labelledby="latest" className="mt-6 max-w-2xl rounded-lg border border-[var(--line)] p-4">
+          <h2 id="latest" className="text-xl font-semibold"><Link className="underline" href={`/singapore/updates/${latest.slug}`}>{latest.title}</Link></h2>
+          <p className="text-sm"><time dateTime={latest.date}>{day(latest.date)}</time></p>
+          <UpdateBody update={latest} />
+          <p className="mt-3"><Link className="underline" href="/singapore/updates">All updates</Link></p>
+        </section>
+      )}
       <Blocks blocks={STORY_BLOCKS.slice(0, FRONT_BLOCKS)} />
 
       <h2 className="mt-8 text-xl font-semibold">Given so far</h2>

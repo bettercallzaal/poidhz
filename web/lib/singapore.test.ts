@@ -7,7 +7,7 @@ const DIR = join(__dirname, '..', 'app', 'singapore');
 const read = (file: string) => readFileSync(join(DIR, file), 'utf8');
 // Every source file under /singapore, sub pages included.
 const sourceFiles = () => (readdirSync(DIR, { recursive: true }) as string[]).filter((f) => /\.tsx?$/.test(f)).map((f) => f.replace(/\\/g, '/'));
-const PAGE_FILES = ['page.tsx', 'story/page.tsx', 'learn/page.tsx', 'supporters/page.tsx', 'trip/page.tsx', 'sources/page.tsx'];
+const PAGE_FILES = ['page.tsx', 'updates/page.tsx', 'story/page.tsx', 'learn/page.tsx', 'supporters/page.tsx', 'trip/page.tsx', 'sources/page.tsx'];
 
 describe('singapore tracker', () => {
   it('the live totals: $909 given ($507 Venmo, $402 PayPal), $12.02 PayPal fees, updated 13 Dec', () => {
@@ -64,7 +64,7 @@ describe('owner seed sits on top of the goal (misc item 260)', () => {
     expect(t.remaining).toBe(1000);
     expect(t.updated).toBe('2026-11-06');
   });
-  it('the START table adds up to the trip: 900 + 200 + 100 + 1,000 = 2,200, with no $900 community row', () => {
+  it('the START table adds up to the trip: 1,000 + 200 + 1,000 = 2,200, his seed folded into the family row (ORD-2572)', () => {
     const page = read('trip/page.tsx');
     const rows = [...page.matchAll(/\['([^']+)', '\$([\d,]+)', '[^']*'\]/g)].map((m) => [m[1], Number(m[2].replace(',', ''))] as const);
     const trip = rows.find(([k]) => k === 'Estimated travel cost')![1];
@@ -72,6 +72,8 @@ describe('owner seed sits on top of the goal (misc item 260)', () => {
     expect(trip).toBe(2200);
     expect(parts).toBe(2200);
     expect(page).not.toContain('Community support, part of the goal');
+    expect(page).not.toContain('My POIDH seed');
+    expect(rows.find(([k]) => k === 'Set aside by me and my family')![1]).toBe(1000);
   });
 });
 
@@ -178,7 +180,7 @@ describe('singapore v15c (items 263 to 265)', () => {
     expect(m.STORY_BLOCKS[letter + 1].text).toBe('The hotel dates should read 27 to 31 December 2026, five nights. ZYAB corrected this after sending.');
     expect(m.INTERVIEW_PARTS.map((p) => p.label)).toEqual(['Part 1', 'Part 2', 'Part 3']);
     for (const p of m.INTERVIEW_PARTS) expect(p.href).toMatch(/^https:\/\/projectinterfaith\.blogspot\.com\/2014\//);
-    expect(m.WHAT_YOU_GET).toContain("I'll bring your questions with me to Singapore");
+    expect(m.WHAT_YOU_GET).toContain('I have your questions with me');
     expect(m.WHAT_YOU_GET).not.toContain('poidhz.com');
   });
 });
