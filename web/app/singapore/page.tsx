@@ -7,6 +7,7 @@ import { Meter } from './meter';
 import { PayThanks } from './pay-thanks';
 import { Blocks, Button, FRONT_BLOCKS, PAGES, UpdateBody, day } from './parts';
 import { loadUpdates } from '@/lib/singapore-updates';
+import { whereNow } from './where-now';
 import { CHANNELS, GOAL_USD, totals } from './tracker';
 
 export const metadata: Metadata = {
@@ -40,6 +41,8 @@ export default async function Singapore() {
   return (
     <>
       <h1 className="mt-6 text-3xl font-bold tracking-tight">Help bring the World Zoroastrian Congress back to our community</h1>
+      {latest && <p className="mt-2 text-sm text-[var(--muted)]">Last updated <time dateTime={latest.date}>{day(latest.date)}</time></p>}
+      <p className="mt-3 max-w-2xl text-xl font-bold">{whereNow()}</p>
       <p className="mt-3 max-w-2xl text-lg font-semibold">{PITCH}</p>
       {latest && (
         <section aria-labelledby="latest" className="mt-6 max-w-2xl rounded-lg border border-[var(--line)] p-4">
@@ -49,8 +52,6 @@ export default async function Singapore() {
           <p className="mt-3"><Link className="underline" href="/singapore/updates">All updates</Link></p>
         </section>
       )}
-      <Blocks blocks={STORY_BLOCKS.slice(0, FRONT_BLOCKS)} />
-
       <h2 className="mt-8 text-xl font-semibold">Given so far</h2>
       <Meter total={total} goal={GOAL_USD} look="bar" sentence={`Given so far: ${poidhUsd != null ? 'about ' : ''}${usd(total)} of the ${usd(GOAL_USD)} goal`}>
         <h3 className="mt-4 font-semibold">What it goes to</h3>
@@ -58,7 +59,7 @@ export default async function Singapore() {
       </Meter>
       {pot && seedEth > 0 && <p className="mt-4 text-sm text-[var(--muted)]">Plus my own {seedEth} ETH POIDH seed, on top of the goal and not counted in it.</p>}
       {!pot && t.seed > 0 && <p className="text-sm text-[var(--muted)]">Plus my own {usd(t.seed)} POIDH seed, on top of the goal.</p>}
-      <p className="text-sm text-[var(--muted)]">Updated {day(t.updated)}. Support across every platform, counted as people gave it. I cover the fees myself{t.fees > 0 ? `: ${usd(t.fees)} so far` : ''}.</p>
+      <p className="text-sm text-[var(--muted)]">Money total last updated {day(t.updated)}. Support across every platform, counted as people gave it. I cover the fees myself{t.fees > 0 ? `: ${usd(t.fees)} so far` : ''}.</p>
       <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
         {CHANNELS.map((c) => (
           <li key={c.id} className="rounded-lg border border-[var(--line)] p-3"><span className="block text-sm text-[var(--muted)]">{c.label}</span><span className="font-semibold">{tile(c.id)}</span>{fee(c.id) > 0 && <span className="block text-xs text-[var(--muted)]">Fee {usd(fee(c.id))}, I cover it</span>}</li>
@@ -82,6 +83,7 @@ export default async function Singapore() {
       <p className="mt-3 max-w-2xl">If you need a Stripe link, I can provide one. <a className="underline" href={STRIPE_REQUEST_URL}>Email me</a> and I&apos;ll send it.</p>
 
       <h2 className="mt-8 text-xl font-semibold">Read more</h2>
+      <Blocks blocks={STORY_BLOCKS.slice(0, FRONT_BLOCKS)} />
       <ul className="mt-3 max-w-2xl">
         {PAGES.map((p) => (
           <li key={p.href} className="border-t border-[var(--line)]"><Link className="block py-2 underline" href={p.href}>{p.label}</Link></li>

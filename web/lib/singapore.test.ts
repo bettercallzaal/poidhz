@@ -134,7 +134,9 @@ describe('singapore story blocks (bounty v19b order and words)', () => {
   });
   it('How to back sits under Given so far, before Where the trip stands, with the POIDH placeholder', () => {
     const raised = page.indexOf('>Given so far<'), back = page.indexOf('>How to back<'), links = page.indexOf('{PAGES.map');
-    expect(raised).toBeGreaterThan(page.indexOf('<Blocks'));
+    // ORD-2572, 24 Dec: the newest update, then support; the story reads after it.
+    expect(raised).toBeGreaterThan(page.indexOf('<UpdateBody'));
+    expect(page.indexOf('<Blocks')).toBeGreaterThan(back);
     expect(raised).toBeLessThan(back);
     // Where the trip stands is its own page now, reached from the links below How to back.
     expect(back).toBeLessThan(links);
