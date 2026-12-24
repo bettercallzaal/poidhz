@@ -57,7 +57,7 @@ export default async function Singapore() {
       <h2 className="mt-8 text-xl font-semibold">Given so far</h2>
       <Meter total={total} goal={GOAL_USD} sentence={`Given so far: ${poidhUsd != null ? 'about ' : ''}${usd(total)} of the ${usd(GOAL_USD)} goal`}>
         <h3 className="mt-4 font-semibold">What it goes to</h3>
-        <p className="mt-1">Your support helps pay back my flights, which are already bought. The rest of the travel cost comes from me and my family, and from support I had before this page. <Link className="underline" href="/singapore/trip">See the full table</Link></p>
+        <p className="mt-1">Your support helps pay back my flights, which are already bought. My family and I are covering the rest of the trip, so anything extra helps with travel and food. <Link className="underline" href="/singapore/trip">See the full table</Link></p>
       </Meter>
       {pot && seedEth > 0 && <p className="mt-4 text-sm text-[var(--muted)]">Plus my own {seedEth} ETH POIDH seed, on top of the goal and not counted in it.</p>}
       {!pot && t.seed > 0 && <p className="text-sm text-[var(--muted)]">Plus my own {usd(t.seed)} POIDH seed, on top of the goal.</p>}
