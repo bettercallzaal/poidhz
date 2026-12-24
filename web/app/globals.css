@@ -31,3 +31,14 @@ body { background: var(--bg-gradient); background-attachment: fixed; }
 /* Every boxed block on the site carries this border class, so one rule gives
    them poidh's tinted card instead of touching each page. */
 [class*="border-[var(--line)]"] { background-color: var(--card); }
+/* /singapore support meter and thank-you moment. Still by default; motion only where the reader has not asked for less. */
+.sg-confetti { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .sg-grow-x { animation: sg-grow-x 900ms ease-out; transform-origin: left; }
+  .sg-grow-y { animation: sg-grow-y 900ms ease-out; transform-box: fill-box; transform-origin: bottom; }
+  .sg-confetti { display: block; position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 50; }
+  .sg-confetti span { position: absolute; top: -16px; width: 8px; height: 14px; animation: sg-fall 2s ease-in both; }
+}
+@keyframes sg-grow-x { from { transform: scaleX(0); } }
+@keyframes sg-grow-y { from { transform: scaleY(0); } }
+@keyframes sg-fall { to { transform: translateY(105vh) rotate(540deg); } }

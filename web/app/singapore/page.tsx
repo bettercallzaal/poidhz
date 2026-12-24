@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { PAYPAL_LINK, POIDH_BOUNTY_ID, POIDH_BOUNTY_URL, POIDH_LAST_KNOWN, POIDH_SEED_ETH, STRIPE_LINK, STRIPE_REQUEST_URL, VENMO_LINK } from './links';
 import { communityShare, loadPot } from '@/lib/poidh-pot';
 import { PITCH, STORY_BLOCKS } from './intro';
+import { Meter } from './meter';
+import { PayThanks } from './pay-thanks';
 import { Blocks, Button, FRONT_BLOCKS, PAGES, UpdateBody, day } from './parts';
 import { loadUpdates } from '@/lib/singapore-updates';
 import { CHANNELS, GOAL_USD, totals } from './tracker';
@@ -50,8 +52,11 @@ export default async function Singapore() {
       <Blocks blocks={STORY_BLOCKS.slice(0, FRONT_BLOCKS)} />
 
       <h2 className="mt-8 text-xl font-semibold">Given so far</h2>
-      <p className="mt-2 text-2xl font-bold">Given so far: {poidhUsd != null ? 'about ' : ''}{usd(total)} of the {usd(GOAL_USD)} goal</p>
-      {pot && seedEth > 0 && <p className="text-sm text-[var(--muted)]">Plus my own {seedEth} ETH POIDH seed, on top of the goal and not counted in it.</p>}
+      <Meter total={total} goal={GOAL_USD} look="bar" sentence={`Given so far: ${poidhUsd != null ? 'about ' : ''}${usd(total)} of the ${usd(GOAL_USD)} goal`}>
+        <h3 className="mt-4 font-semibold">What it goes to</h3>
+        <p className="mt-1">Your support helps pay back my flights, which are already bought. The rest of the travel cost comes from me and my family, and from support I had before this page. <Link className="underline" href="/singapore/trip">See the full table</Link></p>
+      </Meter>
+      {pot && seedEth > 0 && <p className="mt-4 text-sm text-[var(--muted)]">Plus my own {seedEth} ETH POIDH seed, on top of the goal and not counted in it.</p>}
       {!pot && t.seed > 0 && <p className="text-sm text-[var(--muted)]">Plus my own {usd(t.seed)} POIDH seed, on top of the goal.</p>}
       <p className="text-sm text-[var(--muted)]">Updated {day(t.updated)}. Support across every platform, counted as people gave it. I cover the fees myself{t.fees > 0 ? `: ${usd(t.fees)} so far` : ''}.</p>
       <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-5">
@@ -68,8 +73,10 @@ export default async function Singapore() {
 
       <h2 className="mt-8 text-xl font-semibold">How to back</h2>
       <p className="mt-2 max-w-2xl">Give $25, $50, $100, or another amount. These are examples, not reward tiers.</p>
-      {pay.length > 0 && <div className="mt-3 flex flex-wrap gap-3">{pay.map((b) => <Button key={b.label} href={b.href}>{b.label}</Button>)}</div>}
-      <p className="mt-2 text-xs text-[var(--muted)]">This is personal travel support. Contributions are not tax-deductible.</p>
+      <PayThanks>
+        {pay.length > 0 && <div className="mt-3 flex flex-wrap gap-3">{pay.map((b) => <Button key={b.label} href={b.href}>{b.label}</Button>)}</div>}
+        <p className="mt-2 text-xs text-[var(--muted)]">This is personal travel support. Contributions are not tax-deductible.</p>
+      </PayThanks>
       {!POIDH_BOUNTY_URL && <p className="mt-3 max-w-2xl">The POIDH bounty link goes here when it is live.</p>}
       <p className="mt-3 max-w-2xl">You can also send crypto directly to <span className="font-mono">zaal.eth</span>.</p>
       <p className="mt-3 max-w-2xl">If you need a Stripe link, I can provide one. <a className="underline" href={STRIPE_REQUEST_URL}>Email me</a> and I&apos;ll send it.</p>

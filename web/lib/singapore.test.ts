@@ -224,7 +224,7 @@ describe('singapore v19b, the cast text (items 279 to 297)', () => {
     expect(links.POIDH_BOUNTY_URL).toBe('https://poidh.xyz/base/bounty/1536');
     expect(links.POIDH_BOUNTY_ID).toBe(1536);
     expect(links.POIDH_SEED_ETH).toBe(0.045);
-    expect(links.POIDH_LAST_KNOWN).toMatchObject({ eth: 0.045, date: '2026-11-06' });
+    expect(links.POIDH_LAST_KNOWN).toMatchObject({ eth: 0.070588, date: '2026-12-24' });
     const m = await import('@/app/singapore/intro');
     const all = m.STORY_BLOCKS.map((b) => b.text).join(' ');
     for (const k of ['one of the first monotheistic religions [1]', 'I could count on two or three hands', 'Very similar to a crypto event, ironically enough', 'onboarded through a religion', 'We just learned more about each other']) expect(all).toContain(k);
