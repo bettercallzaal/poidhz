@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T01:45:28.686324+00:00",
+  "generated_at": "2026-12-24T10:50:50.372736+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -150,7 +150,7 @@
       "bounty_id": 56,
       "title": "\ud83c\udf4a Help Juicebox get through Glamsterdam!",
       "issuer": "0x823b92d6a4b2aed4b15675c7917c9f922ea8adad",
-      "amount_eth": 0.118,
+      "amount_eth": 0.123,
       "deadline_iso": "2026-12-27",
       "deadline_raw_text": "December 27th",
       "deadline_status": "upcoming",
