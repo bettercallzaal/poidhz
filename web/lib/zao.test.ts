@@ -22,4 +22,33 @@ describe('mergeBounties', () => {
   it('a closed list-only bounty is closed, not open', () => expect(by(1151).status).toBe('CLOSED'));
   it('a list-only bounty with entries has an unknown count, not zero', () => expect(by(1151).claims).toBeNull());
   it('with no list file the tracked rounds still show', () => expect(mergeBounties(rounds, null, {}).map((r) => r.bounty_id)).toEqual([1418]));
+  it('a numeric list count is the count, including zero', () => {
+    const row = { ...list.ours[2], claims: 11 };
+    expect(mergeBounties([], { ours: [row] }, {}).find((r) => r.bounty_id === 1151)!.claims).toBe(11);
+    const empty = { ...list.ours[0], id: 1500, claims: 0, has_claims: true };
+    expect(mergeBounties([], { ours: [empty] }, {})[0].claims).toBe(0);
+  });
+  it('an explicit null count stays null even when the boolean says there are none', () => {
+    const row = { ...list.ours[0], claims: null, has_claims: false };
+    expect(mergeBounties([], { ours: [row] }, {})[0].claims).toBeNull();
+  });
+  it('a failed tracked refresh takes the list count instead of inventing zero', () => {
+    const tracked: Round[] = [{ round: 'x', bounty_id: 1151, status: 'UNKNOWN' }];
+    expect(mergeBounties(tracked, { ours: [{ ...list.ours[2], claims: 11 }] }, {})[0].claims).toBe(11);
+    expect(mergeBounties(tracked, { ours: [{ ...list.ours[2], claims: null }] }, {})[0].claims).toBeNull();
+  });
+  it('an accepted claim on the list is a picked winner', () => {
+    const row = { ...list.ours[2], status: 'closed', claims: 62, winner_set: true };
+    expect(mergeBounties([], { ours: [row] }, {})[0].status).toBe('WINNER SET');
+  });
+  it('a failed winner read does not invent one', () => {
+    const row = { ...list.ours[2], status: 'closed', claims: null, winner_set: null };
+    const r = mergeBounties([], { ours: [row] }, {})[0];
+    expect(r.status).toBe('CLOSED');
+    expect(r.claims).toBeNull();
+  });
+  it('voting stays voting', () => {
+    const row = { ...list.ours[0], id: 1600, status: 'voting' };
+    expect(mergeBounties([], { ours: [row] }, {})[0].status).toBe('VOTING');
+  });
 });

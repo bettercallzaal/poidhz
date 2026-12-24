@@ -15,6 +15,7 @@ describe('roundPhase', () => {
   it('a list-only closed bounty is closed', () => expect(roundPhase({ round: '#1', bounty_id: 1, status: 'CLOSED' }, now)).toBe('closed'));
   it('canceled stays canceled', () => expect(roundPhase(by(1249), now)).toBe('canceled'));
   it('OPEN with no closes_at is open', () => expect(roundPhase({ status: 'OPEN', round: 'x', bounty_id: 1 }, now)).toBe('open'));
+  it('voting is voting, not open', () => expect(roundPhase({ status: 'VOTING', round: 'x', bounty_id: 1 }, now)).toBe('voting'));
 });
 
 describe('publicRounds', () => {
@@ -22,7 +23,7 @@ describe('publicRounds', () => {
 });
 
 describe('format', () => {
-  it('unknown count is UNKNOWN, never 0', () => { expect(countText(null)).toBe('UNKNOWN'); expect(countText(undefined)).toBe('UNKNOWN'); expect(countText(0)).toBe('0'); });
+  it('unavailable count is Unavailable, never 0', () => { expect(countText(null)).toBe('Unavailable'); expect(countText(undefined)).toBe('Unavailable'); expect(countText(0)).toBe('0'); expect(countText(39)).toBe('39'); });
   it('shortAddr', () => expect(shortAddr('0x5dc697f2799bd232cad2d479c379ff305b699f9b')).toBe('0x5dc6...9f9b'));
   it('usd', () => { expect(usd(13.2706)).toBe('$13.27'); expect(usd(null)).toBe('UNKNOWN'); });
 });
