@@ -10,16 +10,16 @@ const sourceFiles = () => (readdirSync(DIR, { recursive: true }) as string[]).fi
 const PAGE_FILES = ['page.tsx', 'updates/page.tsx', 'story/page.tsx', 'learn/page.tsx', 'supporters/page.tsx', 'trip/page.tsx', 'sources/page.tsx'];
 
 describe('singapore tracker', () => {
-  it('the live totals: $909 given ($507 Venmo, $402 PayPal), $12.02 PayPal fees, updated 13 Dec', () => {
+  it('the live totals: $1,084 given ($682 Venmo, $402 PayPal), $12.02 PayPal fees, updated 24 Dec, goal reached', () => {
     const live = totals(RECEIPTS);
-    expect(live.total).toBe(909);
-    expect(live.byChannel.venmo).toBe(507);
+    expect(live.total).toBe(1084);
+    expect(live.byChannel.venmo).toBe(682);
     expect(live.byChannel.paypal).toBe(402);
     expect(live.feeByChannel.venmo).toBe(0);
     expect(live.feeByChannel.paypal).toBe(12.02);
     expect(live.fees).toBe(12.02);
-    expect(live.remaining).toBe(91);
-    expect(live.updated).toBe('2026-12-13');
+    expect(live.remaining).toBe(0);
+    expect(live.updated).toBe('2026-12-24');
   });
 
   it('the public data holds only per-channel totals: one row per payment type, no single gift, no per-gift date', () => {
@@ -244,7 +244,7 @@ describe('singapore supporters (ORD-2029)', () => {
   const page = read('supporters/page.tsx');
   it('lists each supporter once, by name, with their own words or none', async () => {
     const { SUPPORTERS } = await import('@/app/singapore/supporters');
-    expect(SUPPORTERS).toHaveLength(9);
+    expect(SUPPORTERS).toHaveLength(13);
     expect(new Set(SUPPORTERS.map((s) => s.name)).size).toBe(SUPPORTERS.length);
     for (const s of SUPPORTERS) {
       expect(s.name.trim()).toBe(s.name);

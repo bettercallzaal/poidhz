@@ -28,12 +28,12 @@ export const TRACKER_OPENED = '2026-11-02';
 export type ChannelTotal = { channel: Channel; net_usd: number; fee_usd: number };
 
 export const CHANNEL_TOTALS: ChannelTotal[] = [
-  { channel: 'venmo', net_usd: 507, fee_usd: 0 },
+  { channel: 'venmo', net_usd: 682, fee_usd: 0 },
   { channel: 'paypal', net_usd: 402, fee_usd: 12.02 },
 ];
 
 // The day these totals were last brought up to date.
-export const UPDATED = '2026-12-13';
+export const UPDATED = '2026-12-24';
 
 // One row per payment type, dated by the page update, never by a gift.
 export const RECEIPTS: Receipt[] = CHANNEL_TOTALS.map((c) => ({
