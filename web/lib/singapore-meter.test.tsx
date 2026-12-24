@@ -28,10 +28,15 @@ describe('singapore support meter', () => {
     expect(page).toContain('href="https://candycookz.com/"');
     expect(html(30)).not.toContain('CandyToyBox');
   });
-  it('thanks people at or past the goal, and not just under it', () => {
-    expect(html(39.99)).not.toContain('We reached the goal');
-    expect(html(40)).toContain('We reached the goal');
-    expect(html(41)).toContain('We reached the goal');
+  it('leaves the thank-you to the front page, which says it near the top and by the pay buttons, only once reached', () => {
+    expect(html(40)).not.toContain('We reached');
+    const page = read('singapore/page.tsx');
+    const lines = [...page.matchAll(/\{reached && <p[^>]*>We reached the/g)].map((m) => m.index);
+    expect(lines).toHaveLength(2);
+    expect(lines[0]).toBeLessThan(page.indexOf('<Meter'));
+    expect(lines[1]).toBeGreaterThan(page.indexOf('>How to back<'));
+    expect(lines[1]).toBeLessThan(page.indexOf('<PayThanks>'));
+    expect(page).toContain('const reached = total >= GOAL_USD;');
   });
   it('shows no percentage', () => { for (const n of [0, 30, 40]) expect(html(n)).not.toMatch(/%|percent/i); });
   it('the front page passes the computed total and the shared goal, and no typed number', () => {
