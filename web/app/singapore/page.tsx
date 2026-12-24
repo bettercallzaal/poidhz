@@ -53,7 +53,7 @@ export default async function Singapore() {
         </section>
       )}
       <h2 className="mt-8 text-xl font-semibold">Given so far</h2>
-      <Meter total={total} goal={GOAL_USD} look="bar" sentence={`Given so far: ${poidhUsd != null ? 'about ' : ''}${usd(total)} of the ${usd(GOAL_USD)} goal`}>
+      <Meter total={total} goal={GOAL_USD} sentence={`Given so far: ${poidhUsd != null ? 'about ' : ''}${usd(total)} of the ${usd(GOAL_USD)} goal`}>
         <h3 className="mt-4 font-semibold">What it goes to</h3>
         <p className="mt-1">Your support helps pay back my flights, which are already bought. The rest of the travel cost comes from me and my family, and from support I had before this page. <Link className="underline" href="/singapore/trip">See the full table</Link></p>
       </Meter>
@@ -89,6 +89,7 @@ export default async function Singapore() {
           <li key={p.href} className="border-t border-[var(--line)]"><Link className="block py-2 underline" href={p.href}>{p.label}</Link></li>
         ))}
       </ul>
+      <p className="mt-10 text-xs text-[var(--muted)]">Meter inspired by <a className="underline" href="https://candycookz.com/" target="_blank" rel="noopener">CandyToyBox</a></p>
     </>
   );
 }

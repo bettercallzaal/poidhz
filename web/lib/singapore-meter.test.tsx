@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { Meter } from '@/app/singapore/meter';
 import { PayThanks } from '@/app/singapore/pay-thanks';
 
-const html = (total: number, look: 'bar' | 'gift' = 'bar') => renderToStaticMarkup(<Meter total={total} goal={40} look={look} sentence="THE SENTENCE" />);
+const html = (total: number) => renderToStaticMarkup(<Meter total={total} goal={40} sentence="THE SENTENCE" />);
 const read = (f: string) => readFileSync(join(__dirname, '..', 'app', f), 'utf8');
 
 describe('singapore support meter', () => {
@@ -13,13 +13,20 @@ describe('singapore support meter', () => {
     expect(html(30)).toContain('width="30"');
     expect(html(55)).toContain('width="40"');
     expect(html(-5)).toContain('width="0"');
-    expect(html(30, 'gift')).toContain('y="10" width="10" height="30"');
   });
-  it('says the sentence in text in both looks, and hides the drawing from screen readers', () => {
-    for (const look of ['bar', 'gift'] as const) {
-      expect(html(30, look)).toContain('THE SENTENCE');
-      expect(html(30, look)).toContain('<svg aria-hidden="true"');
-    }
+  it('says the sentence in text, and hides the drawing from screen readers', () => {
+    expect(html(30)).toContain('THE SENTENCE');
+    expect(html(30)).toContain('<svg aria-hidden="true"');
+  });
+  it('says support is still open only while under the goal', () => {
+    expect(html(39.99)).toContain('Support is still open.');
+    expect(html(40)).not.toContain('Support is still open.');
+  });
+  it('credits CandyToyBox in one line at the bottom, not by the meter', () => {
+    const page = read('singapore/page.tsx');
+    expect(page.indexOf('Meter inspired by')).toBeGreaterThan(page.indexOf('>Read more<'));
+    expect(page).toContain('href="https://candycookz.com/"');
+    expect(html(30)).not.toContain('CandyToyBox');
   });
   it('thanks people at or past the goal, and not just under it', () => {
     expect(html(39.99)).not.toContain('We reached the goal');
