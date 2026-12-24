@@ -112,7 +112,7 @@ describe('singapore story blocks (bounty v19b order and words)', () => {
     expect(STORY_BLOCKS[2].text.startsWith('Back this bounty and send me your questions')).toBe(true);
     expect(STORY_BLOCKS[3].text).toBe("And as always, POIDH (pics or it didn't happen), so here's how I got here.");
     expect(STORY_BLOCKS[4].text.startsWith("I'm Zaal.")).toBe(true);
-    expect(STORY_BLOCKS.at(-1)!.text).toContain("I'll keep rocking out");
+    expect(STORY_BLOCKS.at(-1)!.text).toContain("I'd love that.");
     const order = ['Before I became a priest, I had my Navjote', "Pluralism Project's page", 'Becoming a priest started years before India', "Here's my Navar", 'Zoroastrian kid at Catholic school', 'That 2016 college essay opened with', 'Congress in New York', 'congress in London', 'house warming jashan in my own home', 'Which brings me to Singapore', 'full subsidy from ZYAB', 'flights are around $2k'];
     const idx = order.map((k) => STORY_BLOCKS.findIndex((b) => b.text.includes(k)));
     for (let i = 1; i < idx.length; i++) expect(idx[i]).toBeGreaterThan(idx[i - 1]);
@@ -226,7 +226,7 @@ describe('singapore v19b, the cast text (items 279 to 297)', () => {
     expect(links.POIDH_BOUNTY_URL).toBe('https://poidh.xyz/base/bounty/1536');
     expect(links.POIDH_BOUNTY_ID).toBe(1536);
     expect(links.POIDH_SEED_ETH).toBe(0.045);
-    expect(links.POIDH_LAST_KNOWN).toMatchObject({ eth: 0.045, date: '2026-11-06' });
+    expect(links.POIDH_LAST_KNOWN).toMatchObject({ eth: 0.070588, date: '2026-12-24' });
     const m = await import('@/app/singapore/intro');
     const all = m.STORY_BLOCKS.map((b) => b.text).join(' ');
     for (const k of ['one of the first monotheistic religions [1]', 'I could count on two or three hands', 'Very similar to a crypto event, ironically enough', 'onboarded through a religion', 'We just learned more about each other']) expect(all).toContain(k);
