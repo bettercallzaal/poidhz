@@ -70,7 +70,7 @@ export default async function Singapore() {
       )}
 
       <h2 className="mt-8 text-xl font-semibold">How to back</h2>
-      {reached && <p className="mt-2 max-w-2xl font-semibold">We reached the {usd(GOAL_USD)} goal. Thank you. The trip costs more than the goal, so anything extra goes toward the rest of my travel, food and getting around. Support is still open.</p>}
+      {reached && <p className="mt-2 max-w-2xl font-semibold">We reached the {usd(GOAL_USD)} goal. Thank you. My family and I are covering the rest of the trip, so anything extra helps with travel and food. Support is still open.</p>}
       <p className="mt-2 max-w-2xl">Give $25, $50, $100, or another amount. These are examples, not reward tiers.</p>
       {pay.length > 0 && <div className="mt-3 flex flex-wrap gap-3">{pay.map((b) => <Button key={b.label} href={b.href}>{b.label}</Button>)}</div>}
       <p className="mt-2 text-xs text-[var(--muted)]">This is personal travel support. Contributions are not tax-deductible.</p>
