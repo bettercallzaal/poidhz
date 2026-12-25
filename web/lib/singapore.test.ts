@@ -7,19 +7,19 @@ const DIR = join(__dirname, '..', 'app', 'singapore');
 const read = (file: string) => readFileSync(join(DIR, file), 'utf8');
 // Every source file under /singapore, sub pages included.
 const sourceFiles = () => (readdirSync(DIR, { recursive: true }) as string[]).filter((f) => /\.tsx?$/.test(f)).map((f) => f.replace(/\\/g, '/'));
-const PAGE_FILES = ['page.tsx', 'story/page.tsx', 'learn/page.tsx', 'supporters/page.tsx', 'trip/page.tsx', 'sources/page.tsx'];
+const PAGE_FILES = ['page.tsx', 'updates/page.tsx', 'story/page.tsx', 'learn/page.tsx', 'supporters/page.tsx', 'trip/page.tsx', 'sources/page.tsx'];
 
 describe('singapore tracker', () => {
-  it('the live totals: $909 given ($507 Venmo, $402 PayPal), $12.02 PayPal fees, updated 13 Dec', () => {
+  it('the live totals: $1,209 given ($757 Venmo, $452 PayPal), $13.52 PayPal fees, updated 24 Dec, goal reached', () => {
     const live = totals(RECEIPTS);
-    expect(live.total).toBe(909);
-    expect(live.byChannel.venmo).toBe(507);
-    expect(live.byChannel.paypal).toBe(402);
+    expect(live.total).toBe(1209);
+    expect(live.byChannel.venmo).toBe(757);
+    expect(live.byChannel.paypal).toBe(452);
     expect(live.feeByChannel.venmo).toBe(0);
-    expect(live.feeByChannel.paypal).toBe(12.02);
-    expect(live.fees).toBe(12.02);
-    expect(live.remaining).toBe(91);
-    expect(live.updated).toBe('2026-12-13');
+    expect(live.feeByChannel.paypal).toBe(13.52);
+    expect(live.fees).toBe(13.52);
+    expect(live.remaining).toBe(0);
+    expect(live.updated).toBe('2026-12-24');
   });
 
   it('the public data holds only per-channel totals: one row per payment type, no single gift, no per-gift date', () => {
@@ -64,7 +64,7 @@ describe('owner seed sits on top of the goal (misc item 260)', () => {
     expect(t.remaining).toBe(1000);
     expect(t.updated).toBe('2026-11-06');
   });
-  it('the START table adds up to the trip: 900 + 200 + 100 + 1,000 = 2,200, with no $900 community row', () => {
+  it('the START table adds up to the trip: 1,000 + 200 + 1,000 = 2,200, his seed folded into the family row (ORD-2572)', () => {
     const page = read('trip/page.tsx');
     const rows = [...page.matchAll(/\['([^']+)', '\$([\d,]+)', '[^']*'\]/g)].map((m) => [m[1], Number(m[2].replace(',', ''))] as const);
     const trip = rows.find(([k]) => k === 'Estimated travel cost')![1];
@@ -72,6 +72,8 @@ describe('owner seed sits on top of the goal (misc item 260)', () => {
     expect(trip).toBe(2200);
     expect(parts).toBe(2200);
     expect(page).not.toContain('Community support, part of the goal');
+    expect(page).not.toContain('My POIDH seed');
+    expect(rows.find(([k]) => k === 'Set aside by me and my family')![1]).toBe(1000);
   });
 });
 
@@ -110,7 +112,7 @@ describe('singapore story blocks (bounty v19b order and words)', () => {
     expect(STORY_BLOCKS[2].text.startsWith('Back this bounty and send me your questions')).toBe(true);
     expect(STORY_BLOCKS[3].text).toBe("And as always, POIDH (pics or it didn't happen), so here's how I got here.");
     expect(STORY_BLOCKS[4].text.startsWith("I'm Zaal.")).toBe(true);
-    expect(STORY_BLOCKS.at(-1)!.text).toContain("I'll keep rocking out");
+    expect(STORY_BLOCKS.at(-1)!.text).toContain("I'd love that.");
     const order = ['Before I became a priest, I had my Navjote', "Pluralism Project's page", 'Becoming a priest started years before India', "Here's my Navar", 'Zoroastrian kid at Catholic school', 'That 2016 college essay opened with', 'Congress in New York', 'congress in London', 'house warming jashan in my own home', 'Which brings me to Singapore', 'full subsidy from ZYAB', 'flights are around $2k'];
     const idx = order.map((k) => STORY_BLOCKS.findIndex((b) => b.text.includes(k)));
     for (let i = 1; i < idx.length; i++) expect(idx[i]).toBeGreaterThan(idx[i - 1]);
@@ -132,7 +134,9 @@ describe('singapore story blocks (bounty v19b order and words)', () => {
   });
   it('How to back sits under Given so far, before Where the trip stands, with the POIDH placeholder', () => {
     const raised = page.indexOf('>Given so far<'), back = page.indexOf('>How to back<'), links = page.indexOf('{PAGES.map');
-    expect(raised).toBeGreaterThan(page.indexOf('<Blocks'));
+    // ORD-2572, 24 Dec: the newest update, then support; the story reads after it.
+    expect(raised).toBeGreaterThan(page.indexOf('<UpdateBody'));
+    expect(page.indexOf('<Blocks')).toBeGreaterThan(back);
     expect(raised).toBeLessThan(back);
     // Where the trip stands is its own page now, reached from the links below How to back.
     expect(back).toBeLessThan(links);
@@ -178,7 +182,7 @@ describe('singapore v15c (items 263 to 265)', () => {
     expect(m.STORY_BLOCKS[letter + 1].text).toBe('The hotel dates should read 27 to 31 December 2026, five nights. ZYAB corrected this after sending.');
     expect(m.INTERVIEW_PARTS.map((p) => p.label)).toEqual(['Part 1', 'Part 2', 'Part 3']);
     for (const p of m.INTERVIEW_PARTS) expect(p.href).toMatch(/^https:\/\/projectinterfaith\.blogspot\.com\/2014\//);
-    expect(m.WHAT_YOU_GET).toContain("I'll bring your questions with me to Singapore");
+    expect(m.WHAT_YOU_GET).toContain('I have your questions with me');
     expect(m.WHAT_YOU_GET).not.toContain('poidhz.com');
   });
 });
@@ -222,7 +226,7 @@ describe('singapore v19b, the cast text (items 279 to 297)', () => {
     expect(links.POIDH_BOUNTY_URL).toBe('https://poidh.xyz/base/bounty/1536');
     expect(links.POIDH_BOUNTY_ID).toBe(1536);
     expect(links.POIDH_SEED_ETH).toBe(0.045);
-    expect(links.POIDH_LAST_KNOWN).toMatchObject({ eth: 0.045, date: '2026-11-06' });
+    expect(links.POIDH_LAST_KNOWN).toMatchObject({ eth: 0.070588, date: '2026-12-24' });
     const m = await import('@/app/singapore/intro');
     const all = m.STORY_BLOCKS.map((b) => b.text).join(' ');
     for (const k of ['one of the first monotheistic religions [1]', 'I could count on two or three hands', 'Very similar to a crypto event, ironically enough', 'onboarded through a religion', 'We just learned more about each other']) expect(all).toContain(k);
@@ -240,7 +244,7 @@ describe('singapore supporters (ORD-2029)', () => {
   const page = read('supporters/page.tsx');
   it('lists each supporter once, by name, with their own words or none', async () => {
     const { SUPPORTERS } = await import('@/app/singapore/supporters');
-    expect(SUPPORTERS).toHaveLength(9);
+    expect(SUPPORTERS).toHaveLength(15);
     expect(new Set(SUPPORTERS.map((s) => s.name)).size).toBe(SUPPORTERS.length);
     for (const s of SUPPORTERS) {
       expect(s.name.trim()).toBe(s.name);
