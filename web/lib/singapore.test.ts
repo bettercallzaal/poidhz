@@ -166,7 +166,7 @@ const { STORY_BLOCKS } = await import('@/app/singapore/intro');
     expect(page.indexOf('>My articles<')).toBeLessThan(page.indexOf('<UpdateBody'));
   });
   it('How to back sits under Given so far, before Where the trip stands, with the POIDH placeholder', () => {
-    const raised = page.indexOf('>Given so far<'), back = page.indexOf('>How to back<'), links = page.indexOf('{PAGES.map');
+    const raised = page.indexOf('>Given so far<'), back = page.indexOf('<h2 id="back"'), links = page.indexOf('{PAGES.map');
     // Zaal, 25 Dec: the story and photos come first, then the newest update, then support.
     expect(raised).toBeGreaterThan(page.indexOf('<UpdateBody'));
     expect(page.indexOf('<Blocks')).toBeGreaterThan(page.indexOf('{PITCH}'));

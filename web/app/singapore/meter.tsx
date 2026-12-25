@@ -9,7 +9,7 @@ export function Meter({ total, goal, sentence, children }: { total: number; goal
   return (
     <div className="mt-3 max-w-2xl border-2 border-white p-4 shadow-[6px_6px_0_#ffffff]" style={{ backgroundColor: NAVY }}>
       <p className="text-2xl font-bold">{sentence}</p>
-      {!reached && <p className="mt-1 font-semibold">Support is still open.</p>}
+      {reached ? <p className="mt-1 text-lg font-black uppercase" style={{ color: YELLOW }}>Goal reached</p> : <p className="mt-1 font-semibold">Support is still open.</p>}
       <svg aria-hidden="true" focusable="false" viewBox={`0 0 ${goal} 10`} preserveAspectRatio="none" className="mt-3 block h-10 w-full border-2 border-white">
         <rect className="sg-grow-x" width={fill} height="10" fill={YELLOW} />
       </svg>

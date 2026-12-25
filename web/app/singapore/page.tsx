@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { PAYPAL_LINK, POIDH_BOUNTY_ID, POIDH_BOUNTY_URL, POIDH_LAST_KNOWN, POIDH_SEED_ETH, STRIPE_LINK, STRIPE_REQUEST_URL, VENMO_LINK } from './links';
 import { communityShare, loadPot } from '@/lib/poidh-pot';
 import { ARTICLES } from './articles';
+import { GOAL_REACHED_OPTIONAL, GoalReached } from './goal-reached';
 import { PITCH, STORY_BLOCKS } from './intro';
 import { Meter } from './meter';
 import { PayThanks } from './pay-thanks';
@@ -45,9 +46,9 @@ export default async function Singapore() {
       <h1 className="mt-6 text-3xl font-bold tracking-tight">My community helped me get to the World Zoroastrian Congress</h1>
       {latest && <p className="mt-2 text-sm text-[var(--muted)]">Last updated <time dateTime={latest.date}>{day(latest.date)}</time></p>}
       <p className="mt-3 max-w-2xl text-xl font-bold">{whereNow()}</p>
-      {reached && <p className="mt-2 max-w-2xl text-lg font-bold">We reached the {usd(GOAL_USD)} goal. Thank you. Support is still open.</p>}
+      {reached && <GoalReached />}
       <p className="mt-3 max-w-2xl text-lg font-semibold">{PITCH}</p>
-      <p className="mt-4"><a href="#back" className="inline-block rounded-lg bg-[var(--accent)] px-4 py-2 font-semibold text-[var(--on-accent)] no-underline">Support</a></p>
+      {!reached && <p className="mt-4"><a href="#back" className="inline-block rounded-lg bg-[var(--accent)] px-4 py-2 font-semibold text-[var(--on-accent)] no-underline">Support</a></p>}
 
       <h2 className="mt-8 text-xl font-semibold">My story</h2>
       <Blocks blocks={STORY_BLOCKS.slice(0, FRONT_BLOCKS)} />
@@ -89,9 +90,8 @@ export default async function Singapore() {
         </p>
       )}
 
-      <h2 id="back" className="mt-8 scroll-mt-4 text-xl font-semibold">How to back</h2>
-      {reached && <p className="mt-2 max-w-2xl font-semibold">We reached the {usd(GOAL_USD)} goal. Thank you. My family and I are covering the rest of the trip, so anything extra helps with travel and food. Support is still open.</p>}
-      <p className="mt-2 max-w-2xl">Give $25, $50, $100, or another amount. These are examples, not reward tiers.</p>
+      <h2 id="back" className="mt-8 scroll-mt-4 text-xl font-semibold">{reached ? 'Optional support' : 'How to back'}</h2>
+      {reached ? <p className="mt-2 max-w-2xl">{GOAL_REACHED_OPTIONAL}</p> : <p className="mt-2 max-w-2xl">Give $25, $50, $100, or another amount. These are examples, not reward tiers.</p>}
       <PayThanks>
         {pay.length > 0 && <div className="mt-3 flex flex-wrap gap-3">{pay.map((b) => <Button key={b.label} href={b.href}>{b.label}</Button>)}</div>}
         <p className="mt-2 text-xs text-[var(--muted)]">This is personal travel support. Contributions are not tax-deductible.</p>

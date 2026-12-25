@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { GoalReached } from '@/app/singapore/goal-reached';
 import { Meter } from '@/app/singapore/meter';
 import { PayThanks } from '@/app/singapore/pay-thanks';
 
@@ -31,12 +32,32 @@ describe('singapore support meter', () => {
   it('leaves the thank-you to the front page, which says it near the top and by the pay buttons, only once reached', () => {
     expect(html(40)).not.toContain('We reached');
     const page = read('singapore/page.tsx');
-    const lines = [...page.matchAll(/\{reached && <p[^>]*>We reached the/g)].map((m) => m.index);
-    expect(lines).toHaveLength(2);
-    expect(lines[0]).toBeLessThan(page.indexOf('<Meter'));
-    expect(lines[1]).toBeGreaterThan(page.indexOf('>How to back<'));
-    expect(lines[1]).toBeLessThan(page.indexOf('<PayThanks>'));
+    const banner = page.indexOf('{reached && <GoalReached />}');
+    expect(banner).toBeGreaterThan(-1);
+    expect(banner).toBeLessThan(page.indexOf('{PITCH}'));
+    const optional = page.indexOf('{reached ? <p className="mt-2 max-w-2xl">{GOAL_REACHED_OPTIONAL}</p>');
+    expect(optional).toBeGreaterThan(page.indexOf('<h2 id="back"'));
+    expect(optional).toBeLessThan(page.indexOf('<PayThanks>'));
     expect(page).toContain('const reached = total >= GOAL_USD;');
+  });
+  it('goal reached: the banner says it loudly in Zaal\'s words, with the thanks before the optional line', () => {
+    const out = renderToStaticMarkup(<GoalReached />).replace(/&#x27;/g, "'");
+    expect(out).toMatch(/<h2[^>]*>Goal reached<\/h2>/);
+    const said = out.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+    expect(said).toContain("We reached our Singapore goal! Thank you for making this journey possible. No more donations are needed. If you'd still like to chip in, it'll help cover some of my meals in Singapore. I'm excited to share the journey with you guys!");
+    // No figure, name or pay link in the banner: the total stays with the meter, the links with the pay buttons.
+    expect(said).not.toMatch(/\$|\d/);
+    expect(out).not.toContain('href=');
+  });
+  it('goal reached: the meter is labelled, and the page drops the appeal words', () => {
+    expect(html(40)).toContain('Goal reached');
+    expect(html(39.99)).not.toContain('Goal reached');
+    const page = read('singapore/page.tsx');
+    // The top Support button and the suggested amounts show only while under the goal; the pay section is renamed.
+    expect(page).toContain('{!reached && <p className="mt-4"><a href="#back"');
+    expect(page).toContain("{reached ? 'Optional support' : 'How to back'}");
+    expect(page).toMatch(/\{reached \? <p[^>]*>\{GOAL_REACHED_OPTIONAL\}<\/p> : <p[^>]*>Give \$25/);
+    expect(page).not.toContain('Support is still open');
   });
   it('shows no percentage', () => { for (const n of [0, 30, 40]) expect(html(n)).not.toMatch(/%|percent/i); });
   it('the front page passes the computed total and the shared goal, and no typed number', () => {
