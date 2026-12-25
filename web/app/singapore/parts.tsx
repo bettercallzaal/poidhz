@@ -52,15 +52,26 @@ export function Blocks({ blocks }: { blocks: StoryBlock[] }) {
 // The front page's photos come out of the story blocks, so each src, alt and the letter's date fix has one source.
 const LETTER = STORY_BLOCKS.findIndex((b) => b.images?.some((i) => i.src.endsWith('/zyab-subsidy-letter.jpg')));
 const LETTER_IMAGE = STORY_BLOCKS.at(LETTER)!.images![0];
-export const FRONT_PHOTOS = STORY_BLOCKS.flatMap((b) => b.images ?? []).filter((i) => i.src.startsWith('/assets/singapore/') && i !== LETTER_IMAGE);
+const PHOTOS = STORY_BLOCKS.flatMap((b) => b.images ?? []).filter((i) => i !== LETTER_IMAGE);
+const ARCHIVE = PHOTOS.filter((i) => i.src.startsWith('https://web.archive.org/'));
+const HOUSE = PHOTOS.filter((i) => i.src.startsWith('/assets/singapore/'));
+const PHOTO = 'aspect-[4/3] w-full rounded-lg border border-[var(--line)] text-xs';
 
+// Every photo sits in a fixed 4:3 box, so a slow or missing archive.org image never moves the page.
 export function FrontPhotos() {
   return (
     <div className="mt-4 max-w-2xl">
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-        {FRONT_PHOTOS.map((im) => (
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-6">
+        {ARCHIVE.map((im) => (
+          <figure key={im.src} className="sm:col-span-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={im.src} alt={im.alt} width={400} height={300} loading="lazy" className={`${PHOTO} object-contain`} />
+            <figcaption className="mt-1 text-sm text-[var(--muted)]">{im.alt}</figcaption>
+          </figure>
+        ))}
+        {HOUSE.map((im, i) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={im.src} src={im.src} alt={im.alt} loading="lazy" className="aspect-[4/3] w-full rounded-lg border border-[var(--line)] object-cover" />
+          <img key={im.src} src={im.src} alt={im.alt} width={400} height={300} loading="lazy" className={`${PHOTO} object-cover sm:col-span-2 ${i === HOUSE.length - 1 ? 'col-span-2' : ''}`} />
         ))}
       </div>
       <div className="mt-2 flex items-center gap-3">

@@ -132,11 +132,18 @@ describe('singapore story blocks (bounty v19b order and words)', () => {
     expect(local.map((i) => i.src).sort()).toEqual(['/assets/singapore/housewarming-1.jpg', '/assets/singapore/housewarming-2.jpg', '/assets/singapore/housewarming-3.jpg', '/assets/singapore/zyab-subsidy-letter.jpg']);
     for (const i of local) expect(readFileSync(join(__dirname, '../..', i.src)).length).toBeGreaterThan(100000);
   });
-  it('the front page shows the three house warming photos and the letter once each, the letter last with its date fix', async () => {
+  it('the front page shows every story photo once, in order, the first two captioned and the letter last with its date fix', async () => {
     const { renderToStaticMarkup } = await import('react-dom/server');
     const { FrontPhotos } = await import('@/app/singapore/parts');
     const html = renderToStaticMarkup(FrontPhotos());
-    expect([...html.matchAll(/<img src="([^"]+)" alt="[^"]+"/g)].map((m) => m[1])).toEqual(['housewarming-1', 'housewarming-2', 'housewarming-3', 'zyab-subsidy-letter'].map((n) => `/assets/singapore/${n}.jpg`));
+const { STORY_BLOCKS } = await import('@/app/singapore/intro');
+    const imgs = [...html.matchAll(/<img [^>]*>/g)].map((m) => m[0]);
+    const srcs = imgs.map((t) => t.match(/src="([^"]+)"/)![1].replaceAll('&amp;', '&'));
+    expect(srcs).toEqual(STORY_BLOCKS.flatMap((b) => b.images ?? []).map((i) => i.src));
+    expect(srcs.map((x) => x.match(/navjote|Dec20|housewarming-\d|zyab/)?.[0])).toEqual(['navjote', 'Dec20', 'housewarming-1', 'housewarming-2', 'housewarming-3', 'zyab']);
+    // A reserved box for each, so a slow or missing image never moves the page.
+    for (const t of imgs) expect(t).toMatch(/(?=.* width="\d+")(?=.* height="\d+")(?=.*loading="lazy")(?=.* alt="[^"]+")/);
+    expect([...html.matchAll(/<figcaption[^>]*>([^<]+)</g)].map((m) => m[1])).toEqual(['My Navjote', 'My Navar, 20 December 2010']);
     expect(html).toContain('The hotel dates should read 27 to 31 December 2026');
     expect(page.match(/<FrontPhotos \/>/g)).toHaveLength(1);
     expect(page.match(/<Blocks /g)).toHaveLength(1);
