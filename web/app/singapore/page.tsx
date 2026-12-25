@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PAYPAL_LINK, POIDH_BOUNTY_ID, POIDH_BOUNTY_URL, POIDH_LAST_KNOWN, POIDH_SEED_ETH, STRIPE_LINK, STRIPE_REQUEST_URL, VENMO_LINK } from './links';
 import { communityShare, loadPot } from '@/lib/poidh-pot';
+import { ARTICLES } from './articles';
 import { PITCH, STORY_BLOCKS } from './intro';
 import { Meter } from './meter';
 import { PayThanks } from './pay-thanks';
@@ -41,7 +42,7 @@ export default async function Singapore() {
   ].filter((b) => b.href);
   return (
     <>
-      <h1 className="mt-6 text-3xl font-bold tracking-tight">Help bring the World Zoroastrian Congress back to our community</h1>
+      <h1 className="mt-6 text-3xl font-bold tracking-tight">My community helped me get to the World Zoroastrian Congress</h1>
       {latest && <p className="mt-2 text-sm text-[var(--muted)]">Last updated <time dateTime={latest.date}>{day(latest.date)}</time></p>}
       <p className="mt-3 max-w-2xl text-xl font-bold">{whereNow()}</p>
       {reached && <p className="mt-2 max-w-2xl text-lg font-bold">We reached the {usd(GOAL_USD)} goal. Thank you. Support is still open.</p>}
@@ -52,6 +53,13 @@ export default async function Singapore() {
       <Blocks blocks={STORY_BLOCKS.slice(0, FRONT_BLOCKS)} />
       <FrontPhotos />
       <p className="mt-3"><Link className="underline" href="/singapore/story">Read the full story</Link></p>
+
+      <h2 className="mt-8 text-xl font-semibold">My articles</h2>
+      <ul className="mt-2 max-w-2xl">
+        {ARTICLES.map((a) => (
+          <li key={a.href} className="mt-2"><a className="underline" href={a.href} target="_blank" rel="noopener">{a.title}</a> <time className="whitespace-nowrap text-sm text-[var(--muted)]" dateTime={a.date}>{day(a.date)}</time></li>
+        ))}
+      </ul>
 
       {latest && (
         <section aria-labelledby="latest" className="mt-8 max-w-2xl rounded-lg border border-[var(--line)] p-4">

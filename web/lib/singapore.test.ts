@@ -148,6 +148,23 @@ const { STORY_BLOCKS } = await import('@/app/singapore/intro');
     expect(page.match(/<FrontPhotos \/>/g)).toHaveLength(1);
     expect(page.match(/<Blocks /g)).toHaveLength(1);
   });
+  it('the headline says the community helped', () => {
+    expect(page).toContain('>My community helped me get to the World Zoroastrian Congress</h1>');
+  });
+  it('his articles are listed once, newest first, between the story and the newest update', async () => {
+    const { ARTICLES } = await import('@/app/singapore/articles');
+    const dates = ARTICLES.map((a) => a.date);
+    expect(dates).toEqual([...dates].sort().reverse());
+    expect(new Set(ARTICLES.map((a) => a.href)).size).toBe(ARTICLES.length);
+    for (const a of ARTICLES) {
+      expect(a.date).toMatch(/^\d{4}-\d\d-\d\d$/);
+      expect(a.title.length).toBeGreaterThan(0);
+      expect(a.href).toMatch(/^https:\/\/paragraph\.com\/@thezao\//);
+    }
+    expect(page.match(/ARTICLES\.map/g)).toHaveLength(1);
+    expect(page.indexOf('>My articles<')).toBeGreaterThan(page.indexOf('<FrontPhotos'));
+    expect(page.indexOf('>My articles<')).toBeLessThan(page.indexOf('<UpdateBody'));
+  });
   it('How to back sits under Given so far, before Where the trip stands, with the POIDH placeholder', () => {
     const raised = page.indexOf('>Given so far<'), back = page.indexOf('>How to back<'), links = page.indexOf('{PAGES.map');
     // Zaal, 25 Dec: the story and photos come first, then the newest update, then support.
