@@ -5,7 +5,7 @@ import { communityShare, loadPot } from '@/lib/poidh-pot';
 import { PITCH, STORY_BLOCKS } from './intro';
 import { Meter } from './meter';
 import { PayThanks } from './pay-thanks';
-import { Blocks, Button, FRONT_BLOCKS, PAGES, UpdateBody, day } from './parts';
+import { Blocks, Button, FRONT_BLOCKS, FrontPhotos, PAGES, UpdateBody, day } from './parts';
 import { loadUpdates } from '@/lib/singapore-updates';
 import { whereNow } from './where-now';
 import { CHANNELS, GOAL_USD, totals } from './tracker';
@@ -46,8 +46,15 @@ export default async function Singapore() {
       <p className="mt-3 max-w-2xl text-xl font-bold">{whereNow()}</p>
       {reached && <p className="mt-2 max-w-2xl text-lg font-bold">We reached the {usd(GOAL_USD)} goal. Thank you. Support is still open.</p>}
       <p className="mt-3 max-w-2xl text-lg font-semibold">{PITCH}</p>
+      <p className="mt-4"><a href="#back" className="inline-block rounded-lg bg-[var(--accent)] px-4 py-2 font-semibold text-[var(--on-accent)] no-underline">Support</a></p>
+
+      <h2 className="mt-8 text-xl font-semibold">My story</h2>
+      <Blocks blocks={STORY_BLOCKS.slice(0, FRONT_BLOCKS)} />
+      <FrontPhotos />
+      <p className="mt-3"><Link className="underline" href="/singapore/story">Read the full story</Link></p>
+
       {latest && (
-        <section aria-labelledby="latest" className="mt-6 max-w-2xl rounded-lg border border-[var(--line)] p-4">
+        <section aria-labelledby="latest" className="mt-8 max-w-2xl rounded-lg border border-[var(--line)] p-4">
           <h2 id="latest" className="text-xl font-semibold"><Link className="underline" href={`/singapore/updates/${latest.slug}`}>{latest.title}</Link></h2>
           <p className="text-sm"><time dateTime={latest.date}>{day(latest.date)}</time></p>
           <UpdateBody update={latest} />
@@ -74,7 +81,7 @@ export default async function Singapore() {
         </p>
       )}
 
-      <h2 className="mt-8 text-xl font-semibold">How to back</h2>
+      <h2 id="back" className="mt-8 scroll-mt-4 text-xl font-semibold">How to back</h2>
       {reached && <p className="mt-2 max-w-2xl font-semibold">We reached the {usd(GOAL_USD)} goal. Thank you. My family and I are covering the rest of the trip, so anything extra helps with travel and food. Support is still open.</p>}
       <p className="mt-2 max-w-2xl">Give $25, $50, $100, or another amount. These are examples, not reward tiers.</p>
       <PayThanks>
@@ -86,7 +93,6 @@ export default async function Singapore() {
       <p className="mt-3 max-w-2xl">If you need a Stripe link, I can provide one. <a className="underline" href={STRIPE_REQUEST_URL}>Email me</a> and I&apos;ll send it.</p>
 
       <h2 className="mt-8 text-xl font-semibold">Read more</h2>
-      <Blocks blocks={STORY_BLOCKS.slice(0, FRONT_BLOCKS)} />
       <ul className="mt-3 max-w-2xl">
         {PAGES.map((p) => (
           <li key={p.href} className="border-t border-[var(--line)]"><Link className="block py-2 underline" href={p.href}>{p.label}</Link></li>

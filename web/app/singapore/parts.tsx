@@ -1,7 +1,7 @@
 // Shared pieces of /singapore and its sub pages.
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import type { StoryBlock } from './intro';
+import { STORY_BLOCKS, type StoryBlock } from './intro';
 import type { Update } from '@/lib/singapore-updates';
 
 // How many story paragraphs the front page shows; /singapore/story carries on from the next one.
@@ -47,6 +47,29 @@ export function Blocks({ blocks }: { blocks: StoryBlock[] }) {
       )}
     </div>
   ));
+}
+
+// The front page's photos come out of the story blocks, so each src, alt and the letter's date fix has one source.
+const LETTER = STORY_BLOCKS.findIndex((b) => b.images?.some((i) => i.src.endsWith('/zyab-subsidy-letter.jpg')));
+const LETTER_IMAGE = STORY_BLOCKS.at(LETTER)!.images![0];
+export const FRONT_PHOTOS = STORY_BLOCKS.flatMap((b) => b.images ?? []).filter((i) => i.src.startsWith('/assets/singapore/') && i !== LETTER_IMAGE);
+
+export function FrontPhotos() {
+  return (
+    <div className="mt-4 max-w-2xl">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        {FRONT_PHOTOS.map((im) => (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img key={im.src} src={im.src} alt={im.alt} loading="lazy" className="aspect-[4/3] w-full rounded-lg border border-[var(--line)] object-cover" />
+        ))}
+      </div>
+      <div className="mt-2 flex items-center gap-3">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={LETTER_IMAGE.src} alt={LETTER_IMAGE.alt} width={1179} height={1830} loading="lazy" className="h-auto w-28 shrink-0 rounded-lg border border-[var(--line)]" />
+        <p className="text-sm text-[var(--muted)]">{STORY_BLOCKS.at(LETTER + 1)!.text}</p>
+      </div>
+    </div>
+  );
 }
 
 export function PageNav({ current }: { current: string }) {

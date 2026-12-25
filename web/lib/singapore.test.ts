@@ -132,11 +132,25 @@ describe('singapore story blocks (bounty v19b order and words)', () => {
     expect(local.map((i) => i.src).sort()).toEqual(['/assets/singapore/housewarming-1.jpg', '/assets/singapore/housewarming-2.jpg', '/assets/singapore/housewarming-3.jpg', '/assets/singapore/zyab-subsidy-letter.jpg']);
     for (const i of local) expect(readFileSync(join(__dirname, '../..', i.src)).length).toBeGreaterThan(100000);
   });
+  it('the front page shows the three house warming photos and the letter once each, the letter last with its date fix', async () => {
+    const { renderToStaticMarkup } = await import('react-dom/server');
+    const { FrontPhotos } = await import('@/app/singapore/parts');
+    const html = renderToStaticMarkup(FrontPhotos());
+    expect([...html.matchAll(/<img src="([^"]+)" alt="[^"]+"/g)].map((m) => m[1])).toEqual(['housewarming-1', 'housewarming-2', 'housewarming-3', 'zyab-subsidy-letter'].map((n) => `/assets/singapore/${n}.jpg`));
+    expect(html).toContain('The hotel dates should read 27 to 31 December 2026');
+    expect(page.match(/<FrontPhotos \/>/g)).toHaveLength(1);
+    expect(page.match(/<Blocks /g)).toHaveLength(1);
+  });
   it('How to back sits under Given so far, before Where the trip stands, with the POIDH placeholder', () => {
     const raised = page.indexOf('>Given so far<'), back = page.indexOf('>How to back<'), links = page.indexOf('{PAGES.map');
-    // ORD-2572, 24 Dec: the newest update, then support; the story reads after it.
+    // Zaal, 25 Dec: the story and photos come first, then the newest update, then support.
     expect(raised).toBeGreaterThan(page.indexOf('<UpdateBody'));
-    expect(page.indexOf('<Blocks')).toBeGreaterThan(back);
+    expect(page.indexOf('<Blocks')).toBeGreaterThan(page.indexOf('{PITCH}'));
+    expect(page.indexOf('<FrontPhotos')).toBeGreaterThan(page.indexOf('<Blocks'));
+    expect(page.indexOf('<FrontPhotos')).toBeLessThan(page.indexOf('<UpdateBody'));
+    // A support link stays near the top, and lands on How to back.
+    expect(page.indexOf('href="#back"')).toBeLessThan(page.indexOf('<Blocks'));
+    expect(page).toContain('<h2 id="back"');
     expect(raised).toBeLessThan(back);
     // Where the trip stands is its own page now, reached from the links below How to back.
     expect(back).toBeLessThan(links);
