@@ -3,6 +3,7 @@
 // fact comes from his own answers and his own 2016 and 2017 writing; quotes from that writing are
 // framed as his. He chose to link his dad's 2014 interview (item 263). No content-schedule promises
 // (item 263: "dont comit to anythign"). The bounty points to this page for the fun facts; the page keeps them.
+// Since 24 Dec 2026 (ORD-2572) the page has moved on from the bounty's words where they said he had not left.
 
 export const PITCH = "Help me bring my story onchain through POIDH.";
 
@@ -17,10 +18,10 @@ export const STORY_BLOCKS: StoryBlock[] = [
     text: "I've been a Zoroastrian priest since I was 12. Zoroastrianism is one of the first monotheistic religions [1], and there are fewer than 200,000 of us left [7].",
   },
   {
-    text: "From 28 to 30 December 2026 I'm going to the 13th World Zoroastrian Congress in Singapore as a youth delegate. I got a full subsidy for my hotel, registration and meals, and I'm asking my community for $1,000 to help cover my travel.",
+    text: "I'm a youth delegate at the 13th World Zoroastrian Congress in Singapore, from 28 to 30 December 2026. I got a full subsidy for my hotel, registration and meals, and I asked my community for $1,000 to help cover my travel.",
   },
   {
-    text: "Back this bounty and send me your questions about Zoroastrianism. I'll bring them to Singapore and answer as many as I can.",
+    text: "Back this bounty and send me your questions about Zoroastrianism. I'll answer as many as I can from Singapore.",
   },
   {
     text: "And as always, POIDH (pics or it didn't happen), so here's how I got here.",
@@ -65,7 +66,7 @@ export const STORY_BLOCKS: StoryBlock[] = [
     text: "That 2016 college essay opened with: \"Most of my classmates are amazed when I tell them I'm a priest and that last summer I performed a wedding!\" [1]",
   },
   {
-    text: "My Zoroastrian community backed me in college too. Some of my college scholarships came from Zoroastrian organizations, including the Vakhshoori Foundation. In the same FEZANA essay I wrote: \"I have heard so much about Zoroastrian Congresses, and the North American Mobeds Council meetings and would love to participate in these wonderful events.\" [2] And in my Vakhshoori scholarship application: \"I would like to participate and lead the Youth Groups at Congresses and Zarathushti Sports events.\" [3] I even wrote that I hoped \"to organize a summer camp or a ski camp where Zoroastrian youth can come together.\" [3] Going to Singapore as a youth delegate is a step toward that.",
+    text: "My Zoroastrian community backed me in college too. Some of my college scholarships came from Zoroastrian organizations, including the Vakhshoori Foundation. In the same FEZANA essay I wrote: \"I have heard so much about Zoroastrian Congresses, and the North American Mobeds Council meetings and would love to participate in these wonderful events.\" [2] And in my Vakhshoori scholarship application: \"I would like to participate and lead the Youth Groups at Congresses and Zarathushti Sports events.\" [3] I even wrote that I hoped \"to organize a summer camp or a ski camp where Zoroastrian youth can come together.\" [3] Being a youth delegate in Singapore is a step toward that.",
   },
   {
     text: "Then in 2022 I went to the World Zoroastrian Congress in New York. For the first time I saw Zoroastrian communities from all around the world coming together, a whole world outside my small Boston community. I learned a lot more, I made some friends, and I got to spend more time with my cousins.",
@@ -98,7 +99,7 @@ export const STORY_BLOCKS: StoryBlock[] = [
     text: "The hotel dates should read 27 to 31 December 2026, five nights. ZYAB corrected this after sending.",
   },
   {
-    text: "The flights are around $2k and are already bought, and this fundraiser helps pay them back. My family and friends are covering over half of the trip, and the extra $200 is for the extra hotel night the day before and public transport. So I'm asking my community for $1k.",
+    text: "The flights are around $2k and are already bought, and this fundraiser helps pay them back. My family and friends are covering over half of the trip, and the extra $200 is for the extra hotel night the day before and public transport. So I asked my community for $1k.",
   },
   {
     text: "On this trip I want to learn more about the rift between Parsi and Iranian Zoroastrians and about both sets of customs, and bring that back to my community. (Parsis like my family are the Zoroastrians who left Iran for India over a thousand years ago to keep their faith. Iranian Zoroastrians are the ones who stayed [7].)",
@@ -113,10 +114,10 @@ export const STORY_BLOCKS: StoryBlock[] = [
     text: "My communities have backed my business. This time I'm asking you to back something personal. It's not a something for something. It's supporting me on a personal journey, and the chance to ask questions and learn with me as I make content about Zoroastrianism.",
   },
   {
-    text: "The goal is $1,000 from the community across every platform. On top of that, I'm putting in the first $100 on POIDH myself. The tracker below shows the current amount on all platforms.",
+    text: "The goal is $1,000 from the community across every platform. On top of that, I put in the first $100 on POIDH myself. The front page shows the current amount on all platforms.",
   },
   {
-    text: "If you can support me, I'd love that. If not, I'll keep rocking out until I reach the $1,000, even if I have to keep crowdfunding after the trip.",
+    text: "If you can support me, I'd love that.",
   },
 ];
 export const FUN_FACTS_INTRO = 'A few fun facts, the way my dad explains them, to get your questions going:';
@@ -138,7 +139,7 @@ export const INTERVIEW_PARTS: { label: string; href: string }[] = [
 
 export const CURIOUS = "Curious about any of it? Anyone can ask, and how to send a question is right below.";
 
-export const WHAT_YOU_GET = "Send me any question about Zoroastrianism, big or small. I'll bring your questions with me to Singapore and answer as many as I can in the content I share from the trip. If no questions come in, I'll make a piece of content about Zoroastrianism and credit everyone who backed this trip.";
+export const WHAT_YOU_GET = "Send me any question about Zoroastrianism, big or small. I have your questions with me, and I'll answer as many as I can in the content I share from the trip. If no questions come in, I'll make a piece of content about Zoroastrianism and credit everyone who backed this trip.";
 
 // The bounty's numbered sources, in its words (v19b). The [n] in the story match these.
 export const SOURCES_NOTE = "Numbered to match the [n] in the text. Entries follow Chicago style; web pages with no date show the day I checked them.";
