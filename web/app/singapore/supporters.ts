@@ -1,13 +1,13 @@
 // Supporters of the Singapore Congress trip, shown on /singapore.
 // First names and their own words only (Zaal 10:52 Dec 10, ORD-2058: full name only if they say yes),
-// plus how they gave. Never an amount, a payment id, an email or a handle.
-// Each row is here on Zaal's word (Agent orders ORD-2029, 2026-12-09). The words are copied
+// and on some rows how they gave (optional). Never an amount, a payment id, an email or a handle.
+// Each row is here on Zaal's word (Agent orders ORD-2029, 2026-12-09, and ORD-2572, 2026-12-24). The words are copied
 // as the supporter wrote them; a supporter who left no note has no words. Add rows by PR.
 
 export type Supporter = {
   name: string;
   words?: string; // the supporter's own note, unedited
-  via?: 'Venmo' | 'PayPal' | 'POIDH'; // how they gave, shown beside the name (Zaal 10:54 Dec 10)
+  via?: 'Venmo' | 'PayPal' | 'POIDH'; // optional: how they gave, shown beside the name when present
 };
 
 export const SUPPORTERS_HEADING = 'Thank you to everyone who has supported me';
@@ -15,6 +15,12 @@ export const SUPPORTERS_HEADING = 'Thank you to everyone who has supported me';
 // Newest first.
 
 export const SUPPORTERS: Supporter[] = [
+  { name: 'Farokh' },
+  { name: 'Vishal', words: 'Zoroastrian Congress - Singapore' },
+  { name: 'Shiavax', words: 'Best wishes Zaal, safe travels.' },
+  { name: 'Kayanush', words: 'WZC Travel to Singapore' },
+  { name: 'Rashna', words: 'Have a successful trip Zaal.' },
+  { name: 'Persis', words: 'Go spread Zoroastrianism!' },
   { name: 'Perhaad', via: 'Venmo', words: 'Travel' },
   { name: 'Aspi and Anaheet', via: 'PayPal', words: 'Thank you for representing our community, Zaal!' },
   { name: 'Kirina', via: 'Venmo', words: 'GL' },
