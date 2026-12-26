@@ -18,8 +18,8 @@ export const POIDH_BOUNTY_ID: number | null = 1536;
 // The page subtracts it from the live pot. Null until he casts.
 export const POIDH_SEED_ETH: number | null = 0.045;
 
-// First reading 2026-11-06 via scripts/query-bounty.py: 0.045 ETH, about $101.29 (0 claims), all of it his seed.
-export const POIDH_LAST_KNOWN: { eth: number; usdPerEth: number; date: string } | null = { eth: 0.045, usdPerEth: 2250.89, date: '2026-11-06' };
+// Reading of 2026-12-24 via poidh and CoinGecko: the whole pot, his seed and community support. Shown only if poidh cannot be read.
+export const POIDH_LAST_KNOWN: { eth: number; usdPerEth: number; date: string } | null = { eth: 0.070588, usdPerEth: 1582.16, date: '2026-12-24' };
 // Where a backer sends a question about Zoroastrianism.
 // Interim until the ZAO learns about Zoroastrianism site has a URL (seat, from misc item 148).
 export const QUESTION_URL = 'mailto:zaal@thezao.com?subject=Question%20for%20Zaal%20about%20Zoroastrianism';
