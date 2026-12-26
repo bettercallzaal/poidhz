@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T10:31:26.031966+00:00",
+  "generated_at": "2026-12-26T17:48:45.916564+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -107,36 +107,6 @@
       "url": "https://poidh.xyz/base/bounty/1626"
     },
     {
-      "bounty_id": 349,
-      "title": "find the ugliest Christmas decoration \ud83c\udf81",
-      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
-      "amount_eth": 0.0015,
-      "deadline_iso": "2026-12-25",
-      "deadline_raw_text": "December 25th",
-      "deadline_status": "past",
-      "url": "https://poidh.xyz/base/bounty/349"
-    },
-    {
-      "bounty_id": 348,
-      "title": "show us Christmas in your city \ud83c\udf84",
-      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
-      "amount_eth": 0.0015,
-      "deadline_iso": "2026-12-25",
-      "deadline_raw_text": "December 25th",
-      "deadline_status": "past",
-      "url": "https://poidh.xyz/base/bounty/348"
-    },
-    {
-      "bounty_id": 347,
-      "title": "put a Santa hat on your pet \ud83c\udf85",
-      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
-      "amount_eth": 0.0015,
-      "deadline_iso": "2026-12-25",
-      "deadline_raw_text": "December 25th",
-      "deadline_status": "past",
-      "url": "https://poidh.xyz/base/bounty/347"
-    },
-    {
       "bounty_id": 1627,
       "title": "Build a social feed that only shows good things happening in the world",
       "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
@@ -207,6 +177,16 @@
       "url": "https://poidh.xyz/base/bounty/1536"
     },
     {
+      "bounty_id": 1635,
+      "title": "The Museum of Things We Didn't Fix in 2026 \ud83d\udd27",
+      "issuer": "0x0c3f3ca37fd267220a22e9c632437af5af002259",
+      "amount_eth": 0.001,
+      "deadline_iso": "2026-12-31",
+      "deadline_raw_text": "31 December 2026",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1635"
+    },
+    {
       "bounty_id": 1625,
       "title": "The window you looked out of most in 2026 \ud83e\ude9f",
       "issuer": "0xd34f10e24ecce7b943aaa859460d7cd5c6e50f60",
@@ -255,6 +235,16 @@
       "deadline_raw_text": "1 January 2027",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1603"
+    },
+    {
+      "bounty_id": 1634,
+      "title": "So, you got paid - did you invest any of it?",
+      "issuer": "0xb3a54d49f039b1f5ee50ed644d84551194cfec82",
+      "amount_eth": 0.016,
+      "deadline_iso": "2027-01-03",
+      "deadline_raw_text": "3 January",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1634"
     },
     {
       "bounty_id": 1628,
