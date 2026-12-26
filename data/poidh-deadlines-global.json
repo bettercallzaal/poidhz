@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T18:56:16.133490+00:00",
+  "generated_at": "2026-12-26T01:33:19.466560+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -87,13 +87,23 @@
       "url": "https://poidh.xyz/base/bounty/1606"
     },
     {
+      "bounty_id": 1633,
+      "title": "Paid test: open a shop for AI agents, and our agent buys there",
+      "issuer": "0x74998539998a37a4d99bb4aaa73215a977cde68e",
+      "amount_eth": 0.004,
+      "deadline_iso": "2026-12-25",
+      "deadline_raw_text": "December 25, 2026",
+      "deadline_status": "past",
+      "url": "https://poidh.xyz/base/bounty/1633"
+    },
+    {
       "bounty_id": 1626,
       "title": "Put Vercel's agentic onboarding to the test",
       "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
       "amount_eth": 0.0069,
       "deadline_iso": "2026-12-25",
       "deadline_raw_text": "December 25th, 2026",
-      "deadline_status": "upcoming",
+      "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/1626"
     },
     {
@@ -103,7 +113,7 @@
       "amount_eth": 0.0015,
       "deadline_iso": "2026-12-25",
       "deadline_raw_text": "December 25th",
-      "deadline_status": "upcoming",
+      "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/349"
     },
     {
@@ -113,7 +123,7 @@
       "amount_eth": 0.0015,
       "deadline_iso": "2026-12-25",
       "deadline_raw_text": "December 25th",
-      "deadline_status": "upcoming",
+      "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/348"
     },
     {
@@ -123,7 +133,7 @@
       "amount_eth": 0.0015,
       "deadline_iso": "2026-12-25",
       "deadline_raw_text": "December 25th",
-      "deadline_status": "upcoming",
+      "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/347"
     },
     {
@@ -265,6 +275,16 @@
       "deadline_raw_text": "Jan 4, 2027",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1628"
+    },
+    {
+      "bounty_id": 1632,
+      "title": "Paid test: try our page and tell us where you got stuck",
+      "issuer": "0x74998539998a37a4d99bb4aaa73215a977cde68e",
+      "amount_eth": 0.004,
+      "deadline_iso": "2027-01-05",
+      "deadline_raw_text": "January 5, 2027",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1632"
     }
   ]
 }
