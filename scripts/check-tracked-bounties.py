@@ -100,6 +100,20 @@ def check_cast_rounds_are_live(cfg: dict, cast: dict[int, list[str]]) -> list[st
     return findings
 
 
+def closed_issued_ids(cfg: dict, root: Path = REPO_ROOT) -> set[int]:
+    """Closed bounties our issuer wallet cast, from data/zao-bounties.json.
+
+    A bounty cast without a round folder has no link under rounds/, so cast_bounty_ids()
+    cannot see it. That is how 1568 went uncounted until 2026-12-27."""
+    path = root / "data" / "zao-bounties.json"
+    issuer = str(cfg.get("issuer_wallet") or "").lower()
+    if not issuer or not path.exists():
+        return set()
+    rows = json.loads(path.read_text(encoding="utf-8")).get("ours") or []
+    return {int(b["id"]) for b in rows
+            if str(b.get("issuer", "")).lower() == issuer and b.get("status") == "closed"}
+
+
 def check(root: Path = REPO_ROOT) -> tuple[bool, list[str]]:
     cfg_path = root / "org.config.json"
     if not cfg_path.exists():
@@ -132,13 +146,19 @@ def check(root: Path = REPO_ROOT) -> tuple[bool, list[str]]:
             f"FAIL: bounty {b} is cast and written into {where}, but is NOT in "
             f"default_bounty_ids. Its entrants score nothing and receive no $ZABAL, and the "
             f"leaderboard refresh will still exit 0 while ignoring them.")
+    unlinked = sorted(closed_issued_ids(cfg, root) - tracked - set(excluded) - set(missing))
+    for b in unlinked:
+        findings.append(
+            f"FAIL: bounty {b} is closed and was issued by our wallet "
+            f"(data/zao-bounties.json), but is neither in default_bounty_ids nor in "
+            f"excluded_bounty_ids. Count it, or exclude it with a reason.")
     stale = check_cast_rounds_are_live(cfg, cast)
     findings.extend(stale)
 
-    if not missing and not stale:
+    if not missing and not unlinked and not stale:
         findings.append("PASS: every bounty this repo has cast is tracked, and every cast "
                         "round is in `rounds` rather than `planned_rounds`")
-    return (not missing and not stale), findings
+    return (not missing and not unlinked and not stale), findings
 
 
 def _selftest() -> bool:
@@ -188,6 +208,22 @@ def _selftest() -> bool:
             {"default_bounty_ids": [1151], "excluded_bounty_ids": {"1409": "  "}}))
         ok, _ = check(root)
         c("an exclusion with a BLANK reason still fails", not ok)
+
+        # The 2026-12-27 defect: bounties our wallet issued with no link under rounds/.
+        (root / "data").mkdir()
+        (root / "data" / "zao-bounties.json").write_text(json.dumps({"ours": [
+            {"id": 1568, "issuer": "0xAAA", "status": "closed"},
+            {"id": 1409, "issuer": "0xaaa", "status": "closed"},
+            {"id": 1637, "issuer": "0xaaa", "status": "open"},
+            {"id": 1700, "issuer": "0xbbb", "status": "closed"}]}))
+        (root / "org.config.json").write_text(json.dumps(
+            {"issuer_wallet": "0xaaa", "default_bounty_ids": [1151],
+             "excluded_bounty_ids": {"1409": "canceled, credited offchain"}}))
+        ok, f = check(root)
+        fails = [x for x in f if x.startswith("FAIL")]
+        c("catches a closed bounty from our wallet that is neither counted nor excluded, "
+          "and only that one", not ok and len(fails) == 1 and "bounty 1568" in fails[0])
+        (root / "data" / "zao-bounties.json").unlink()
 
         # --- the planned-vs-cast guard, added 2026-09-22 ---
         # This is the EXACT shape the config was in while /about said no round was open.
