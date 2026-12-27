@@ -113,16 +113,16 @@ describe('singapore story blocks (bounty v19b order and words)', () => {
     expect(STORY_BLOCKS[3].text).toBe("And as always, POIDH (pics or it didn't happen), so here's how I got here.");
     expect(STORY_BLOCKS[4].text.startsWith("I'm Zaal.")).toBe(true);
     expect(STORY_BLOCKS.at(-1)!.text).toContain("I'd love that.");
-    const order = ['Before I became a priest, I had my Navjote', "Pluralism Project's page", 'Becoming a priest started years before India', "Here's my Navar", 'Zoroastrian kid at Catholic school', 'That 2016 college essay opened with', 'Congress in New York', 'congress in London', 'house warming jashan in my own home', 'Which brings me to Singapore', 'full subsidy from ZYAB', 'flights are around $2k'];
+    const order = ['Before I became a priest, I had my Navjote', "Pluralism Project's page", 'Becoming a priest started years before India', "Here's my Navar", 'Zoroastrian kid at Catholic school', 'That 2016 college essay opened with', 'Congress in New York', 'congress in London', 'house warming jashan in my own home', 'Which brings me to Singapore', 'full subsidy from ZYAB', 'flights were around $2k'];
     const idx = order.map((k) => STORY_BLOCKS.findIndex((b) => b.text.includes(k)));
     for (let i = 1; i < idx.length; i++) expect(idx[i]).toBeGreaterThan(idx[i - 1]);
   });
   it('carries the money facts, item 259 wording, and his 6 Nov answers', async () => {
     const { STORY_BLOCKS } = await import('@/app/singapore/intro');
     const all = STORY_BLOCKS.map((b) => b.text).join(' ');
-    for (const k of ['28 to 30 December 2026', 'covers my hotel, registration and meals, but not the flight', 'already bought, and this fundraiser helps pay them back', 'the extra hotel night the day before', 'death penalty', 'my version of art', 'The ZAO', 'first $100 on POIDH myself']) expect(all).toContain(k);
+    for (const k of ['28 to 30 December 2026', 'covers my hotel, registration and meals, but not the flight', 'The flights were around $2k, and this fundraiser helped pay them back.', 'the extra hotel night the day before', 'death penalty', 'my version of art', 'The ZAO', 'first $100 on POIDH myself']) expect(all).toContain(k);
     expect(all).not.toContain('shuffl');
-    expect(read('trip/page.tsx')).toContain("'Flights already bought; this pays them back'");
+    expect(read('trip/page.tsx')).toContain("'Flights already bought; support up to December 26 helped pay them back'");
   });
   it('photos: two archive images, three house warming photos and the subsidy letter, all present', async () => {
     const { STORY_BLOCKS } = await import('@/app/singapore/intro');
@@ -362,7 +362,7 @@ describe('singapore split into pages (ORD-2532)', () => {
     expect(read('story/page.tsx')).toContain('STORY_BLOCKS.slice(FRONT_BLOCKS)');
     expect(STORY_BLOCKS[FRONT_BLOCKS].text).toContain("here's how I got here");
   });
-  it('the not tax-deductible line sits directly under the pay buttons', () => {
-    expect(read('page.tsx')).toMatch(/\{b\.label\}<\/Button>\)\}<\/div>\}\n\s*<p[^>]*>This is personal travel support\. Contributions are not tax-deductible\.<\/p>/);
+  it('the POIDH line sits directly under the pay buttons, then the not tax-deductible line', () => {
+    expect(read('page.tsx')).toMatch(/\{b\.label\}<\/Button>\)\}<\/div>\}\n\s*<p[^>]*>The POIDH bounty is the original trip bounty\. Money added there still goes to my travel\.<\/p>\n\s*<p[^>]*>This is personal support\. Contributions are not tax-deductible\.<\/p>/);
   });
 });

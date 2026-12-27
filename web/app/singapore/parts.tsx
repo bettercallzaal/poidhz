@@ -21,6 +21,9 @@ export function subMetadata(label: string): Metadata {
   return { title: `${label} - Singapore Congress crowdfund - poidhz` };
 }
 
+// Where new support goes since December 27 (ORD-2626).
+export const ZLZ = <a className="underline" href="https://trysparkz.com/c/zlz" target="_blank" rel="noopener">ZAO Learns Zoroastrianism</a>;
+
 export function Button({ href, children }: { href: string; children: React.ReactNode }) {
   return <a href={href} target="_blank" rel="noopener" className="inline-block rounded-lg bg-[var(--accent)] px-4 py-2 font-semibold text-[var(--on-accent)] no-underline">{children}</a>;
 }
