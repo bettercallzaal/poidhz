@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T22:18:35.078216+00:00",
+  "generated_at": "2026-12-27T06:22:13.757417+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -97,16 +97,6 @@
       "url": "https://poidh.xyz/base/bounty/1633"
     },
     {
-      "bounty_id": 1626,
-      "title": "Put Vercel's agentic onboarding to the test",
-      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
-      "amount_eth": 0.0069,
-      "deadline_iso": "2026-12-25",
-      "deadline_raw_text": "December 25th, 2026",
-      "deadline_status": "past",
-      "url": "https://poidh.xyz/base/bounty/1626"
-    },
-    {
       "bounty_id": 1627,
       "title": "Build a social feed that only shows good things happening in the world",
       "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
@@ -125,6 +115,16 @@
       "deadline_raw_text": "December 27th",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/56"
+    },
+    {
+      "bounty_id": 1637,
+      "title": "Edit my Singapore trip, day 1: make me stop scrolling",
+      "issuer": "0x7234c36a71ec237c2ae7698e8916e0735001e9af",
+      "amount_eth": 0.0052,
+      "deadline_iso": "2026-12-28",
+      "deadline_raw_text": "Dec 28",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1637"
     },
     {
       "bounty_id": 351,
