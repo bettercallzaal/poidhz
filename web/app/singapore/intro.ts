@@ -5,7 +5,7 @@
 // (item 263: "dont comit to anythign"). The bounty points to this page for the fun facts; the page keeps them.
 // Since 24 Dec 2026 (ORD-2572) the page has moved on from the bounty's words where they said he had not left.
 
-export const PITCH = "Help me bring my story onchain through POIDH.";
+export const PITCH = "Come learn about Zoroastrianism with me.";
 
 export type StoryBlock = {
   text: string;
@@ -99,7 +99,7 @@ export const STORY_BLOCKS: StoryBlock[] = [
     text: "The hotel dates should read 27 to 31 December 2026, five nights. ZYAB corrected this after sending.",
   },
   {
-    text: "The flights are around $2k and are already bought, and this fundraiser helps pay them back. My family and friends are covering over half of the trip, and the extra $200 is for the extra hotel night the day before and public transport. So I asked my community for $1k.",
+    text: "The flights were around $2k, and this fundraiser helped pay them back. My family and friends are covering over half of the trip, and the extra $200 is for the extra hotel night the day before and public transport. So I asked my community for $1k.",
   },
   {
     text: "On this trip I want to learn more about the rift between Parsi and Iranian Zoroastrians and about both sets of customs, and bring that back to my community. (Parsis like my family are the Zoroastrians who left Iran for India over a thousand years ago to keep their faith. Iranian Zoroastrians are the ones who stayed [7].)",

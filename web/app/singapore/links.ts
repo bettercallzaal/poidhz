@@ -4,7 +4,7 @@
 
 export const STRIPE_LINK = '';
 // No Stripe link for now (misc item 167). A backer who needs one asks by email.
-export const STRIPE_REQUEST_URL = 'mailto:zaal@thezao.com?subject=Stripe%20link%20for%20the%20Singapore%20trip';
+export const STRIPE_REQUEST_URL = 'mailto:zaal@thezao.com?subject=Stripe%20link%20to%20support%20ZAO%20Learns%20Zoroastrianism';
 export const PAYPAL_LINK = 'https://www.paypal.com/biz/profile/zaalpanthaki';
 // Zaal's own Venmo, in his words on 2026-12-05 (Agent orders ORD-1750 item 1).
 export const VENMO_LINK = 'https://venmo.com/u/zaalp';

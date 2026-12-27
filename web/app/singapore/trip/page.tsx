@@ -1,10 +1,10 @@
 import Link from 'next/link';
-import { PageNav, subMetadata } from '../parts';
+import { PageNav, ZLZ, subMetadata } from '../parts';
 
 export const metadata = subMetadata('The trip');
 
 const START: [string, string, string][] = [
-  ['Estimated travel cost', '$2,200', 'Flights already bought; this pays them back'],
+  ['Estimated travel cost', '$2,200', 'Flights already bought; support up to December 26 helped pay them back'],
   ['Set aside by me and my family', '$1,000', 'Not part of the goal'],
   ['Support before this fundraiser', '$200', 'Not part of the goal'],
   ['Goal, from the community', '$1,000', 'Counted as given; I cover the fees'],
@@ -30,7 +30,7 @@ export default function Trip() {
       </div>
 
       <h2 className="mt-8 text-xl font-semibold">Updates</h2>
-      <p className="mt-2 max-w-2xl">The total is on the front page, with the day it was last updated. I&apos;m sharing what I can from the trip on the <Link className="underline" href="/singapore/updates">updates page</Link>, fueled by the questions people send me. I&apos;ll probably keep this open until even after the Congress, because support is what makes a trip like this possible.</p>
+      <p className="mt-2 max-w-2xl">The total is on the front page, with the day it was last updated. I&apos;m sharing what I can from the trip on the <Link className="underline" href="/singapore/updates">updates page</Link>, fueled by the questions people send me. Any more support now goes to {ZLZ}.</p>
       <PageNav current="/singapore/trip" />
     </>
   );

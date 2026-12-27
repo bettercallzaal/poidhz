@@ -6,20 +6,17 @@ import { ARTICLES } from './articles';
 import { PITCH, STORY_BLOCKS } from './intro';
 import { Meter } from './meter';
 import { PayThanks } from './pay-thanks';
-import { Blocks, Button, FRONT_BLOCKS, FrontPhotos, PAGES, UpdateBody, day } from './parts';
+import { Blocks, Button, FRONT_BLOCKS, FrontPhotos, PAGES, UpdateBody, ZLZ, day } from './parts';
 import { loadUpdates } from '@/lib/singapore-updates';
 import { whereNow } from './where-now';
 import { CHANNELS, GOAL_USD, totals } from './tracker';
 
 export const metadata: Metadata = {
   title: 'Singapore Congress crowdfund - poidhz',
-  description: 'Support Zaal\'s trip to the 13th World Zoroastrian Congress in Singapore as a youth delegate. $1,000 goal, tracked across every platform.',
+  description: 'Zaal\'s community helped him get to the 13th World Zoroastrian Congress in Singapore as a youth delegate. The $1,000 goal is reached. Any more support now goes to ZAO Learns Zoroastrianism.',
 };
 
 export const revalidate = 300;
-
-// Where new support goes since December 27 (ORD-2626).
-const ZLZ = <a className="underline" href="https://trysparkz.com/c/zlz" target="_blank" rel="noopener">ZAO Learns Zoroastrianism</a>;
 
 const usd = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
@@ -41,7 +38,7 @@ export default async function Singapore() {
     { href: STRIPE_LINK, label: 'Back with card (Stripe)' },
     { href: PAYPAL_LINK, label: 'Back with PayPal' },
     { href: VENMO_LINK, label: 'Back with Venmo' },
-    { href: POIDH_BOUNTY_URL, label: 'Back the POIDH bounty' },
+    { href: POIDH_BOUNTY_URL, label: 'Back my travel on POIDH' },
   ].filter((b) => b.href);
   return (
     <>
