@@ -248,10 +248,6 @@
     "score": 1
   },
   {
-    "address": "0xfd6ea0bd14c92a8413963c8adbc67aba319c7294",
-    "score": 1
-  },
-  {
     "address": "0x3e6b8cb8414bd5a2119e3cb9fada81dbae513d4a",
     "score": 2
   },
@@ -348,6 +344,10 @@
     "score": 2
   },
   {
+    "address": "0x0e110c5a03a176fcf439553a7134d116aeafd5a9",
+    "score": 1
+  },
+  {
     "address": "0xca1bba074271d8045150235fdb3738364832b78d",
     "score": 1
   },
@@ -413,10 +413,6 @@
   },
   {
     "address": "0x4f23d635e560380fa8a465eed1712d5337d9b068",
-    "score": 1
-  },
-  {
-    "address": "0x0e110c5a03a176fcf439553a7134d116aeafd5a9",
     "score": 1
   },
   {

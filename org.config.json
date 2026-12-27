@@ -26,6 +26,10 @@
     "1459": "Not ours: @assay's own bounty, entered into round seven (1453) as claim 8418 and named in rounds/daily/d07/PICK.md. Zaal ruled 2026-10-18 (vault handoffs/status/orchestrator2.md, grill batch 2): round 7 entrants 1446/1459 do not join.",
     "1536": "Trip fundraiser. Its entries were questions or misunderstandings, not entries. Zaal's call, Dec 27, 2026."
   },
+  "_comment_excluded_claim_ids": "One claim on a counted bounty that does not score. The key is poidh's site claim id (claim_id in data/audit.json), not the on-chain id, and the value is the reason, which scripts/refresh-poidh-leaderboard.py writes to rejected_claims in data/audit.json.",
+  "excluded_claim_ids": {
+    "10017": "Bounty 1568 asked for a Zoostr logo. This entry is a photo of a dessert, not a logo. Zaal's call, Dec 27, 2026."
+  },
   "default_bounty_ids": [
     1151,
     1166,

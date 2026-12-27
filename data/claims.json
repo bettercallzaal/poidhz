@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T06:17:29Z",
+  "generated_at": "2026-12-27T10:19:46Z",
   "empire": {
     "token_address": "0xbB48f19B0494Ff7C1fE5Dc2032aeEE14312f0b07",
     "leaderboard_uuid": "06d91c2d-ca46-4ffa-99b1-14cab5159d93",
@@ -13,7 +13,7 @@
   "totals": {
     "bounties": 13,
     "claims": 196,
-    "unique_submitters": 125,
+    "unique_submitters": 124,
     "total_eth_escrow": 0.146,
     "total_zabal_distributed": 89.9688
   },
@@ -172,7 +172,7 @@
       "in_progress": false,
       "is_voting": true,
       "is_canceled": false,
-      "claims_count": 50
+      "claims_count": 49
     },
     {
       "id": 1588,
@@ -182,7 +182,7 @@
       "issuer": "0x7234c36a71ec237c2ae7698e8916e0735001e9af",
       "album": null,
       "amount_eth": 0.0035,
-      "in_progress": true,
+      "in_progress": false,
       "is_voting": true,
       "is_canceled": false,
       "claims_count": 36
@@ -2180,22 +2180,6 @@
       "follower": 0,
       "offchain_credit": null,
       "offchain_note": null
-    },
-    {
-      "address": "0xfd6ea0bd14c92a8413963c8adbc67aba319c7294",
-      "score": 1,
-      "rank": null,
-      "farcaster_username": "bene",
-      "displayName": "Duc Lam \ud83c\udfa9 \ud83d\udc7e",
-      "avatar": "https://i.imgur.com/nIRV3Xx.png",
-      "twitter_handle": "2612giang",
-      "twitter_url": "https://x.com/2612giang",
-      "fid": 189285,
-      "boost": null,
-      "totalRewards": null,
-      "follower": 2432,
-      "offchain_credit": null,
-      "offchain_note": null
     }
   ],
   "claims": [
@@ -3151,16 +3135,6 @@
     },
     {
       "bounty_id": 1568,
-      "claim_id": 10017,
-      "issuer": "0xfd6ea0bd14c92a8413963c8adbc67aba319c7294",
-      "title": "Bene",
-      "description": "Food \ud83e\udd58 ",
-      "image_url": "https://beige-impossible-dragon-883.mypinata.cloud/ipfs/QmYadhZrCoK7LnfUC5d5PSUsAj3RoStiT8QQYtgHZXdEaf",
-      "accepted": false,
-      "on_chain_id": 4701
-    },
-    {
-      "bounty_id": 1568,
       "claim_id": 10012,
       "issuer": "0x3e6b8cb8414bd5a2119e3cb9fada81dbae513d4a",
       "title": "Zoostr \u2014 The Stack: a Z built from firewood (mark + wordmark, 1024px PNG + SVG)",
@@ -3431,6 +3405,16 @@
     },
     {
       "bounty_id": 1588,
+      "claim_id": 10485,
+      "issuer": "0x0e110c5a03a176fcf439553a7134d116aeafd5a9",
+      "title": "nemesis claim",
+      "description": "\u200eAdd \"30-SEC BATTLE\u201dto DJ ZAO.\n\u200e\n\u200eFor DJs: You record a 30-second set inside the app. No editing needed. The app auto-mixes, adds a drop, and posts it straight to TikTok + X with your $DJZAO tip link.\n\u200e\n\u200eFor fans: They watch, vote, and tip in $DJZAO. Most tipped battle each week gets featured on the DJ ZAO homepage + a spot in \u201cTaxi Mode.\u201d\n\u200e\n\u200eFor drivers / listeners: Taxi Mode is 1-tap, offline, low-data. Drivers play the top battles on their route. Passengers scan a QR in the car to tip the DJ in $DJZAO and follow them.\n\u200e\n\u200eIt\u2019s for street DJs in Zambia / Africa / anywhere with bad data who need to get heard fast. $DJZAO becomes the tip + the vote, not just a meme coin",
+      "image_url": "https://beige-impossible-dragon-883.mypinata.cloud/ipfs/QmRfPZdwpg6Eb99JZMmw15MWSAS4uWisEgk6sNunPpjywn",
+      "accepted": true,
+      "on_chain_id": 5169
+    },
+    {
+      "bounty_id": 1588,
       "claim_id": 10698,
       "issuer": "0xca1bba074271d8045150235fdb3738364832b78d",
       "title": "ZAO Crate Rescue & $DJZAO Live Lobby Transition Stakes",
@@ -3638,16 +3622,6 @@
       "image_url": "https://drive.google.com/uc?id=1Y5MwAj2sA3foyIgMte2L7G9_Eqpu6Twa&export=download",
       "accepted": false,
       "on_chain_id": 5170
-    },
-    {
-      "bounty_id": 1588,
-      "claim_id": 10485,
-      "issuer": "0x0e110c5a03a176fcf439553a7134d116aeafd5a9",
-      "title": "nemesis claim",
-      "description": "\u200eAdd \"30-SEC BATTLE\u201dto DJ ZAO.\n\u200e\n\u200eFor DJs: You record a 30-second set inside the app. No editing needed. The app auto-mixes, adds a drop, and posts it straight to TikTok + X with your $DJZAO tip link.\n\u200e\n\u200eFor fans: They watch, vote, and tip in $DJZAO. Most tipped battle each week gets featured on the DJ ZAO homepage + a spot in \u201cTaxi Mode.\u201d\n\u200e\n\u200eFor drivers / listeners: Taxi Mode is 1-tap, offline, low-data. Drivers play the top battles on their route. Passengers scan a QR in the car to tip the DJ in $DJZAO and follow them.\n\u200e\n\u200eIt\u2019s for street DJs in Zambia / Africa / anywhere with bad data who need to get heard fast. $DJZAO becomes the tip + the vote, not just a meme coin",
-      "image_url": "https://beige-impossible-dragon-883.mypinata.cloud/ipfs/QmRfPZdwpg6Eb99JZMmw15MWSAS4uWisEgk6sNunPpjywn",
-      "accepted": false,
-      "on_chain_id": 5169
     },
     {
       "bounty_id": 1588,
