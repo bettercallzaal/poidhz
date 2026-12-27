@@ -18,6 +18,9 @@ export const metadata: Metadata = {
 
 export const revalidate = 300;
 
+// Where new support goes since December 27 (ORD-2626).
+const ZLZ = <a className="underline" href="https://trysparkz.com/c/zlz" target="_blank" rel="noopener">ZAO Learns Zoroastrianism</a>;
+
 const usd = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 })}`;
 
 export default async function Singapore() {
@@ -45,7 +48,7 @@ export default async function Singapore() {
       <h1 className="mt-6 text-3xl font-bold tracking-tight">My community helped me get to the World Zoroastrian Congress</h1>
       {latest && <p className="mt-2 text-sm text-[var(--muted)]">Last updated <time dateTime={latest.date}>{day(latest.date)}</time></p>}
       <p className="mt-3 max-w-2xl text-xl font-bold">{whereNow()}</p>
-      {reached && <p className="mt-2 max-w-2xl text-lg font-bold">We reached the {usd(GOAL_USD)} goal. Thank you. Support is still open.</p>}
+      {reached && <p className="mt-2 max-w-2xl text-lg font-bold">We reached the {usd(GOAL_USD)} goal. Thank you. Any more support now goes to {ZLZ}.</p>}
       <p className="mt-3 max-w-2xl text-lg font-semibold">{PITCH}</p>
       <p className="mt-4"><a href="#back" className="inline-block rounded-lg bg-[var(--accent)] px-4 py-2 font-semibold text-[var(--on-accent)] no-underline">Support</a></p>
 
@@ -72,7 +75,7 @@ export default async function Singapore() {
       <h2 className="mt-8 text-xl font-semibold">Given so far</h2>
       <Meter total={total} goal={GOAL_USD} sentence={`Given so far: ${poidhUsd != null ? 'about ' : ''}${usd(total)} of the ${usd(GOAL_USD)} goal`}>
         <h3 className="mt-4 font-semibold">What it goes to</h3>
-        <p className="mt-1">Your support helps pay back my flights, which are already bought. My family and I are covering the rest of the trip, so anything extra helps with travel and food. <Link className="underline" href="/singapore/trip">See the full table</Link></p>
+        <p className="mt-1">Your support helped pay back my flights. My family and I are covering the rest of the trip. From December 27, any more support goes to {ZLZ}. It pays for bounties that help me share this content out. <Link className="underline" href="/singapore/trip">See the full table</Link></p>
       </Meter>
       {pot && seedEth > 0 && <p className="mt-4 text-sm text-[var(--muted)]">Plus my own {seedEth} ETH POIDH seed, on top of the goal and not counted in it.</p>}
       {!pot && t.seed > 0 && <p className="text-sm text-[var(--muted)]">Plus my own {usd(t.seed)} POIDH seed, on top of the goal.</p>}
@@ -90,11 +93,12 @@ export default async function Singapore() {
       )}
 
       <h2 id="back" className="mt-8 scroll-mt-4 text-xl font-semibold">How to back</h2>
-      {reached && <p className="mt-2 max-w-2xl font-semibold">We reached the {usd(GOAL_USD)} goal. Thank you. My family and I are covering the rest of the trip, so anything extra helps with travel and food. Support is still open.</p>}
+      {reached && <p className="mt-2 max-w-2xl font-semibold">We reached the {usd(GOAL_USD)} goal. Thank you. Any more support now goes to {ZLZ}.</p>}
       <p className="mt-2 max-w-2xl">Give $25, $50, $100, or another amount. These are examples, not reward tiers.</p>
       <PayThanks>
         {pay.length > 0 && <div className="mt-3 flex flex-wrap gap-3">{pay.map((b) => <Button key={b.label} href={b.href}>{b.label}</Button>)}</div>}
-        <p className="mt-2 text-xs text-[var(--muted)]">This is personal travel support. Contributions are not tax-deductible.</p>
+        <p className="mt-3 max-w-2xl text-sm">The POIDH bounty is the original trip bounty. Money added there still goes to my travel.</p>
+        <p className="mt-2 text-xs text-[var(--muted)]">This is personal support. Contributions are not tax-deductible.</p>
       </PayThanks>
       {!POIDH_BOUNTY_URL && <p className="mt-3 max-w-2xl">The POIDH bounty link goes here when it is live.</p>}
       <p className="mt-3 max-w-2xl">You can also send crypto directly to <span className="font-mono">zaal.eth</span>.</p>

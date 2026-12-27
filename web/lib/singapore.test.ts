@@ -362,7 +362,7 @@ describe('singapore split into pages (ORD-2532)', () => {
     expect(read('story/page.tsx')).toContain('STORY_BLOCKS.slice(FRONT_BLOCKS)');
     expect(STORY_BLOCKS[FRONT_BLOCKS].text).toContain("here's how I got here");
   });
-  it('the not tax-deductible line sits directly under the pay buttons', () => {
-    expect(read('page.tsx')).toMatch(/\{b\.label\}<\/Button>\)\}<\/div>\}\n\s*<p[^>]*>This is personal travel support\. Contributions are not tax-deductible\.<\/p>/);
+  it('the POIDH line sits directly under the pay buttons, then the not tax-deductible line', () => {
+    expect(read('page.tsx')).toMatch(/\{b\.label\}<\/Button>\)\}<\/div>\}\n\s*<p[^>]*>The POIDH bounty is the original trip bounty\. Money added there still goes to my travel\.<\/p>\n\s*<p[^>]*>This is personal support\. Contributions are not tax-deductible\.<\/p>/);
   });
 });
