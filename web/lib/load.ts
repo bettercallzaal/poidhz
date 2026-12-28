@@ -10,6 +10,7 @@ import { buildPeople } from './people';
 import { personBountyIds, publicRounds } from './rounds';
 import { mergeBounties, type ZaoList } from './zao';
 import { fetchMissingClaimCounts } from './entry-counts';
+import { gradesFrom, type Grades } from './grades';
 
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'https://poidhz.com';
 export { sources };
@@ -34,12 +35,23 @@ export async function loadAll() {
   return { rounds, roundsAsOf: live.generated_at as string, listAsOf: (list as { generated_at?: string } | null)?.generated_at ?? null, community: (list?.community ?? []).filter((b) => b.status !== 'canceled'), snapshot, leaderboard, notes };
 }
 
+// Most bounties have no grades file, and that is normal. A file that is there but will not
+// read is logged, and the bounty page still loads without the section.
+export async function loadGrades(id: number): Promise<Grades | null> {
+  try {
+    return gradesFrom(await json(join('grades', `${id}.json`)), id);
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code !== 'ENOENT') console.error(`grades for bounty ${id} could not be read`, e);
+    return null;
+  }
+}
+
 export async function loadBounty(id: number) {
   const all = await loadAll();
   const round = publicRounds(all.rounds).find((r) => r.bounty_id === id);
   if (!round) return null;
-  const live = await fetchLiveBounty(id, sources.chain_id);
-  return { ...all, round, live, set: claimsFor(id, live, all.snapshot) };
+  const [live, grades] = await Promise.all([fetchLiveBounty(id, sources.chain_id), loadGrades(id)]);
+  return { ...all, round, live, grades, set: claimsFor(id, live, all.snapshot) };
 }
 
 export async function loadPeople() {

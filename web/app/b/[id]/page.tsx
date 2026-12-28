@@ -5,6 +5,7 @@ import { buildPeople } from '@/lib/people';
 import { PhaseBadge } from '@/components/PhaseBadge';
 import { EntryCount } from '@/components/BountySections';
 import { ClaimCard } from '@/components/ClaimCard';
+import { FirstGrades } from '@/components/FirstGrades';
 import { EntryShare } from '@/components/EntryShare';
 import { ACCENT_FILL } from '@/lib/contrast';
 import { loadBounty, SITE, sources } from '@/lib/load';
@@ -16,7 +17,7 @@ export default async function BountyPage({ params }: { params: Promise<{ id: str
   if (!Number.isInteger(id)) notFound();
   const b = await loadBounty(id);
   if (!b) notFound();
-  const { round, live, set, leaderboard, notes } = b;
+  const { round, live, set, leaderboard, notes, grades } = b;
   const phase = roundPhase(round, new Date());
   const people = buildPeople(set.claims, leaderboard, notes, round.winner ? [round.winner] : []);
   const keyOf = (w: string) => people.find((p) => p.wallet === w)!.key;
@@ -45,6 +46,7 @@ export default async function BountyPage({ params }: { params: Promise<{ id: str
       <div className="mt-3 grid gap-3 sm:grid-cols-2">
         {set.claims.map((c) => <ClaimCard key={c.claim_id} c={c} note={notes.get(c.claim_id)} won={round.winner?.claim_id === c.claim_id} personKey={keyOf(c.wallet)} />)}
       </div>
+      <FirstGrades grades={grades} />
     </>
   );
 }
