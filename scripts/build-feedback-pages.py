@@ -437,8 +437,8 @@ margin-top:.5rem;line-height:1.7}}
 
 <div class="container">
   <h2>The entries</h2>
-  <div class="order">Listed A to Z by handle. That is not an order of merit, and
-  nobody in this round was ranked or scored.</div>
+  <div class="order">Listed A to Z by handle. That is not an order of merit.
+  These notes do not rank or score anyone.</div>
   <div class="grid">
     {"".join(rows)}
   </div>
@@ -507,8 +507,8 @@ def render_top_index() -> str:
             f'<span class="label">Bounty {g["bounty_id"]}</span>'
             f'<span class="desc">Grades and one thing to try, listed by claim number</span>'
             f'<span class="cnt">{len(g["entries"])} entries</span></a>' for g in graded) + "</div>")
-    ranking_line = ("Nobody in these rounds is ranked or scored." if not graded else
-                    "Nobody in the rounds with notes is ranked or scored. First grades from an "
+    ranking_line = ("The notes do not rank or score anyone." if not graded else
+                    "The notes do not rank or score anyone. First grades from an "
                     "AI agent are kept apart, further down.")
 
     return f"""<!DOCTYPE html>

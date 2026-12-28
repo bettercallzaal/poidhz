@@ -31,6 +31,8 @@ export const claimText = (g: Grade) => (g.also?.length ? `Claims ${[g.claim, ...
 
 // Always claim number order, whatever order the file is in, so the list never reads as a ranking.
 export function gradesFrom(raw: Grades | null, bountyId: number): Grades | null {
-  if (!raw || raw.bounty_id !== bountyId || !raw.entries?.length) return null;
+  if (!raw || raw.bounty_id !== bountyId || !Array.isArray(raw.entries) || !raw.entries.length) return null;
+  // A file of the wrong shape shows no section. It must never break the bounty page.
+  if (raw.entries.some((e) => typeof e?.claim !== 'number' || (e.also !== undefined && !Array.isArray(e.also)))) return null;
   return { ...raw, entries: [...raw.entries].sort((a, b) => a.claim - b.claim) };
 }

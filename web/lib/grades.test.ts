@@ -50,6 +50,12 @@ describe('first grades', () => {
     expect(raw.entries).toEqual(g.entries);
   });
 
+  it('a file of the wrong shape shows no section', () => {
+    for (const bad of [{ ...file, entries: {} }, { ...file, entries: [{ ...file.entries[0], also: 7 }] }, { ...file, entries: [null] }]) {
+      expect(gradesFrom(bad as never, 9)).toBeNull();
+    }
+  });
+
   it('a bounty with no grades file still loads, without the section', async () => {
     const { loadGrades } = await import('./load');
     expect(await loadGrades(999999)).toBeNull();
