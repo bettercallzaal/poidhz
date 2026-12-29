@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { RECEIPTS, TRACKER_OPENED, UPDATED, totals, type Receipt } from '@/app/singapore/tracker';
 
 const DIR = join(__dirname, '..', 'app', 'singapore');
-const read = (file: string) => readFileSync(join(DIR, file), 'utf8');
+const read = (file: string) => readFileSync(join(DIR, file), 'utf8').replace(/\r\n/g, '\n');
 // Every source file under /singapore, sub pages included.
 const sourceFiles = () => (readdirSync(DIR, { recursive: true }) as string[]).filter((f) => /\.tsx?$/.test(f)).map((f) => f.replace(/\\/g, '/'));
 const PAGE_FILES = ['page.tsx', 'updates/page.tsx', 'story/page.tsx', 'learn/page.tsx', 'supporters/page.tsx', 'trip/page.tsx', 'sources/page.tsx'];
