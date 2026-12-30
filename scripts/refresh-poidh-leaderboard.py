@@ -415,6 +415,79 @@ def _selftest_guard() -> bool:
     return ok
 
 
+def _selftest_excluded_claims() -> bool:
+    """Network-free proof that excluded_claim_ids leaves out exactly the claims it names:
+    runs main() on made-up bounties in a temp folder, with and without the key."""
+    import contextlib
+    import io
+    import tempfile
+
+    global _CFG, REPO_ROOT, DEGRADATIONS
+    global fetch_bounty_data, fetch_accepted_map, fetch_eb_leaderboard
+    a, b, c = ("0x" + ch * 40 for ch in "abc")
+    # a: excluded entry, then a real one. b: enters both bounties. c: excluded entry only.
+    entries = {1: [(101, a), (102, b), (103, a), (104, c)], 2: [(201, b)]}
+    text_ids: set[int] = set()  # claim ids the fake /data endpoint sends as text
+
+    def fake_bounty(bid: int, chain: int) -> dict:
+        return {"title": f"test {bid}", "issuer": "0x" + "f" * 40,
+                "claims": [{"claimId": str(i) if i in text_ids else i, "issuerAddress": w}
+                           for i, w in entries[bid]]}
+
+    def run(cfg: dict) -> tuple[dict, dict, str, list]:
+        global _CFG, REPO_ROOT
+        out = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp:
+            _CFG, REPO_ROOT = cfg, Path(tmp)
+            sys.argv = ["refresh", "--bounty", "1", "--bounty", "2", "--skip-web3bio"]
+            with contextlib.redirect_stdout(out):
+                main()
+            feed = json.loads((REPO_ROOT / "data" / "leaderboard.json").read_text())
+            audit = json.loads((REPO_ROOT / "data" / "audit.json").read_text())
+        return ({e["address"]: e["score"] for e in feed},
+                {r["claim_id"]: r["reason"] for r in audit["rejected_claims"]}, out.getvalue(),
+                [c["claim_id"] for c in audit["claims"] if c["accepted"]])
+
+    saved = (_CFG, REPO_ROOT, DEGRADATIONS,
+             fetch_bounty_data, fetch_accepted_map, fetch_eb_leaderboard, sys.argv)
+    DEGRADATIONS = []  # the tests above leave entries here, which would block these runs
+    fetch_bounty_data = fake_bounty
+    fetch_accepted_map = lambda bid, chain: {102: {"accepted": True, "on_chain_id": 1}}
+    fetch_eb_leaderboard = lambda: {}
+    exclusions = {"excluded_claim_ids": {"101": "not a logo", "104": "not a logo", "999": "no such claim"}}
+    try:
+        before, before_rejected, _, _ = run({})
+        after, after_rejected, log, accepted = run(exclusions)
+        text_ids.update({102, 104})  # 101 and the rest stay numbers
+        mixed, mixed_rejected, mixed_log, mixed_accepted = run(exclusions)
+    finally:
+        (_CFG, REPO_ROOT, DEGRADATIONS,
+         fetch_bounty_data, fetch_accepted_map, fetch_eb_leaderboard, sys.argv) = saved
+
+    cases = [
+        ("no excluded_claim_ids key scores as before",
+         before == {a: 1, b: 2, c: 1}
+         and before_rejected == {103: "duplicate submission to same bounty"}),
+        ("excluded claim gives no point", c not in after),
+        ("excluded claim is rejected with its reason",
+         after_rejected == {101: "not a logo", 104: "not a logo"}),
+        ("a second entry by the same wallet still counts", after.get(a) == 1),
+        ("nobody else changes", after.get(b) == 2 and set(after) <= {a, b, c}),
+        ("an excluded id that matches no claim is reported",
+         "claim 999" in log and "claim 101," not in log and "claim 104," not in log),
+        ("an excluded id sent as text is left out too, with its reason and no false warning",
+         mixed == after
+         and mixed_rejected == {101: "not a logo", "104": "not a logo"}
+         and "claim 999" in mixed_log
+         and "claim 101," not in mixed_log and "claim 104," not in mixed_log),
+        ("a claim id sent as text keeps its accepted flag",
+         accepted == [102] and mixed_accepted == ["102"]),
+    ]
+    for label, passed in cases:
+        print(f"  {'ok  ' if passed else 'FAIL'} {label}")
+    return all(passed for _, passed in cases)
+
+
 def _selftest() -> int:
     """Network-free proof that fetch_accepted_map follows the tRPC cursor,
     merges pages, and degrades to {} (not a crash) when tRPC fails; that the
@@ -469,8 +542,9 @@ def _selftest() -> int:
 
     ok_offchain = _selftest_offchain()
     ok_guard = _selftest_guard()
+    ok_excluded = _selftest_excluded_claims()
 
-    ok = ok_map and ok_degrade and ok_slug and ok_offchain and ok_guard
+    ok = ok_map and ok_degrade and ok_slug and ok_offchain and ok_guard and ok_excluded
     print(f"selftest: {'passed' if ok else 'FAILED'}")
     return 0 if ok else 1
 
@@ -504,6 +578,10 @@ def main() -> int:
     bounties_by_addr: dict[str, set[int]] = {}
     # Track unique (bounty_id, issuer) pairs to detect & reject duplicates
     seen_submissions: set[tuple[int, str]] = set()
+    # poidh claim id (the site's, not the on-chain one) -> why it does not count.
+    # Claim ids are compared as text, so 10017 and "10017" are the same claim.
+    excluded_claims = {str(k): v for k, v in _CFG.get("excluded_claim_ids", {}).items()}
+    unmatched_exclusions = set(excluded_claims)
 
     # farcaster/twitter handles the /data endpoint resolves per claim, keyed by
     # wallet - used to seed profiles so web3.bio is enrichment, not the source
@@ -518,13 +596,15 @@ def main() -> int:
 
         items = b.get("claims") or []
         total_claims += len(items)
-        accepted_map = fetch_accepted_map(bid, args.chain)
+        accepted_map = {str(k): v for k, v in fetch_accepted_map(bid, args.chain).items()}
 
         print(f"Bounty {bid}: '{b['title'][:60]}' - {len(items)} claims, {amount_eth:.4f} ETH")
 
         for c in items:
-            claim_id = c.get("claimId")
+            claim_id = c.get("claimId")  # published in the form poidh sends it
+            claim_key = str(claim_id)
             claim_issuer = c.get("issuerAddress")
+            unmatched_exclusions.discard(claim_key)
 
             # Validation: issuer field must exist and be a valid address
             if not claim_issuer:
@@ -557,6 +637,17 @@ def main() -> int:
                 })
                 continue
 
+            # Left out by hand, with a reason. Checked before the deduplication below so
+            # that another entry by the same wallet on the same bounty still counts.
+            if claim_key in excluded_claims:
+                rejected_claims.append({
+                    "claim_id": claim_id,
+                    "bounty_id": bid,
+                    "issuer": addr,
+                    "reason": excluded_claims[claim_key],
+                })
+                continue
+
             # Deduplication: reject if this (bounty, issuer) pair already submitted
             submission_key = (bid, addr)
             if submission_key in seen_submissions:
@@ -579,7 +670,7 @@ def main() -> int:
                     "farcaster": c.get("farcasterHandle"),
                     "twitter": c.get("twitterHandle"),
                 })
-            acc = accepted_map.get(claim_id, {})
+            acc = accepted_map.get(claim_key, {})
             all_claims.append({
                 "bounty_id": bid,
                 "claim_id": claim_id,
@@ -605,6 +696,9 @@ def main() -> int:
             "is_canceled": bool(b.get("isCanceled")),
             "claims_count": sum(1 for c in all_claims if c["bounty_id"] == bid),
         })
+
+    for claim_id in sorted(unmatched_exclusions):
+        print(f"  WARN: excluded_claim_ids lists claim {claim_id}, but no bounty in this run has it")
 
     offchain_credits = load_offchain_credits()
     offchain_score_by_addr: dict[str, int] = {}

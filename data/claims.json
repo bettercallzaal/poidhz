@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T05:53:23Z",
+  "generated_at": "2026-12-30T13:15:43Z",
   "empire": {
     "token_address": "0xbB48f19B0494Ff7C1fE5Dc2032aeEE14312f0b07",
     "leaderboard_uuid": "06d91c2d-ca46-4ffa-99b1-14cab5159d93",
@@ -13,7 +13,7 @@
   "totals": {
     "bounties": 13,
     "claims": 196,
-    "unique_submitters": 125,
+    "unique_submitters": 124,
     "total_eth_escrow": 0.146,
     "total_zabal_distributed": 89.9688
   },
@@ -172,7 +172,7 @@
       "in_progress": false,
       "is_voting": true,
       "is_canceled": false,
-      "claims_count": 50
+      "claims_count": 49
     },
     {
       "id": 1588,
@@ -2180,22 +2180,6 @@
       "follower": 0,
       "offchain_credit": null,
       "offchain_note": null
-    },
-    {
-      "address": "0xfd6ea0bd14c92a8413963c8adbc67aba319c7294",
-      "score": 1,
-      "rank": null,
-      "farcaster_username": "bene",
-      "displayName": "Duc Lam \ud83c\udfa9 \ud83d\udc7e",
-      "avatar": "https://i.imgur.com/nIRV3Xx.png",
-      "twitter_handle": "2612giang",
-      "twitter_url": "https://x.com/2612giang",
-      "fid": 189285,
-      "boost": null,
-      "totalRewards": null,
-      "follower": 2441,
-      "offchain_credit": null,
-      "offchain_note": null
     }
   ],
   "claims": [
@@ -3148,16 +3132,6 @@
       "image_url": "https://zoostr-logo.surge.sh/zoostr-logo.png",
       "accepted": false,
       "on_chain_id": 4702
-    },
-    {
-      "bounty_id": 1568,
-      "claim_id": 10017,
-      "issuer": "0xfd6ea0bd14c92a8413963c8adbc67aba319c7294",
-      "title": "Bene",
-      "description": "Food \ud83e\udd58 ",
-      "image_url": "https://beige-impossible-dragon-883.mypinata.cloud/ipfs/QmYadhZrCoK7LnfUC5d5PSUsAj3RoStiT8QQYtgHZXdEaf",
-      "accepted": false,
-      "on_chain_id": 4701
     },
     {
       "bounty_id": 1568,

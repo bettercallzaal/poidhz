@@ -19,9 +19,9 @@
     "0x7234c36a71ec237c2ae7698e8916e0735001e9af"
   ],
   "total_claims_received": 196,
-  "total_claims_accepted": 159,
-  "total_claims_rejected": 37,
-  "submitter_count": 125,
+  "total_claims_accepted": 158,
+  "total_claims_rejected": 38,
+  "submitter_count": 124,
   "total_eth_escrow": 0.146,
   "bounties": [
     {
@@ -178,7 +178,7 @@
       "in_progress": false,
       "is_voting": true,
       "is_canceled": false,
-      "claims_count": 50
+      "claims_count": 49
     },
     {
       "id": 1588,
@@ -1147,16 +1147,6 @@
     },
     {
       "bounty_id": 1568,
-      "claim_id": 10017,
-      "issuer": "0xfd6ea0bd14c92a8413963c8adbc67aba319c7294",
-      "title": "Bene",
-      "description": "Food \ud83e\udd58 ",
-      "image_url": "https://beige-impossible-dragon-883.mypinata.cloud/ipfs/QmYadhZrCoK7LnfUC5d5PSUsAj3RoStiT8QQYtgHZXdEaf",
-      "accepted": false,
-      "on_chain_id": 4701
-    },
-    {
-      "bounty_id": 1568,
       "claim_id": 10012,
       "issuer": "0x3e6b8cb8414bd5a2119e3cb9fada81dbae513d4a",
       "title": "Zoostr \u2014 The Stack: a Z built from firewood (mark + wordmark, 1024px PNG + SVG)",
@@ -1972,6 +1962,12 @@
       "bounty_id": 1568,
       "issuer": "0x91e92d5bc2a0fe105224bebf8be00d809f08f98a",
       "reason": "duplicate submission to same bounty"
+    },
+    {
+      "claim_id": 10017,
+      "bounty_id": 1568,
+      "issuer": "0xfd6ea0bd14c92a8413963c8adbc67aba319c7294",
+      "reason": "Bounty 1568 asked for a Zoostr logo. This entry is a photo of a dessert, not a logo. Zaal's call, Dec 27, 2026."
     },
     {
       "claim_id": 9929,
