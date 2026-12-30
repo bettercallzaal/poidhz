@@ -1,10 +1,12 @@
+import { picSrc } from './claim-pic';
+
 export type LiveClaim = { claimId: number; imageUrl: string | null; issuerAddress: string; farcasterHandle: string | null; title: string; description: string };
 export type LiveBounty = { id: number; title: string; description: string; claims: LiveClaim[]; accepted: Set<number> };
 
 // poidh renamed a claim's picture from imageUrl to uri between 7 and 8 Oct 2026.
 // Read either, so the pics come back whichever one it serves.
 export function claimImage(c: Record<string, unknown>): string | null {
-  for (const k of ['imageUrl', 'uri']) if (typeof c[k] === 'string' && c[k]) return c[k] as string;
+  for (const k of ['imageUrl', 'uri']) if (typeof c[k] === 'string' && c[k]) return picSrc(c[k] as string);
   return null;
 }
 

@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -110,6 +111,16 @@ def is_video(url: str) -> bool:
     return url.lower().split("?")[0].endswith((".mp4", ".mov", ".webm", ".m4v"))
 
 
+# A claim's address on IPFS is usually a JSON record, not a picture. /api/pic reads the record
+# and answers with the picture. web/lib/claim-pic.ts holds the same rule for the live pages.
+_BARE_IPFS = re.compile(r"^(?:ipfs://|https://[^/]+/ipfs/)(Qm[1-9A-HJ-NP-Za-km-z]{44}|baf[a-z2-7]{50,70})/?$")
+
+
+def pic_src(url: str | None) -> str | None:
+    m = _BARE_IPFS.match(url or "")
+    return f"/api/pic/{m.group(1)}" if m else url
+
+
 def build(d: dict, states: dict) -> list[dict]:
     """One group per bounty, newest first, each carrying its claims in claim order."""
     lb = {r["address"].lower(): r for r in d.get("leaderboard", [])}
@@ -130,7 +141,7 @@ def build(d: dict, states: dict) -> list[dict]:
                 "title": c.get("title") or "Untitled",
                 "handle": h,
                 "resolved": resolved,
-                "media": c.get("image_url"),
+                "media": pic_src(c.get("image_url")),
                 "video": is_video(c.get("image_url") or ""),
                 "won": bool(c.get("accepted")),
                 "notes": (feedback_url(bid, h, lb.get((c.get("issuer") or "").lower()))
@@ -359,6 +370,12 @@ def _selftest() -> bool:
     c("video does not autoplay or preload", 'preload="none"' in page and "autoplay" not in page)
     c("the footer says no ranking is published", "No ranking is published" in page)
 
+    cid = "QmNPmi3dAv6nY7ibc2USqBs3sD52M7zH32X8soNZk4kX9c"
+    for url, want in [(f"https://g.example/ipfs/{cid}", f"/api/pic/{cid}"), (f"ipfs://{cid}", f"/api/pic/{cid}"),
+                      (f"https://g.example/ipfs/{cid}/a.png", f"https://g.example/ipfs/{cid}/a.png"), (None, None)]:
+        if pic_src(url) != want:
+            print(f"  FAIL pic_src({url!r}) gave {pic_src(url)!r}")
+            ok = False
     print("selftest:", "passed" if ok else "FAILED")
     return ok
 
