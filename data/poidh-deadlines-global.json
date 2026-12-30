@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T17:14:23.372678+00:00",
+  "generated_at": "2026-12-30T23:55:22.633222+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -177,14 +177,14 @@
       "url": "https://poidh.xyz/base/bounty/1536"
     },
     {
-      "bounty_id": 1645,
-      "title": "Break my yeti game, get a house on the lake",
-      "issuer": "0x3fa92c59e7add64a3bf1fb5bbbf32ee0758142bb",
-      "amount_eth": 0.0028,
+      "bounty_id": 1646,
+      "title": "The Great Sock Escape \u2022 Draw a comic with a stranger",
+      "issuer": "0x89279ca3e01ecb84ec827a91d777186ee114bb9f",
+      "amount_eth": 0.001,
       "deadline_iso": "2026-12-31",
-      "deadline_raw_text": "31 December 2026",
+      "deadline_raw_text": "Dec 31, 2026",
       "deadline_status": "upcoming",
-      "url": "https://poidh.xyz/base/bounty/1645"
+      "url": "https://poidh.xyz/base/bounty/1646"
     },
     {
       "bounty_id": 1644,
@@ -275,6 +275,16 @@
       "deadline_raw_text": "1 January 2027",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1603"
+    },
+    {
+      "bounty_id": 1647,
+      "title": "New Year fireworks 2027 \ud83c\udf86",
+      "issuer": "0x5c249155d63295a8f6c0a2f2670e0570c259c3ea",
+      "amount_eth": 0.001,
+      "deadline_iso": "2027-01-02",
+      "deadline_raw_text": "January 2, 2027",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1647"
     },
     {
       "bounty_id": 1634,
