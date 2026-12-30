@@ -325,6 +325,11 @@ def resolves(path: str, matchers: list[re.Pattern], exists) -> bool:
     rel = path.lstrip("/")
     if rel.startswith("api/") and exists(rel + ".mjs"):
         return True
+    # /api/pic/<ipfs id> is a route in the web app, one file for every id. A malformed id is
+    # still a dead link: the route answers it with a 404.
+    if (re.fullmatch(r"api/pic/(?:Qm[1-9A-HJ-NP-Za-km-z]{44}|baf[a-z2-7]{50,70})", rel)
+            and exists("web/app/api/pic/[cid]/route.ts")):
+        return True
     return any(exists(c) for c in (rel, rel + ".html", rel + "/index.html", rel + ".md"))
 
 
@@ -354,6 +359,12 @@ def _selftest() -> bool:
         nonlocal passed
         print(f"  {'ok  ' if cond else 'FAIL'} {label}")
         passed = passed and bool(cond)
+
+    pic = "/api/pic/QmNPmi3dAv6nY7ibc2USqBs3sD52M7zH32X8soNZk4kX9c"
+    route = {"web/app/api/pic/[cid]/route.ts"}.__contains__
+    check("a claim picture resolves while its route exists", resolves(pic, [], route))
+    check("a claim picture is dead without its route", not resolves(pic, [], lambda p: False))
+    check("a malformed claim picture is dead", not resolves("/api/pic/nope", [], route))
 
     st = {1166: "WINNER SET", 9999: "OPEN"}
     closed_card = ('<a href="https://poidh.xyz/base/bounty/1166">Submit on POIDH</a>')
