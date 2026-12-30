@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T22:55:04.674742+00:00",
+  "generated_at": "2026-12-30T07:04:33.712637+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -97,16 +97,6 @@
       "url": "https://poidh.xyz/base/bounty/1633"
     },
     {
-      "bounty_id": 1627,
-      "title": "Build a social feed that only shows good things happening in the world",
-      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
-      "amount_eth": 0.0035,
-      "deadline_iso": "2026-12-27",
-      "deadline_raw_text": "December 27th, 2026",
-      "deadline_status": "past",
-      "url": "https://poidh.xyz/base/bounty/1627"
-    },
-    {
       "bounty_id": 56,
       "title": "\ud83c\udf4a Help Juicebox get through Glamsterdam!",
       "issuer": "0x823b92d6a4b2aed4b15675c7917c9f922ea8adad",
@@ -123,7 +113,7 @@
       "amount_eth": 0.0052,
       "deadline_iso": "2026-12-28",
       "deadline_raw_text": "Dec 28",
-      "deadline_status": "upcoming",
+      "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/1637"
     },
     {
@@ -133,7 +123,7 @@
       "amount_eth": 0.002,
       "deadline_iso": "2026-12-28",
       "deadline_raw_text": "December 28th, 2026",
-      "deadline_status": "upcoming",
+      "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/351"
     },
     {
@@ -143,7 +133,7 @@
       "amount_eth": 0.0066,
       "deadline_iso": "2026-12-29",
       "deadline_raw_text": "Dec 29",
-      "deadline_status": "upcoming",
+      "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/1640"
     },
     {
@@ -220,7 +210,7 @@
       "bounty_id": 1621,
       "title": "Design best Xmas gift box for Gifted Stock",
       "issuer": "0x70d9b2084d24823789073d3732a327b2c18a7e6f",
-      "amount_eth": 0.0236,
+      "amount_eth": 0.0246,
       "deadline_iso": "2026-12-31",
       "deadline_raw_text": "December 31st, 2026",
       "deadline_status": "upcoming",
@@ -295,6 +285,16 @@
       "deadline_raw_text": "January 5, 2027",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1632"
+    },
+    {
+      "bounty_id": 1642,
+      "title": "Build the Coolest Fantasy World Using Your AI Agent",
+      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
+      "amount_eth": 0.1935,
+      "deadline_iso": "2027-01-10",
+      "deadline_raw_text": "January 10, 2027",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1642"
     }
   ]
 }
