@@ -80,19 +80,9 @@ function Card({ item }: { item: BoardItem }) {
 }
 
 export function BountySections({ items }: { items: BoardItem[] }) {
-  const open = items.filter((x) => canEnter(x.phase));
-  const waiting = items.filter((x) => x.phase === 'awaiting-pick');
   const paid = items.filter((x) => x.phase === 'won').length;
   return (
     <>
-      <h2 className="mt-8 text-xl font-semibold">Open now</h2>
-      {open.length ? <ul className="mt-3 grid min-w-0 gap-3">{open.map((x) => <Card key={x.r.bounty_id} item={x} />)}</ul> : <p className="mt-2">Nothing open right now.</p>}
-      {waiting.length > 0 && (
-        <>
-          <h2 className="mt-8 text-xl font-semibold">Closed, being judged</h2>
-          <ul className="mt-3 grid min-w-0 gap-3">{waiting.map((x) => <Card key={x.r.bounty_id} item={x} />)}</ul>
-        </>
-      )}
       <h2 className="mt-10 text-xl font-semibold">Every ZAO bounty</h2>
       <p className="mt-1 text-sm text-[var(--muted)]">{items.length} bounties on poidh so far, {paid} with a winner picked. Newest first.</p>
       <ul data-board="mobile" className="mt-3 grid min-w-0 gap-3 sm:hidden">
