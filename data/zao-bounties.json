@@ -1,19 +1,32 @@
 {
- "generated_at": "2026-12-30T07:04:57.864894+00:00",
+ "generated_at": "2026-12-30T17:14:39.521468+00:00",
  "chain_id": 8453,
- "scanned": 1140,
+ "scanned": 1143,
  "ours": [
+  {
+   "id": 1643,
+   "title": "Round 3: make the recap I'll post on my Instagram",
+   "issuer": "0x7234c36a71ec237c2ae7698e8916e0735001e9af",
+   "amount_eth": 0.01,
+   "created_at": "2026-12-30T10:38:13+00:00",
+   "status": "open",
+   "has_claims": true,
+   "multiplayer": true,
+   "url": "https://poidh.xyz/base/bounty/1643",
+   "claims": 11,
+   "winner_set": false
+  },
   {
    "id": 1640,
    "title": "Edit my Singapore trip, round 2: my Day 1 clips",
    "issuer": "0x7234c36a71ec237c2ae7698e8916e0735001e9af",
-   "amount_eth": 0.0066,
+   "amount_eth": 0.0086,
    "created_at": "2026-12-28T09:40:31+00:00",
    "status": "open",
    "has_claims": true,
    "multiplayer": true,
    "url": "https://poidh.xyz/base/bounty/1640",
-   "claims": 21,
+   "claims": 22,
    "winner_set": false
   },
   {
@@ -26,7 +39,7 @@
    "has_claims": true,
    "multiplayer": true,
    "url": "https://poidh.xyz/base/bounty/1637",
-   "claims": 27,
+   "claims": 28,
    "winner_set": false
   },
   {

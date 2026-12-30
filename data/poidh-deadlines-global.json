@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T07:04:33.712637+00:00",
+  "generated_at": "2026-12-30T17:14:23.372678+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -130,7 +130,7 @@
       "bounty_id": 1640,
       "title": "Edit my Singapore trip, round 2: my Day 1 clips",
       "issuer": "0x7234c36a71ec237c2ae7698e8916e0735001e9af",
-      "amount_eth": 0.0066,
+      "amount_eth": 0.0086,
       "deadline_iso": "2026-12-29",
       "deadline_raw_text": "Dec 29",
       "deadline_status": "past",
@@ -175,6 +175,26 @@
       "deadline_raw_text": "30 December 2026",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1536"
+    },
+    {
+      "bounty_id": 1645,
+      "title": "Break my yeti game, get a house on the lake",
+      "issuer": "0x3fa92c59e7add64a3bf1fb5bbbf32ee0758142bb",
+      "amount_eth": 0.0028,
+      "deadline_iso": "2026-12-31",
+      "deadline_raw_text": "31 December 2026",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1645"
+    },
+    {
+      "bounty_id": 1644,
+      "title": "The Last Ferry of 2026 \u2022 Bring one sound aboard",
+      "issuer": "0x37c2495678224fd36cea01b19fa1640908b98991",
+      "amount_eth": 0.001,
+      "deadline_iso": "2026-12-31",
+      "deadline_raw_text": "Dec 31, 2026",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1644"
     },
     {
       "bounty_id": 1639,
@@ -265,6 +285,16 @@
       "deadline_raw_text": "3 January",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1634"
+    },
+    {
+      "bounty_id": 1643,
+      "title": "Round 3: make the recap I'll post on my Instagram",
+      "issuer": "0x7234c36a71ec237c2ae7698e8916e0735001e9af",
+      "amount_eth": 0.01,
+      "deadline_iso": "2027-01-04",
+      "deadline_raw_text": "January 4",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1643"
     },
     {
       "bounty_id": 1628,
