@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T23:55:22.633222+00:00",
+  "generated_at": "2026-12-31T07:09:01.066380+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -117,16 +117,6 @@
       "url": "https://poidh.xyz/base/bounty/1637"
     },
     {
-      "bounty_id": 351,
-      "title": "Put poidh's agentic onboarding to the test \ud83d\udd79\ufe0f",
-      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
-      "amount_eth": 0.002,
-      "deadline_iso": "2026-12-28",
-      "deadline_raw_text": "December 28th, 2026",
-      "deadline_status": "past",
-      "url": "https://poidh.xyz/base/bounty/351"
-    },
-    {
       "bounty_id": 1640,
       "title": "Edit my Singapore trip, round 2: my Day 1 clips",
       "issuer": "0x7234c36a71ec237c2ae7698e8916e0735001e9af",
@@ -137,33 +127,13 @@
       "url": "https://poidh.xyz/base/bounty/1640"
     },
     {
-      "bounty_id": 1629,
-      "title": "Tell an AI what it smells like \ud83d\udc43",
-      "issuer": "0x74998539998a37a4d99bb4aaa73215a977cde68e",
-      "amount_eth": 0.0025,
-      "deadline_iso": "2026-12-30",
-      "deadline_raw_text": "December 30, 2026",
-      "deadline_status": "upcoming",
-      "url": "https://poidh.xyz/base/bounty/1629"
-    },
-    {
-      "bounty_id": 1609,
-      "title": "Draw the map of your internet \ud83d\uddfa\ufe0f",
-      "issuer": "0xa80e8be67a82b09fdc2ca68b06a140a7b4952359",
-      "amount_eth": 0.0015,
-      "deadline_iso": "2026-12-30",
-      "deadline_raw_text": "Dec 30, 2026",
-      "deadline_status": "upcoming",
-      "url": "https://poidh.xyz/base/bounty/1609"
-    },
-    {
       "bounty_id": 1587,
       "title": "Best Poidh Meme December \ud83d\udcf7",
       "issuer": "0x41f2600443691cba7775f0488d87ada2f279a64d",
       "amount_eth": 0.001,
       "deadline_iso": "2026-12-30",
       "deadline_raw_text": "December 30, 2026",
-      "deadline_status": "upcoming",
+      "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/1587"
     },
     {
@@ -173,8 +143,18 @@
       "amount_eth": 0.070588,
       "deadline_iso": "2026-12-30",
       "deadline_raw_text": "30 December 2026",
-      "deadline_status": "upcoming",
+      "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/1536"
+    },
+    {
+      "bounty_id": 1648,
+      "title": "Tiny Victory Parade \ud83c\udf89 Put a small win on wheels",
+      "issuer": "0xda7d5b00be92f51b4f7a3105645dad24d771242a",
+      "amount_eth": 0.001,
+      "deadline_iso": "2026-12-31",
+      "deadline_raw_text": "31 Dec 2026",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1648"
     },
     {
       "bounty_id": 1646,
@@ -185,16 +165,6 @@
       "deadline_raw_text": "Dec 31, 2026",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1646"
-    },
-    {
-      "bounty_id": 1644,
-      "title": "The Last Ferry of 2026 \u2022 Bring one sound aboard",
-      "issuer": "0x37c2495678224fd36cea01b19fa1640908b98991",
-      "amount_eth": 0.001,
-      "deadline_iso": "2026-12-31",
-      "deadline_raw_text": "Dec 31, 2026",
-      "deadline_status": "upcoming",
-      "url": "https://poidh.xyz/base/bounty/1644"
     },
     {
       "bounty_id": 1639,
@@ -225,16 +195,6 @@
       "deadline_raw_text": "31 December 2026",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1625"
-    },
-    {
-      "bounty_id": 1621,
-      "title": "Design best Xmas gift box for Gifted Stock",
-      "issuer": "0x70d9b2084d24823789073d3732a327b2c18a7e6f",
-      "amount_eth": 0.0246,
-      "deadline_iso": "2026-12-31",
-      "deadline_raw_text": "December 31st, 2026",
-      "deadline_status": "upcoming",
-      "url": "https://poidh.xyz/base/bounty/1621"
     },
     {
       "bounty_id": 1641,
