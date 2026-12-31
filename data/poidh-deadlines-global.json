@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T17:27:41.358238+00:00",
+  "generated_at": "2026-12-31T23:50:53.868282+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -147,16 +147,6 @@
       "url": "https://poidh.xyz/base/bounty/1536"
     },
     {
-      "bounty_id": 1648,
-      "title": "Tiny Victory Parade \ud83c\udf89 Put a small win on wheels",
-      "issuer": "0xda7d5b00be92f51b4f7a3105645dad24d771242a",
-      "amount_eth": 0.001,
-      "deadline_iso": "2026-12-31",
-      "deadline_raw_text": "31 Dec 2026",
-      "deadline_status": "upcoming",
-      "url": "https://poidh.xyz/base/bounty/1648"
-    },
-    {
       "bounty_id": 1646,
       "title": "The Great Sock Escape \u2022 Draw a comic with a stranger",
       "issuer": "0x89279ca3e01ecb84ec827a91d777186ee114bb9f",
@@ -175,16 +165,6 @@
       "deadline_raw_text": "31 December 2026",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1639"
-    },
-    {
-      "bounty_id": 1635,
-      "title": "The Museum of Things We Didn't Fix in 2026 \ud83d\udd27",
-      "issuer": "0x0c3f3ca37fd267220a22e9c632437af5af002259",
-      "amount_eth": 0.001,
-      "deadline_iso": "2026-12-31",
-      "deadline_raw_text": "31 December 2026",
-      "deadline_status": "upcoming",
-      "url": "https://poidh.xyz/base/bounty/1635"
     },
     {
       "bounty_id": 1625,
@@ -295,6 +275,16 @@
       "deadline_raw_text": "January 5, 2027",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1632"
+    },
+    {
+      "bounty_id": 1650,
+      "title": "Upscale the High Agency Quest Map for Kids",
+      "issuer": "0x10fc964ef70c8467cd8c53e9ed9347422adf96a8",
+      "amount_eth": 0.002,
+      "deadline_iso": "2027-01-07",
+      "deadline_raw_text": "January 7th, 2027",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1650"
     },
     {
       "bounty_id": 1642,
