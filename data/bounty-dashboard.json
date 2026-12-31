@@ -9,6 +9,8 @@
   "total_bounties": 118,
   "with_deadline": 32,
   "with_submissions_already": 75,
+  "with_album": 22,
+  "albums_complete": false,
   "bounties": [
     {
       "bounty_id": 1192,
@@ -30,7 +32,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1488,
@@ -52,7 +56,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1487,
@@ -74,7 +80,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1492,
@@ -96,7 +104,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1531,
@@ -118,7 +128,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1570,
@@ -140,7 +152,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": "publicgoods",
+      "album_known": true
     },
     {
       "bounty_id": 1527,
@@ -162,7 +176,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": "memes",
+      "album_known": true
     },
     {
       "bounty_id": 1606,
@@ -184,7 +200,9 @@
       "task_type": "photo",
       "ease": 9,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": "snowmoon",
+      "album_known": true
     },
     {
       "bounty_id": 1633,
@@ -206,7 +224,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 56,
@@ -228,7 +248,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1637,
@@ -250,7 +272,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1640,
@@ -272,7 +296,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1536,
@@ -294,7 +320,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": "wethemmedia",
+      "album_known": true
     },
     {
       "bounty_id": 1587,
@@ -316,7 +344,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": "memes",
+      "album_known": true
     },
     {
       "bounty_id": 1621,
@@ -338,7 +368,9 @@
       "task_type": "clip",
       "ease": 7,
       "difficulty": 4,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1645,
@@ -360,7 +392,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1639,
@@ -382,7 +416,9 @@
       "task_type": "social",
       "ease": 8,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1625,
@@ -404,7 +440,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1648,
@@ -426,7 +464,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1646,
@@ -448,7 +488,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1635,
@@ -470,7 +512,9 @@
       "task_type": "photo",
       "ease": 9,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": false
     },
     {
       "bounty_id": 1618,
@@ -492,7 +536,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1617,
@@ -514,7 +560,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1649,
@@ -536,7 +584,9 @@
       "task_type": "photo",
       "ease": 9,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1603,
@@ -558,7 +608,9 @@
       "task_type": "clip",
       "ease": 7,
       "difficulty": 4,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1641,
@@ -580,7 +632,9 @@
       "task_type": "photo",
       "ease": 9,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1647,
@@ -602,7 +656,9 @@
       "task_type": "clip",
       "ease": 7,
       "difficulty": 4,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1634,
@@ -624,7 +680,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1643,
@@ -646,7 +704,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1628,
@@ -668,7 +728,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": "games",
+      "album_known": true
     },
     {
       "bounty_id": 1632,
@@ -690,7 +752,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1642,
@@ -712,7 +776,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": "gaming",
+      "album_known": true
     },
     {
       "bounty_id": 51,
@@ -734,7 +800,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1190,
@@ -756,7 +824,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": "politics",
+      "album_known": true
     },
     {
       "bounty_id": 53,
@@ -778,7 +848,9 @@
       "task_type": "social",
       "ease": 8,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 47,
@@ -800,7 +872,9 @@
       "task_type": "photo",
       "ease": 9,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 993,
@@ -822,7 +896,9 @@
       "task_type": "clip",
       "ease": 7,
       "difficulty": 4,
-      "classified": true
+      "classified": true,
+      "album": "golf",
+      "album_known": true
     },
     {
       "bounty_id": 1422,
@@ -844,7 +920,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 235,
@@ -866,7 +944,9 @@
       "task_type": "clip",
       "ease": 7,
       "difficulty": 4,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 40,
@@ -888,7 +968,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1407,
@@ -910,7 +992,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1598,
@@ -932,7 +1016,9 @@
       "task_type": "clip",
       "ease": 7,
       "difficulty": 4,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1093,
@@ -954,7 +1040,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1561,
@@ -976,7 +1064,9 @@
       "task_type": "clip",
       "ease": 7,
       "difficulty": 4,
-      "classified": true
+      "classified": true,
+      "album": "clipping",
+      "album_known": true
     },
     {
       "bounty_id": 342,
@@ -998,7 +1088,9 @@
       "task_type": "writing",
       "ease": 5,
       "difficulty": 5,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1108,
@@ -1020,7 +1112,9 @@
       "task_type": "unclassified",
       "ease": 6,
       "difficulty": 5,
-      "classified": false
+      "classified": false,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1051,
@@ -1042,7 +1136,9 @@
       "task_type": "unclassified",
       "ease": 6,
       "difficulty": 5,
-      "classified": false
+      "classified": false,
+      "album": "base",
+      "album_known": true
     },
     {
       "bounty_id": 1574,
@@ -1064,7 +1160,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": "mining",
+      "album_known": true
     },
     {
       "bounty_id": 1405,
@@ -1086,7 +1184,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1600,
@@ -1108,7 +1208,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1145,
@@ -1130,7 +1232,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1106,
@@ -1152,7 +1256,9 @@
       "task_type": "photo",
       "ease": 9,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 337,
@@ -1174,7 +1280,9 @@
       "task_type": "clip",
       "ease": 7,
       "difficulty": 4,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 296,
@@ -1196,7 +1304,9 @@
       "task_type": "unclassified",
       "ease": 6,
       "difficulty": 5,
-      "classified": false
+      "classified": false,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1073,
@@ -1218,7 +1328,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": "mesoreef",
+      "album_known": true
     },
     {
       "bounty_id": 1071,
@@ -1240,7 +1352,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": "mesoreef",
+      "album_known": true
     },
     {
       "bounty_id": 1078,
@@ -1262,7 +1376,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": "mesoreef",
+      "album_known": true
     },
     {
       "bounty_id": 1077,
@@ -1284,7 +1400,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": "mesoreef",
+      "album_known": true
     },
     {
       "bounty_id": 1076,
@@ -1306,7 +1424,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": "mesoreef",
+      "album_known": true
     },
     {
       "bounty_id": 1075,
@@ -1328,7 +1448,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": "mesoreef",
+      "album_known": true
     },
     {
       "bounty_id": 1048,
@@ -1350,7 +1472,9 @@
       "task_type": "clip",
       "ease": 7,
       "difficulty": 4,
-      "classified": true
+      "classified": true,
+      "album": "skating",
+      "album_known": true
     },
     {
       "bounty_id": 1479,
@@ -1372,7 +1496,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1455,
@@ -1394,7 +1520,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": "music",
+      "album_known": true
     },
     {
       "bounty_id": 1501,
@@ -1416,7 +1544,9 @@
       "task_type": "photo",
       "ease": 9,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1638,
@@ -1438,7 +1568,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1096,
@@ -1460,7 +1592,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": "iykyk",
+      "album_known": true
     },
     {
       "bounty_id": 1579,
@@ -1482,7 +1616,9 @@
       "task_type": "unclassified",
       "ease": 6,
       "difficulty": 5,
-      "classified": false
+      "classified": false,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 305,
@@ -1504,7 +1640,9 @@
       "task_type": "social",
       "ease": 8,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1445,
@@ -1526,7 +1664,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1444,
@@ -1548,7 +1688,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1443,
@@ -1570,7 +1712,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1442,
@@ -1592,7 +1736,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1441,
@@ -1614,7 +1760,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1440,
@@ -1636,7 +1784,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1439,
@@ -1658,7 +1808,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1438,
@@ -1680,7 +1832,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1437,
@@ -1702,7 +1856,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1436,
@@ -1724,7 +1880,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1435,
@@ -1746,7 +1904,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1434,
@@ -1768,7 +1928,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1433,
@@ -1790,7 +1952,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1432,
@@ -1812,7 +1976,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1431,
@@ -1834,7 +2000,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1430,
@@ -1856,7 +2024,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1429,
@@ -1878,7 +2048,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1428,
@@ -1900,7 +2072,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1427,
@@ -1922,7 +2096,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1426,
@@ -1944,7 +2120,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1425,
@@ -1966,7 +2144,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1424,
@@ -1988,7 +2168,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1352,
@@ -2010,7 +2192,9 @@
       "task_type": "photo",
       "ease": 9,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1631,
@@ -2032,7 +2216,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 287,
@@ -2054,7 +2240,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1560,
@@ -2076,7 +2264,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1511,
@@ -2098,7 +2288,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1324,
@@ -2120,7 +2312,9 @@
       "task_type": "unclassified",
       "ease": 6,
       "difficulty": 5,
-      "classified": false
+      "classified": false,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1237,
@@ -2142,7 +2336,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1236,
@@ -2164,7 +2360,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1235,
@@ -2186,7 +2384,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1233,
@@ -2208,7 +2408,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1232,
@@ -2230,7 +2432,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1231,
@@ -2252,7 +2456,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1223,
@@ -2274,7 +2480,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1222,
@@ -2296,7 +2504,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1219,
@@ -2318,7 +2528,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1216,
@@ -2340,7 +2552,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1215,
@@ -2362,7 +2576,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1209,
@@ -2384,7 +2600,9 @@
       "task_type": "build",
       "ease": 4,
       "difficulty": 7,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1116,
@@ -2406,7 +2624,9 @@
       "task_type": "photo",
       "ease": 9,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1114,
@@ -2428,7 +2648,9 @@
       "task_type": "photo",
       "ease": 9,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1113,
@@ -2450,7 +2672,9 @@
       "task_type": "photo",
       "ease": 9,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1097,
@@ -2472,7 +2696,9 @@
       "task_type": "photo",
       "ease": 9,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1074,
@@ -2494,7 +2720,9 @@
       "task_type": "code",
       "ease": 3,
       "difficulty": 8,
-      "classified": true
+      "classified": true,
+      "album": "mesoreef",
+      "album_known": true
     },
     {
       "bounty_id": 1045,
@@ -2516,7 +2744,9 @@
       "task_type": "unclassified",
       "ease": 6,
       "difficulty": 5,
-      "classified": false
+      "classified": false,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 1037,
@@ -2538,7 +2768,9 @@
       "task_type": "unclassified",
       "ease": 6,
       "difficulty": 5,
-      "classified": false
+      "classified": false,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 999,
@@ -2560,7 +2792,9 @@
       "task_type": "photo",
       "ease": 9,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 998,
@@ -2582,7 +2816,9 @@
       "task_type": "photo",
       "ease": 9,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     },
     {
       "bounty_id": 997,
@@ -2604,7 +2840,9 @@
       "task_type": "photo",
       "ease": 9,
       "difficulty": 2,
-      "classified": true
+      "classified": true,
+      "album": null,
+      "album_known": true
     }
   ]
 }

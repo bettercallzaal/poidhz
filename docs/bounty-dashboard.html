@@ -59,6 +59,8 @@
     .pill-subs-yes { background: rgba(74,222,128,0.15); color: var(--green); }
     .pill-subs-no { background: rgba(138,136,149,0.15); color: var(--text-muted); }
     .pill-type { background: rgba(192,132,252,0.15); color: var(--purple); }
+    a.pill-album { background: rgba(0,229,255,0.12); color: var(--cyan); text-decoration: none; }
+    a.pill-album:hover { text-decoration: underline; }
     .score-row { display: flex; gap: 1rem; }
     .score { flex: 1; }
     .score .label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.2rem; }
@@ -150,6 +152,7 @@ function fmtCountdown(deadlineIso) {
 
 var ALL_BOUNTIES = [];
 var FILTER = 'all'; // all | deadline | submissions | no-submissions
+var ALBUM = ''; // '' = every album, '__none__' = no album, else an album slug
 var SORT = 'default'; // default | money | ease | difficulty | value
 
 // "Value" = a rough "worth your time" signal: reward weighted by how easy it is
@@ -172,6 +175,8 @@ function sortList(list) {
 function render() {
   var grid = document.getElementById('grid');
   var list = sortList(ALL_BOUNTIES.filter(function (b) {
+    if (ALBUM === '__none__' && b.album) return false;
+    if (ALBUM && ALBUM !== '__none__' && b.album !== ALBUM) return false;
     if (FILTER === 'deadline') return !!b.deadline_iso;
     if (FILTER === 'submissions') return b.has_submissions;
     if (FILTER === 'no-submissions') return !b.has_submissions;
@@ -194,6 +199,7 @@ function render() {
           '<span class="pill ' + (b.has_submissions ? 'pill-subs-yes' : 'pill-subs-no') + '">' +
             (b.has_submissions ? 'has submissions' : 'no submissions yet') + '</span>' +
           '<span class="pill pill-type">' + esc(b.task_type) + (b.classified ? '' : ' (unclassified)') + '</span>' +
+          (b.album ? '<a class="pill pill-album" href="https://poidh.xyz/a/' + encodeURIComponent(b.album) + '" target="_blank" rel="noopener" title="Open this album on poidh">album: ' + esc(b.album) + '</a>' : '') +
         '</div>' +
         '<div class="score-row">' +
           '<div class="score"><div class="label">Ease /10</div><div class="bar-track"><div class="bar-fill ease" style="width:' + (b.ease * 10) + '%"></div></div><div class="val">' + b.ease + '/10</div></div>' +
@@ -254,11 +260,44 @@ fetch('../data/bounty-dashboard.json', { cache: 'no-store' })
     sortSelect.addEventListener('change', function () { SORT = sortSelect.value; render(); });
     document.getElementById('controls').appendChild(sortSelect);
 
+    // Album filter. Options are the albums the listed bounties are actually in,
+    // most bounties first. ?album=<slug> in the URL preselects one, so a link
+    // to one album's open bounties can be shared.
+    var albumCounts = {};
+    var noAlbum = 0;
+    ALL_BOUNTIES.forEach(function (b) {
+      if (b.album) albumCounts[b.album] = (albumCounts[b.album] || 0) + 1;
+      else noAlbum++;
+    });
+    var albumNames = Object.keys(albumCounts).sort(function (a, b) {
+      return albumCounts[b] - albumCounts[a] || a.localeCompare(b);
+    });
+    if (albumNames.length) {
+      var albumSelect = document.createElement('select');
+      albumSelect.setAttribute('aria-label', 'Filter by album');
+      albumSelect.innerHTML = '<option value="">Album: all</option>' +
+        albumNames.map(function (a) {
+          return '<option value="' + esc(a) + '">' + esc(a) + ' (' + albumCounts[a] + ')</option>';
+        }).join('') +
+        '<option value="__none__">No album (' + noAlbum + ')</option>';
+      var wanted = (new URLSearchParams(location.search).get('album') || '').trim().toLowerCase();
+      if (wanted && (albumCounts[wanted] || wanted === '__none__')) { ALBUM = wanted; albumSelect.value = wanted; }
+      albumSelect.addEventListener('change', function () {
+        ALBUM = albumSelect.value;
+        var u = new URL(location.href);
+        if (ALBUM) u.searchParams.set('album', ALBUM); else u.searchParams.delete('album');
+        history.replaceState(null, '', u);
+        render();
+      });
+      document.getElementById('controls').appendChild(albumSelect);
+    }
+
     document.getElementById('methodology').innerHTML =
       '<strong>Ease/difficulty are estimated</strong>, not judged by a human or LLM reading the actual bar - ' +
       esc(d.scoring_methodology) +
       (d.token_usd_prices ? ' USD estimates use live prices at build time (' +
-        Object.entries(d.token_usd_prices).map(function (kv) { return kv[0] + ': $' + kv[1]; }).join(', ') + ').' : '');
+        Object.entries(d.token_usd_prices).map(function (kv) { return kv[0] + ': $' + kv[1]; }).join(', ') + ').' : '') +
+      (d.albums_complete === false ? ' Album data is partial in this build: some lookups failed, so a bounty may be missing its album.' : '');
 
     render();
     document.getElementById('footer').textContent = 'Generated ' + (d.generated_at || 'unknown') + ' - refresh via scripts/build-bounty-dashboard.py';

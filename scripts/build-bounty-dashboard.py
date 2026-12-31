@@ -89,6 +89,56 @@ def trpc(proc: str, payload: dict) -> dict:
         return json.loads(r.read())[0]["result"]["data"]["json"]
 
 
+ALBUM_BATCH = 20
+
+
+def fetch_albums(ids: list[int], chain_id: int) -> tuple[dict, list[str]]:
+    """Album slug per bounty id, or None when a bounty has no album.
+
+    `bounties.fetchAll` does not return the album. `bounties.fetch` does, under
+    `extra.album`, so this asks for each listed bounty, ALBUM_BATCH per request
+    using tRPC batching. An album is a text field in poidh's own database, not
+    on chain, and can only be set at creation.
+
+    A bounty whose lookup failed is LEFT OUT of the returned dict, which is not
+    the same as None: None means poidh answered and there is no album. The
+    caller records the failures so a filter built on this can say it is partial.
+    """
+    albums: dict = {}
+    errors: list[str] = []
+    for i in range(0, len(ids), ALBUM_BATCH):
+        chunk = ids[i:i + ALBUM_BATCH]
+        procs = ",".join("bounties.fetch" for _ in chunk)
+        inp = urllib.parse.quote(json.dumps(
+            {str(n): {"json": {"id": bid, "chainId": chain_id}} for n, bid in enumerate(chunk)}
+        ))
+        try:
+            req = urllib.request.Request(
+                f"{POIDH_BASE}/{procs}?batch=1&input={inp}", headers={"User-Agent": UA}
+            )
+            with urllib.request.urlopen(req, timeout=30) as r:
+                results = json.loads(r.read())
+        except Exception as e:
+            errors.append(f"album batch starting at bounty {chunk[0]}: {e}")
+            continue
+        for bid, res in zip(chunk, results):
+            data = ((res.get("result") or {}).get("data") or {}).get("json")
+            if not isinstance(data, dict):
+                errors.append(f"album lookup for bounty {bid}: no data")
+                continue
+            albums[bid] = normalize_album((data.get("extra") or {}).get("album"))
+        time.sleep(0.25)
+    return albums, errors
+
+
+def normalize_album(raw) -> str | None:
+    """poidh matches albums case-insensitively and trims them (albums.fetch), and
+    stores an empty string when none was chosen. Same rules here, so one album
+    is one filter option."""
+    slug = (raw or "").strip().lower()
+    return slug or None
+
+
 # POID's `amount` field is denominated in the NATIVE token of whatever chain the
 # bounty lives on - Base/Arbitrum/Mainnet pay in ETH, Degen Chain pays in DEGEN.
 # Treating every amount as ETH (an earlier version of this script did) produced a
@@ -211,6 +261,15 @@ def main() -> int:
         by_id[b["bounty_id"]] = b
     bounties = list(by_id.values())
 
+    # Albums. A failure here does not block the write: the bounty list itself is
+    # complete, and a missing album is reported in the output rather than guessed.
+    albums, album_errors = fetch_albums([b["bounty_id"] for b in bounties], args.chain)
+    for err in album_errors:
+        print(f"  WARN: {err}")
+    for b in bounties:
+        b["album"] = albums.get(b["bounty_id"])
+        b["album_known"] = b["bounty_id"] in albums
+
     # Sort: has a deadline first (soonest first), then no-deadline ones after.
     # Rank by USD (not native amount) so a DEGEN bounty and an ETH bounty compare
     # on the same axis instead of DEGEN's larger native numbers always sorting first.
@@ -231,6 +290,8 @@ def main() -> int:
         "total_bounties": len(bounties),
         "with_deadline": sum(1 for b in bounties if b["deadline_iso"]),
         "with_submissions_already": sum(1 for b in bounties if b["has_submissions"]),
+        "with_album": sum(1 for b in bounties if b["album"]),
+        "albums_complete": not album_errors,
         "bounties": bounties,
     }
 
