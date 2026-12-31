@@ -27,7 +27,7 @@ can fetch them straight from a browser. Verified live 2026-09-07.
 
 | Endpoint | What is in it |
 |---|---|
-| [`/data/bounty-dashboard.json`](https://poidhz.com/data/bounty-dashboard.json) | Every open bounty platform-wide: prize in native token and USD, parsed deadline, claim status, chain, and a guessed task type. This is what both pages render. |
+| [`/data/bounty-dashboard.json`](https://poidhz.com/data/bounty-dashboard.json) | Every open bounty platform-wide: prize in native token and USD, parsed deadline, claim status, chain, poidh album (`album`, null when none), and a guessed task type. This is what both pages render. |
 | [`/data/poidh-deadlines.ics`](https://poidhz.com/data/poidh-deadlines.ics) | The same deadlines as a calendar feed. Subscribe in any calendar app. |
 | [`/leaderboard`](https://poidhz.com/leaderboard) | Submitters by count of bounties entered, in Empire Builder's `[{address, score}]` shape. |
 | [`/data/poidh-deadlines-global.json`](https://poidhz.com/data/poidh-deadlines-global.json) | The raw deadline scan, with the free text each date was parsed out of so you can check the parse. |
