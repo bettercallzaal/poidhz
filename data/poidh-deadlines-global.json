@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T07:09:01.066380+00:00",
+  "generated_at": "2026-12-31T17:27:41.358238+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -195,6 +195,16 @@
       "deadline_raw_text": "31 December 2026",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1625"
+    },
+    {
+      "bounty_id": 1649,
+      "title": "Wick celebrated too soon \ud83e\udd8b Draw a two-panel joke",
+      "issuer": "0xda7d5b00be92f51b4f7a3105645dad24d771242a",
+      "amount_eth": 0.005,
+      "deadline_iso": "2027-01-01",
+      "deadline_raw_text": "1 Jan 2027",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1649"
     },
     {
       "bounty_id": 1641,
