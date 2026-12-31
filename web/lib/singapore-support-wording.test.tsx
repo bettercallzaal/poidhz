@@ -14,7 +14,7 @@ vi.mock('@/app/singapore/tracker', async (original) => {
 
 const REACHED = 1;
 const NOT_REACHED = 1_000_000;
-const ZLZ = /<a [^>]*href="https:\/\/trysparkz\.com\/c\/zlz"[^>]*>ZAO Learns Zoroastrianism<\/a>/;
+const ZLZ = /<a [^>]*href="https:\/\/trysparkz\.com\/c\/zlz"[^>]*>ZAO LearnZ Zoroastrianism<\/a>/;
 const page = async (goal: number) => {
   set.goal = goal;
   const { default: Singapore } = await import('@/app/singapore/page');
@@ -22,16 +22,16 @@ const page = async (goal: number) => {
 };
 const paragraphs = (html: string) => [...html.matchAll(/<p[ >].*?<\/p>/g)].map((m) => m[0]);
 const text = (html: string) => html.replace(/<[^>]*>/g, '').replaceAll('&#x27;', "'");
-const NOW = 'Any more support now goes to ZAO Learns Zoroastrianism.';
+const NOW = 'Any more support now goes to ZAO LearnZ Zoroastrianism.';
 
 describe('singapore support wording (ORD-2626)', () => {
   beforeEach(() => { set.goal = REACHED; });
-  it('both thank-you lines link to ZAO Learns Zoroastrianism, and show only once the goal is reached', async () => {
+  it('both thank-you lines link to ZAO LearnZ Zoroastrianism, and show only once the goal is reached', async () => {
     const lines = paragraphs(await page(REACHED)).filter((p) => p.includes('We reached the'));
     expect(lines).toHaveLength(2);
     for (const l of lines) {
       expect(l).toMatch(ZLZ);
-      expect(l.replace(/<[^>]*>/g, '')).toBe('We reached the $1 goal. Thank you. Any more support now goes to ZAO Learns Zoroastrianism.');
+      expect(l.replace(/<[^>]*>/g, '')).toBe('We reached the $1 goal. Thank you. Any more support now goes to ZAO LearnZ Zoroastrianism.');
     }
     expect(await page(NOT_REACHED)).not.toContain('We reached the');
   });
@@ -43,11 +43,11 @@ describe('singapore support wording (ORD-2626)', () => {
     expect(html).not.toContain('Back the POIDH bounty');
     expect(html.indexOf(line)).toBeGreaterThan(html.indexOf('Back my travel on POIDH'));
   });
-  it('what it goes to links to ZAO Learns Zoroastrianism whether or not the goal is reached', async () => {
+  it('what it goes to links to ZAO LearnZ Zoroastrianism whether or not the goal is reached', async () => {
     for (const goal of [REACHED, NOT_REACHED]) {
       const p = paragraphs(await page(goal)).find((x) => x.includes('Your support helped pay back my flights.'));
       expect(p).toMatch(ZLZ);
-      expect(text(p!)).toBe('Your support helped pay back my flights. My family and I are covering the rest of the trip. From December 27, any more support goes to ZAO Learns Zoroastrianism. It pays for bounties that help me share this content out. See the full table');
+      expect(text(p!)).toBe('Your support helped pay back my flights. My family and I are covering the rest of the trip. From December 27, any more support goes to ZAO LearnZ Zoroastrianism. It pays for bounties that help me share this content out. See the full table');
     }
   });
   it('the page description, used by search and link previews, says the goal is reached and where support goes', async () => {
@@ -72,7 +72,7 @@ describe('singapore support wording (ORD-2626)', () => {
     const html = renderToStaticMarkup(Trip());
     const last = paragraphs(html).at(-1)!;
     expect(last).toMatch(ZLZ);
-    expect(text(last)).toMatch(/ fueled by the questions people send me\. Any more support now goes to ZAO Learns Zoroastrianism\.$/);
+    expect(text(last)).toMatch(/ fueled by the questions people send me\. Any more support now goes to ZAO LearnZ Zoroastrianism\.$/);
     expect(html).not.toContain('keep this open');
   });
   it('the story page says the fundraiser helped pay back the flights', async () => {
@@ -85,7 +85,7 @@ describe('singapore support wording (ORD-2626)', () => {
     const { STRIPE_REQUEST_URL } = await import('@/app/singapore/links');
     const url = new URL(STRIPE_REQUEST_URL);
     expect(url.protocol + url.pathname).toBe('mailto:zaal@thezao.com');
-    expect([...url.searchParams]).toEqual([['subject', 'Stripe link to support ZAO Learns Zoroastrianism']]);
+    expect([...url.searchParams]).toEqual([['subject', 'Stripe link to support ZAO LearnZ Zoroastrianism']]);
     expect(await page(REACHED)).toContain(`href="${STRIPE_REQUEST_URL}"`);
   });
 });

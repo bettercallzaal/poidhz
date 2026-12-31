@@ -13,7 +13,7 @@ import { CHANNELS, GOAL_USD, totals } from './tracker';
 
 export const metadata: Metadata = {
   title: 'Singapore Congress crowdfund - poidhz',
-  description: 'Zaal\'s community helped him get to the 13th World Zoroastrian Congress in Singapore as a youth delegate. The $1,000 goal is reached. Any more support now goes to ZAO Learns Zoroastrianism.',
+  description: 'Zaal\'s community helped him get to the 13th World Zoroastrian Congress in Singapore as a youth delegate. The $1,000 goal is reached. Any more support now goes to ZAO LearnZ Zoroastrianism.',
 };
 
 export const revalidate = 300;
