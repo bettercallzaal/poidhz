@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T23:51:12.332987+00:00",
+ "generated_at": "2027-01-01T07:31:22.253134+00:00",
  "chain_id": 8453,
  "scanned": 1148,
  "ours": [
@@ -13,7 +13,7 @@
    "has_claims": true,
    "multiplayer": true,
    "url": "https://poidh.xyz/base/bounty/1643",
-   "claims": 18,
+   "claims": 19,
    "winner_set": false
   },
   {
