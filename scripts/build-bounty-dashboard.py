@@ -36,6 +36,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from deadline_parser import extract_deadline  # shared free-text deadline parser
+from poidh_chains import bounty_url
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 POIDH_BASE = "https://poidh.xyz/api/trpc"
@@ -92,25 +93,31 @@ def trpc(proc: str, payload: dict) -> dict:
 ALBUM_BATCH = 20
 
 
-def fetch_albums(ids: list[int], chain_id: int) -> tuple[dict, list[str]]:
-    """Album slug per bounty id, or None when a bounty has no album.
+def fetch_albums(keys: list[tuple]) -> tuple[dict, list[str]]:
+    """Album slug per (chain id, bounty id), or None when a bounty has no album.
+
+    Each bounty is asked for on ITS OWN chain. The first version asked Base for
+    every id, so the mainnet and Arbitrum bounties in the list came back as a
+    different Base bounty, or as nothing, and were recorded as having no album
+    (2026-12-31, fixed 2027-01-01).
 
     `bounties.fetchAll` does not return the album. `bounties.fetch` does, under
     `extra.album`, so this asks for each listed bounty, ALBUM_BATCH per request
     using tRPC batching. An album is a text field in poidh's own database, not
     on chain, and can only be set at creation.
 
-    A bounty whose lookup failed is LEFT OUT of the returned dict, which is not
+    A bounty whose lookup failed, or whose answer is for a different bounty
+    than the one asked for, is LEFT OUT of the returned dict, which is not
     the same as None: None means poidh answered and there is no album. The
     caller records the failures so a filter built on this can say it is partial.
     """
     albums: dict = {}
     errors: list[str] = []
-    for i in range(0, len(ids), ALBUM_BATCH):
-        chunk = ids[i:i + ALBUM_BATCH]
+    for i in range(0, len(keys), ALBUM_BATCH):
+        chunk = keys[i:i + ALBUM_BATCH]
         procs = ",".join("bounties.fetch" for _ in chunk)
         inp = urllib.parse.quote(json.dumps(
-            {str(n): {"json": {"id": bid, "chainId": chain_id}} for n, bid in enumerate(chunk)}
+            {str(n): {"json": {"id": bid, "chainId": cid}} for n, (cid, bid) in enumerate(chunk)}
         ))
         try:
             req = urllib.request.Request(
@@ -119,14 +126,22 @@ def fetch_albums(ids: list[int], chain_id: int) -> tuple[dict, list[str]]:
             with urllib.request.urlopen(req, timeout=30) as r:
                 results = json.loads(r.read())
         except Exception as e:
-            errors.append(f"album batch starting at bounty {chunk[0]}: {e}")
+            errors.append(f"album batch starting at bounty {chunk[0][1]} on chain {chunk[0][0]}: {e}")
             continue
-        for bid, res in zip(chunk, results):
+        if not isinstance(results, list) or len(results) != len(chunk):
+            errors.append(f"album batch starting at bounty {chunk[0][1]} on chain {chunk[0][0]}: "
+                          f"{len(chunk)} asked, answer is not a list of {len(chunk)}")
+            continue
+        for (cid, bid), res in zip(chunk, results):
             data = ((res.get("result") or {}).get("data") or {}).get("json")
             if not isinstance(data, dict):
-                errors.append(f"album lookup for bounty {bid}: no data")
+                errors.append(f"album lookup for bounty {bid} on chain {cid}: no data")
                 continue
-            albums[bid] = normalize_album((data.get("extra") or {}).get("album"))
+            if data.get("id") != bid or data.get("chainId") != cid:
+                errors.append(f"album lookup for bounty {bid} on chain {cid}: answer is for "
+                              f"bounty {data.get('id')} on chain {data.get('chainId')}")
+                continue
+            albums[(cid, bid)] = normalize_album((data.get("extra") or {}).get("album"))
         time.sleep(0.25)
     return albums, errors
 
@@ -245,7 +260,7 @@ def main() -> int:
                         "amount_usd": round(amount_native * price, 2) if price else None,
                         "deadline_iso": deadline_iso,
                         "deadline_raw_text": deadline_raw,
-                        "url": f"https://poidh.xyz/base/bounty/{b['id']}",
+                        "url": bounty_url(chain_id, b["id"]),
                         **score,
                     }
                 )
@@ -256,19 +271,22 @@ def main() -> int:
 
     # de-dupe (a bounty could theoretically span "open" and "progress" scans if it
     # transitioned mid-run) - keep the later-seen (progress) entry
+    # Keyed on (chain, id): an id is only unique within a chain, so keying on the id
+    # alone would drop one of two different bounties that share a number.
     by_id = {}
     for b in bounties:
-        by_id[b["bounty_id"]] = b
+        by_id[(b["chain_id"], b["bounty_id"])] = b
     bounties = list(by_id.values())
 
     # Albums. A failure here does not block the write: the bounty list itself is
     # complete, and a missing album is reported in the output rather than guessed.
-    albums, album_errors = fetch_albums([b["bounty_id"] for b in bounties], args.chain)
+    albums, album_errors = fetch_albums([(b["chain_id"], b["bounty_id"]) for b in bounties])
     for err in album_errors:
         print(f"  WARN: {err}")
     for b in bounties:
-        b["album"] = albums.get(b["bounty_id"])
-        b["album_known"] = b["bounty_id"] in albums
+        key = (b["chain_id"], b["bounty_id"])
+        b["album"] = albums.get(key)
+        b["album_known"] = key in albums
 
     # Sort: has a deadline first (soonest first), then no-deadline ones after.
     # Rank by USD (not native amount) so a DEGEN bounty and an ETH bounty compare
