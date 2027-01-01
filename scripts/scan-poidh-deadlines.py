@@ -28,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from deadline_parser import extract_deadline  # shared free-text deadline parser
+from poidh_chains import bounty_url
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 POIDH_BASE = "https://poidh.xyz/api/trpc"
@@ -112,6 +113,7 @@ def main() -> int:
             scanned.append(
                 {
                     "bounty_id": b["id"],
+                    "chain_id": b.get("chainId"),
                     "title": b.get("title", "")[:120],
                     "issuer": b.get("issuer"),
                     "amount_eth": int(b.get("amount", "0") or 0) / 1e18,
@@ -127,7 +129,7 @@ def main() -> int:
                     # interesting fact about poidh - deadlines do not close bounties - and it
                     # deserves a field name that says so rather than one that hides it.
                     "deadline_status": "past" if deadline_iso < now.isoformat() else "upcoming",
-                    "url": f"https://poidh.xyz/base/bounty/{b['id']}",
+                    "url": bounty_url(b.get("chainId"), b["id"]),
                 }
             )
 

@@ -18,6 +18,7 @@ deadline_raw_text.
 """
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -47,6 +48,22 @@ def entries_from(data: dict) -> list[dict]:
     return data.get("bounties_with_deadline_found") or data.get("entries") or []
 
 
+def event_uid(e: dict, date: str) -> str:
+    """A UID that is the same on every run, so a subscribed calendar updates an
+    event in place instead of dropping it and adding a copy.
+
+    The old UID ended in Python's hash() of the URL. hash() of a string is salted
+    per process, so every run gave every event a new UID: all 29 changed between
+    two consecutive refreshes on 2026-12-31. Chain is part of it because a bounty
+    id is only unique within a chain.
+    """
+    if e.get("bounty_id") is not None:
+        chain = e.get("chain_id")
+        return f"poidh-{chain if chain is not None else 'x'}-{e['bounty_id']}@poidhz"
+    seed = (e.get("url") or e.get("title") or date).encode("utf-8")
+    return f"poidh-{date}-{hashlib.sha1(seed).hexdigest()[:10]}@poidhz"
+
+
 def build_ics(entries: list[dict], dtstamp: str) -> str:
     lines = [
         "BEGIN:VCALENDAR",
@@ -61,7 +78,7 @@ def build_ics(entries: list[dict], dtstamp: str) -> str:
         if not iso:
             continue
         date = iso[:10].replace("-", "")  # YYYYMMDD, all-day event
-        uid = f"poidh-{e.get('bounty_id') or date}-{abs(hash(e.get('url') or e.get('title') or iso)) % 10**8}@zpoidh"
+        uid = event_uid(e, date)
         amount = e.get("amount_eth")
         desc_bits = []
         if e.get("deadline_raw_text"):
@@ -104,6 +121,15 @@ def _selftest() -> int:
          _esc("a, b; c\\ d\ne") == "a\\, b\\; c\\\\ d\\ne"),
         ("CRLF line endings", "\r\n" in ics),
         ("URL carried through", "https://poidh.xyz/base/bounty/1249" in ics),
+        # The UID must not change between runs or processes: no hash(), no timestamp.
+        ("UID is the same for a different DTSTAMP", "UID:poidh-x-1249@poidhz" in ics
+         and "UID:poidh-x-1249@poidhz" in build_ics(entries, "20270101T000000Z")),
+        ("same id on two chains gets two UIDs",
+         event_uid({"bounty_id": 53, "chain_id": 1}, "20270101") == "poidh-1-53@poidhz"
+         and event_uid({"bounty_id": 53, "chain_id": 8453}, "20270101") == "poidh-8453-53@poidhz"),
+        ("an entry with no bounty id still gets a stable UID",
+         event_uid({"title": "t"}, "20270101") == event_uid({"title": "t"}, "20270101")
+         and event_uid({"title": "t"}, "20270101") != event_uid({"title": "u"}, "20270101")),
     ]
     fails = 0
     for label, ok in checks:

@@ -193,7 +193,7 @@ function render() {
       : b.amount_native + ' ' + esc(b.amount_token_symbol);
     return '' +
       '<div class="card" data-id="' + b.bounty_id + '">' +
-        '<div class="card-title"><a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc(b.title) + '</a></div>' +
+        '<div class="card-title">' + (b.url ? '<a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc(b.title) + '</a>' : esc(b.title)) + '</div>' +
         '<div class="row">' +
           '<span class="pill pill-money">' + money + '</span>' +
           '<span class="pill ' + (b.has_submissions ? 'pill-subs-yes' : 'pill-subs-no') + '">' +
