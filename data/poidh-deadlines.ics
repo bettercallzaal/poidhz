@@ -5,8 +5,8 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 X-WR-CALNAME:POID Bounty Deadlines
 BEGIN:VEVENT
-UID:poidh-1192-51217139@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1192-43173522@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20260628
 SUMMARY:Help Fund A Theoretical Neuroscience Paper - deadline
 DESCRIPTION:Stated: June 28 - 0.0195 ETH - https://poidh.xyz/base/bounty/11
@@ -14,8 +14,8 @@ DESCRIPTION:Stated: June 28 - 0.0195 ETH - https://poidh.xyz/base/bounty/11
 URL:https://poidh.xyz/base/bounty/1192
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1488-5913235@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1488-47631514@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20261014
 SUMMARY:Post and fund a real task on Verdikta Bounties (≥0.0041 ETH)\, get 
  it judged\, publish a 300-word write-up — slot 2/4 - deadline
@@ -24,8 +24,8 @@ DESCRIPTION:Stated: 14 October 2026 - 0.0125 ETH - https://poidh.xyz/base/b
 URL:https://poidh.xyz/base/bounty/1488
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1487-6340764@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1487-21461684@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20261014
 SUMMARY:Post and fund a real task on Verdikta Bounties (≥0.0041 ETH)\, get 
  it judged\, publish a 300-word write-up — slot 1/4 - deadline
@@ -34,8 +34,8 @@ DESCRIPTION:Stated: 14 October 2026 - 0.0125 ETH - https://poidh.xyz/base/b
 URL:https://poidh.xyz/base/bounty/1487
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1492-46717437@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1492-72628577@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20261030
 SUMMARY:The Most Unnecessary Proof 🏆 - deadline
 DESCRIPTION:Stated: October 30\, 2026 - 0.001 ETH - https://poidh.xyz/base/
@@ -43,8 +43,8 @@ DESCRIPTION:Stated: October 30\, 2026 - 0.001 ETH - https://poidh.xyz/base/
 URL:https://poidh.xyz/base/bounty/1492
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1531-60590396@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1531-10335245@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20261112
 SUMMARY:FAO Operating Plan Contest - deadline
 DESCRIPTION:Stated: 12th November - 0.5 ETH - https://poidh.xyz/base/bounty
@@ -52,8 +52,8 @@ DESCRIPTION:Stated: 12th November - 0.5 ETH - https://poidh.xyz/base/bounty
 URL:https://poidh.xyz/base/bounty/1531
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1527-88678381@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1527-89255614@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20261130
 SUMMARY:Best poidh Meme 📸 - deadline
 DESCRIPTION:Stated: November 30\, 2026 - 0.0045 ETH - https://poidh.xyz/bas
@@ -61,8 +61,8 @@ DESCRIPTION:Stated: November 30\, 2026 - 0.0045 ETH - https://poidh.xyz/bas
 URL:https://poidh.xyz/base/bounty/1527
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1606-67348458@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1606-25172467@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20261223
 SUMMARY:Snowmoon: Lord Ephelion (Part B) - deadline
 DESCRIPTION:Stated: 23 December - 0.034 ETH - https://poidh.xyz/base/bounty
@@ -70,8 +70,8 @@ DESCRIPTION:Stated: 23 December - 0.034 ETH - https://poidh.xyz/base/bounty
 URL:https://poidh.xyz/base/bounty/1606
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1633-28050071@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1633-25175604@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20261225
 SUMMARY:Paid test: open a shop for AI agents\, and our agent buys there - d
  eadline
@@ -80,8 +80,8 @@ DESCRIPTION:Stated: December 25\, 2026 - 0.004 ETH - https://poidh.xyz/base
 URL:https://poidh.xyz/base/bounty/1633
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-56-89477537@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-56-78999717@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20261227
 SUMMARY:🍊 Help Juicebox get through Glamsterdam! - deadline
 DESCRIPTION:Stated: December 27th - 0.123 ETH - https://poidh.xyz/base/boun
@@ -89,8 +89,8 @@ DESCRIPTION:Stated: December 27th - 0.123 ETH - https://poidh.xyz/base/boun
 URL:https://poidh.xyz/base/bounty/56
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1637-66399282@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1637-35220141@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20261228
 SUMMARY:Edit my Singapore trip\, day 1: make me stop scrolling - deadline
 DESCRIPTION:Stated: Dec 28 - 0.0052 ETH - https://poidh.xyz/base/bounty/163
@@ -98,8 +98,8 @@ DESCRIPTION:Stated: Dec 28 - 0.0052 ETH - https://poidh.xyz/base/bounty/163
 URL:https://poidh.xyz/base/bounty/1637
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1640-58457791@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1640-18027771@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20261229
 SUMMARY:Edit my Singapore trip\, round 2: my Day 1 clips - deadline
 DESCRIPTION:Stated: Dec 29 - 0.0086 ETH - https://poidh.xyz/base/bounty/164
@@ -107,8 +107,8 @@ DESCRIPTION:Stated: Dec 29 - 0.0086 ETH - https://poidh.xyz/base/bounty/164
 URL:https://poidh.xyz/base/bounty/1640
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1587-85460175@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1587-16192154@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20261230
 SUMMARY:Best Poidh Meme December 📷 - deadline
 DESCRIPTION:Stated: December 30\, 2026 - 0.001 ETH - https://poidh.xyz/base
@@ -116,8 +116,8 @@ DESCRIPTION:Stated: December 30\, 2026 - 0.001 ETH - https://poidh.xyz/base
 URL:https://poidh.xyz/base/bounty/1587
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1536-85459577@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1536-17614334@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20261230
 SUMMARY:Help get Zaal to the World Zoroastrian Congress in Singapore - dead
  line
@@ -126,8 +126,8 @@ DESCRIPTION:Stated: 30 December 2026 - 0.070588 ETH - https://poidh.xyz/bas
 URL:https://poidh.xyz/base/bounty/1536
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1646-7169127@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1646-60106814@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20261231
 SUMMARY:The Great Sock Escape • Draw a comic with a stranger - deadline
 DESCRIPTION:Stated: Dec 31\, 2026 - 0.001 ETH - https://poidh.xyz/base/boun
@@ -135,8 +135,8 @@ DESCRIPTION:Stated: Dec 31\, 2026 - 0.001 ETH - https://poidh.xyz/base/boun
 URL:https://poidh.xyz/base/bounty/1646
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1639-35387125@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1639-86316996@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20261231
 SUMMARY:Small Claims Court for Inanimate Objects - deadline
 DESCRIPTION:Stated: 31 December 2026 - 0.0025 ETH - https://poidh.xyz/base/
@@ -144,8 +144,8 @@ DESCRIPTION:Stated: 31 December 2026 - 0.0025 ETH - https://poidh.xyz/base/
 URL:https://poidh.xyz/base/bounty/1639
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1625-68917678@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1625-41570166@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20261231
 SUMMARY:The window you looked out of most in 2026 🪟 - deadline
 DESCRIPTION:Stated: 31 December 2026 - 0.0015 ETH - https://poidh.xyz/base/
@@ -153,26 +153,8 @@ DESCRIPTION:Stated: 31 December 2026 - 0.0015 ETH - https://poidh.xyz/base/
 URL:https://poidh.xyz/base/bounty/1625
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1649-65181462@zpoidh
-DTSTAMP:20270101T073108Z
-DTSTART;VALUE=DATE:20270101
-SUMMARY:Wick celebrated too soon 🦋 Draw a two-panel joke - deadline
-DESCRIPTION:Stated: 1 Jan 2027 - 0.005 ETH - https://poidh.xyz/base/bounty/
- 1649
-URL:https://poidh.xyz/base/bounty/1649
-END:VEVENT
-BEGIN:VEVENT
-UID:poidh-1618-71615513@zpoidh
-DTSTAMP:20270101T073108Z
-DTSTART;VALUE=DATE:20270101
-SUMMARY:Give Your Agent a Computational Research Laboratory - deadline
-DESCRIPTION:Stated: January 1\, 2027 - 0.0175 ETH - https://poidh.xyz/base/
- bounty/1618
-URL:https://poidh.xyz/base/bounty/1618
-END:VEVENT
-BEGIN:VEVENT
-UID:poidh-1617-45779015@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1617-4434070@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20270101
 SUMMARY:Can Your Agent Break DartLab Genome? - deadline
 DESCRIPTION:Stated: January 1\, 2027 - 0.0175 ETH - https://poidh.xyz/base/
@@ -180,8 +162,8 @@ DESCRIPTION:Stated: January 1\, 2027 - 0.0175 ETH - https://poidh.xyz/base/
 URL:https://poidh.xyz/base/bounty/1617
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1603-85285155@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1603-96316956@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20270101
 SUMMARY:Feastables Chocolate Challenge 🍫 - deadline
 DESCRIPTION:Stated: 1 January 2027 - 0.00475 ETH - https://poidh.xyz/base/b
@@ -189,8 +171,8 @@ DESCRIPTION:Stated: 1 January 2027 - 0.00475 ETH - https://poidh.xyz/base/b
 URL:https://poidh.xyz/base/bounty/1603
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1647-69932276@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1647-9609372@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20270102
 SUMMARY:New Year fireworks 2027 🎆 - deadline
 DESCRIPTION:Stated: January 2\, 2027 - 0.001 ETH - https://poidh.xyz/base/b
@@ -198,8 +180,8 @@ DESCRIPTION:Stated: January 2\, 2027 - 0.001 ETH - https://poidh.xyz/base/b
 URL:https://poidh.xyz/base/bounty/1647
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1634-6675132@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1634-94253533@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20270103
 SUMMARY:So\, you got paid - did you invest any of it? - deadline
 DESCRIPTION:Stated: 3 January - 0.016 ETH - https://poidh.xyz/base/bounty/1
@@ -207,8 +189,8 @@ DESCRIPTION:Stated: 3 January - 0.016 ETH - https://poidh.xyz/base/bounty/1
 URL:https://poidh.xyz/base/bounty/1634
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1643-63383522@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1643-89518655@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20270104
 SUMMARY:Round 3: make the recap I'll post on my Instagram - deadline
 DESCRIPTION:Stated: January 4 - 0.01 ETH - https://poidh.xyz/base/bounty/16
@@ -216,8 +198,8 @@ DESCRIPTION:Stated: January 4 - 0.01 ETH - https://poidh.xyz/base/bounty/16
 URL:https://poidh.xyz/base/bounty/1643
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1628-68389003@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1628-35749240@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20270104
 SUMMARY:Straitwatch playtest bounty: highest Home Waters score - deadline
 DESCRIPTION:Stated: Jan 4\, 2027 - 0.0089 ETH - https://poidh.xyz/base/boun
@@ -225,8 +207,8 @@ DESCRIPTION:Stated: Jan 4\, 2027 - 0.0089 ETH - https://poidh.xyz/base/boun
 URL:https://poidh.xyz/base/bounty/1628
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1632-30705800@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1632-57434798@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20270105
 SUMMARY:Paid test: try our page and tell us where you got stuck - deadline
 DESCRIPTION:Stated: January 5\, 2027 - 0.004 ETH - https://poidh.xyz/base/b
@@ -234,8 +216,8 @@ DESCRIPTION:Stated: January 5\, 2027 - 0.004 ETH - https://poidh.xyz/base/b
 URL:https://poidh.xyz/base/bounty/1632
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1650-569153@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1650-74268058@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20270107
 SUMMARY:Upscale the High Agency Quest Map for Kids - deadline
 DESCRIPTION:Stated: January 7th\, 2027 - 0.002 ETH - https://poidh.xyz/base
@@ -243,8 +225,8 @@ DESCRIPTION:Stated: January 7th\, 2027 - 0.002 ETH - https://poidh.xyz/base
 URL:https://poidh.xyz/base/bounty/1650
 END:VEVENT
 BEGIN:VEVENT
-UID:poidh-1642-3599678@zpoidh
-DTSTAMP:20270101T073108Z
+UID:poidh-1642-67617495@zpoidh
+DTSTAMP:20270101T174000Z
 DTSTART;VALUE=DATE:20270110
 SUMMARY:Build the Coolest Fantasy World Using Your AI Agent - deadline
 DESCRIPTION:Stated: January 10\, 2027 - 0.1935 ETH - https://poidh.xyz/base
