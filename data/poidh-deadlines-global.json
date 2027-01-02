@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T06:58:00.329620+00:00",
+  "generated_at": "2027-01-02T16:30:34.689314+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -157,16 +157,6 @@
       "url": "https://poidh.xyz/base/bounty/1639"
     },
     {
-      "bounty_id": 1625,
-      "title": "The window you looked out of most in 2026 \ud83e\ude9f",
-      "issuer": "0xd34f10e24ecce7b943aaa859460d7cd5c6e50f60",
-      "amount_eth": 0.0015,
-      "deadline_iso": "2026-12-31",
-      "deadline_raw_text": "31 December 2026",
-      "deadline_status": "past",
-      "url": "https://poidh.xyz/base/bounty/1625"
-    },
-    {
       "bounty_id": 1603,
       "title": "Feastables Chocolate Challenge \ud83c\udf6b",
       "issuer": "0x171718d134ea16d5be3906fc5422fa1450fc0bff",
@@ -285,6 +275,16 @@
       "deadline_raw_text": "January 25, 2027",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1654"
+    },
+    {
+      "bounty_id": 1658,
+      "title": "Draw a door, get a house \ud83d\udeaa",
+      "issuer": "0x2481e29895b43e87e547a50fb0bb5aa1e70585eb",
+      "amount_eth": 0.003,
+      "deadline_iso": "2027-01-27",
+      "deadline_raw_text": "27 January",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1658"
     }
   ]
 }
