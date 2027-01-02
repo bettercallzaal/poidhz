@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T00:00:06.541414+00:00",
+  "generated_at": "2027-01-02T06:58:00.329620+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -177,14 +177,14 @@
       "url": "https://poidh.xyz/base/bounty/1603"
     },
     {
-      "bounty_id": 1647,
-      "title": "New Year fireworks 2027 \ud83c\udf86",
-      "issuer": "0x5c249155d63295a8f6c0a2f2670e0570c259c3ea",
+      "bounty_id": 1656,
+      "title": "The Fix That Bought It Another Year",
+      "issuer": "0xf09230db86a38e6fa8bb47e4736e6370cfd0e064",
       "amount_eth": 0.001,
       "deadline_iso": "2027-01-02",
-      "deadline_raw_text": "January 2, 2027",
+      "deadline_raw_text": "January 2",
       "deadline_status": "upcoming",
-      "url": "https://poidh.xyz/base/bounty/1647"
+      "url": "https://poidh.xyz/base/bounty/1656"
     },
     {
       "bounty_id": 1655,
