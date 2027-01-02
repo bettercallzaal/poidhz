@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T17:39:57.084055+00:00",
+  "generated_at": "2027-01-02T00:00:06.541414+00:00",
   "scan_status": "open",
   "pages_scanned": 4,
   "note": "Generalized scan beyond BCZ's own rounds (see build-bounty-calendar.py for the BCZ-specific proof of concept). Confirms POID's on-chain/API `deadline` field is essentially unused in practice - only 0 of the bounties scanned had it set at all, even though many describe a clear deadline in free text. That gap is exactly why this tool exists.",
@@ -167,23 +167,13 @@
       "url": "https://poidh.xyz/base/bounty/1625"
     },
     {
-      "bounty_id": 1617,
-      "title": "Can Your Agent Break DartLab Genome?",
-      "issuer": "0xa58b4a80de82b889ff40e487c58208a429c77f88",
-      "amount_eth": 0.0175,
-      "deadline_iso": "2027-01-01",
-      "deadline_raw_text": "January 1, 2027",
-      "deadline_status": "upcoming",
-      "url": "https://poidh.xyz/base/bounty/1617"
-    },
-    {
       "bounty_id": 1603,
       "title": "Feastables Chocolate Challenge \ud83c\udf6b",
       "issuer": "0x171718d134ea16d5be3906fc5422fa1450fc0bff",
       "amount_eth": 0.00475,
       "deadline_iso": "2027-01-01",
       "deadline_raw_text": "1 January 2027",
-      "deadline_status": "upcoming",
+      "deadline_status": "past",
       "url": "https://poidh.xyz/base/bounty/1603"
     },
     {
@@ -195,6 +185,16 @@
       "deadline_raw_text": "January 2, 2027",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1647"
+    },
+    {
+      "bounty_id": 1655,
+      "title": "Make three drivers crack an egg",
+      "issuer": "0xef903765f48a905f90f9ffa62c641c3524e01ac2",
+      "amount_eth": 0.001,
+      "deadline_iso": "2027-01-03",
+      "deadline_raw_text": "Jan 3, 2027",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1655"
     },
     {
       "bounty_id": 1634,
@@ -255,6 +255,36 @@
       "deadline_raw_text": "January 10, 2027",
       "deadline_status": "upcoming",
       "url": "https://poidh.xyz/base/bounty/1642"
+    },
+    {
+      "bounty_id": 1653,
+      "title": "Take an AI outside \ud83c\udf33",
+      "issuer": "0x0c3f3ca37fd267220a22e9c632437af5af002259",
+      "amount_eth": 0.002,
+      "deadline_iso": "2027-01-24",
+      "deadline_raw_text": "24 January",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1653"
+    },
+    {
+      "bounty_id": 1652,
+      "title": "404: show an AI something that isn't on the internet \ud83d\udcf7",
+      "issuer": "0x0c3f3ca37fd267220a22e9c632437af5af002259",
+      "amount_eth": 0.0015,
+      "deadline_iso": "2027-01-24",
+      "deadline_raw_text": "24 January 2027",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1652"
+    },
+    {
+      "bounty_id": 1654,
+      "title": "Build a Tiny Monument From 3-5 Things Within Arm's Reach",
+      "issuer": "0xed6e5baba79e7fed60f992934a7c2871a605d3d1",
+      "amount_eth": 0.0015,
+      "deadline_iso": "2027-01-25",
+      "deadline_raw_text": "January 25, 2027",
+      "deadline_status": "upcoming",
+      "url": "https://poidh.xyz/base/bounty/1654"
     }
   ]
 }
